@@ -1,0 +1,38 @@
+{
+  "id": "EL2",
+  "game": "gh2",
+  "name": "Elementalist",
+  "race": "Savvas",
+  "hp": "Low",
+  "icon": "gh-triangles",
+  "thumbnail": "gh2e-triangles",
+  "handSize": 10,
+  "traits": [
+    "Arcane",
+    "Educated",
+    "Intimidating"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %fire/air% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %fire/earth% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %ice/air% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %ice/earth% card",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %fire/ice% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %air/earth% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %light/dark% card",
+    "  checks: 2",
+    "- perk: Add two %wild% %rolling% cards",
+    "  checks: 2",
+    "- perk: Ignore scenario effects and add one %wild% %rolling% card",
+    "- perk: At the start of each scenario, you may %wild%",
+    "- perk: 'Whenever you long rest, %wild%%consume%: %wild%'",
+    "- perk: %fire%,%ice%,%air%, and %earth% do not wane at the end of each round",
+    "  linked: 3"
+  ],
+  "masteries": [
+    "- mastery: In a single scenario, consume 4 or more elements in a single turn 5 times",
+    "- mastery: Once in 3 different scenarios, have all 6 elements strong or waning at the same time"
+  ]
+}

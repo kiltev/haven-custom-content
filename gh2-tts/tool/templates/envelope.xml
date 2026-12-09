@@ -1,0 +1,14 @@
+<Panel rotation="0 90 270">
+  <Defaults>
+    <Image preserveAspect="true" color="Black"/>
+  </Defaults>
+  <Panel id="front" position="0 0 -80">
+    <Image id="front-image" image="__ICON__" width="800" height="800"/>
+  </Panel>
+  <Panel id="back" position="-550 -400 80" rotation="0 180 0">
+    <Image id="back-image" image="__ICON__" width="250" height="250"/>
+  </Panel>
+  <Panel id="top" position="-620 605 0" rotation="90 0 0">
+    <Image id="top-image" image="__ICON__" width="100" height="100"/>
+  </Panel>
+</Panel>

@@ -1,0 +1,277 @@
+import { FHE_MESHES } from "./config.mjs";
+import { boxScript, boxXml, classIconName, envelopeScript, envelopeXml, figureScript, figureXml } from "./lua.mjs";
+
+const ABILITY_DECK_FIRST_KEY = 1001;
+const MODIFIER_DECK_KEY = 3001;
+const REMINDER_DECK_KEY = 3002;
+const CARD_ID_MULTIPLIER = 100;
+const SINGLE_CARD_GRID = 1;
+const TTS_DEFAULT_GRAVITY = 0.5;
+const TTS_DEFAULT_PLAY_AREA = 0.5;
+const CARD_TINT = 0.71;
+const WHITE = 1;
+const UNIT_SCALE = 1;
+const FACE_UP_ROTATION = 180;
+const ABILITY_CARD_SCALE = 1.2;
+const MODIFIER_CARD_SCALE = 0.6;
+const FIGURE_SCALE = 0.8;
+const MAT_SCALE = 1.87;
+const SHEET_SCALE = 2.89;
+const BOX_SCALE = 0.27;
+const BOX_ROTATION = 90;
+const ENVELOPE_SCALE = 0.475;
+const ENVELOPE_HEIGHT = 3.8;
+const TILE_THICKNESS = 0.1;
+const MESH_MATERIAL_CARDBOARD = 3;
+const MESH_MATERIAL_PLASTIC = 1;
+const MESH_TYPE_FIGURE = 1;
+const MESH_TYPE_BAG = 6;
+const MESH_TYPE_INFINITE_BAG = 7;
+const ABILITY_CARD_TAG = "Ability Card";
+const UI_ASSET_IMAGE = 0;
+const BOX_FRONT_MASK = "character-box-mask-front";
+const BOX_SIDE_MASK = "character-box-mask-side";
+const BOX_DESCRIPTION = "Place this box on a player mat. ";
+
+function transform(scale, rotationY = FACE_UP_ROTATION, positionY = 0) {
+  return { posX: 0, posY: positionY, posZ: 0, rotX: 0, rotY: rotationY, rotZ: 0, scaleX: scale, scaleY: scale, scaleZ: scale };
+}
+
+function flatTransform(scale) {
+  return { ...transform(scale), scaleY: UNIT_SCALE };
+}
+
+function tint(level) {
+  return { r: level, g: level, b: level };
+}
+
+const OBJECT_DEFAULTS = {
+  Nickname: "",
+  Description: "",
+  GMNotes: "",
+  ColorDiffuse: tint(WHITE),
+  Tags: [],
+  Locked: false,
+  Grid: true,
+  Snap: true,
+  Tooltip: true,
+  LuaScript: "",
+  LuaScriptState: "",
+  XmlUI: "",
+};
+
+function ttsObject({ extra, ...fields }) {
+  return { ...OBJECT_DEFAULTS, ...fields, ...extra };
+}
+
+function customDeckEntry(faceUrl, backUrl, columns, rows) {
+  return { FaceURL: faceUrl, BackURL: backUrl, NumWidth: columns, NumHeight: rows, BackIsHidden: true, UniqueBack: false, Type: 0 };
+}
+
+function card(cardId, deckKey, deckEntry, nickname, look) {
+  return ttsObject({
+    GUID: String(cardId),
+    Name: "Card",
+    Transform: flatTransform(look.scale),
+    Nickname: nickname,
+    Description: look.description,
+    ColorDiffuse: tint(CARD_TINT),
+    Tags: look.tags,
+    extra: { CardID: cardId, SidewaysCard: false, Hands: look.hands, HideWhenFaceDown: true, CustomDeck: { [deckKey]: deckEntry } },
+  });
+}
+
+function deckExtras(cardsTopFirst, look) {
+  const cards = cardsTopFirst.toReversed();
+  return {
+    DeckIDs: cards.map((entry) => entry.CardID),
+    CustomDeck: Object.assign({}, ...cards.map((entry) => entry.CustomDeck)),
+    Hands: look.hands,
+    HideWhenFaceDown: true,
+    SidewaysCard: false,
+    ContainedObjects: cards,
+  };
+}
+
+function deck(nickname, cards, look) {
+  return ttsObject({
+    GUID: nickname.replaceAll(" ", "-").toLowerCase(),
+    Name: "DeckCustom",
+    Transform: flatTransform(look.scale),
+    Nickname: nickname,
+    Description: look.description,
+    ColorDiffuse: tint(CARD_TINT),
+    extra: deckExtras(cards, look),
+  });
+}
+
+function abilityCardObject(abilityCard, deckKey, klass) {
+  const entry = customDeckEntry(abilityCard.imageUrl, klass.urls.abilityBack, SINGLE_CARD_GRID, SINGLE_CARD_GRID);
+  const look = { scale: ABILITY_CARD_SCALE, description: klass.name, tags: [ABILITY_CARD_TAG], hands: true };
+  return card(deckKey * CARD_ID_MULTIPLIER, deckKey, entry, `${abilityCard.name} (${abilityCard.initiative})`, look);
+}
+
+function abilityDeck(nickname, abilityCards, firstKey, klass) {
+  const cards = abilityCards.map((abilityCard, position) => abilityCardObject(abilityCard, firstKey + position, klass));
+  return deck(nickname, cards, { scale: ABILITY_CARD_SCALE, description: klass.name, hands: true });
+}
+
+function spriteCards(names, deckKey, deckEntry, description) {
+  const look = { scale: MODIFIER_CARD_SCALE, description, tags: [], hands: false };
+  return names.map((name, position) => card(deckKey * CARD_ID_MULTIPLIER + position, deckKey, deckEntry, name, look));
+}
+
+function modifierDeck(klass) {
+  const { modifiers, reminders } = klass.sprites;
+  const modifierEntry = customDeckEntry(klass.urls.modifiers, FHE_MESHES.attackModifierBack, modifiers.columns, modifiers.rows);
+  const reminderEntry = customDeckEntry(klass.urls.reminders, klass.urls.remindersBack, reminders.columns, reminders.rows);
+  const cards = [
+    ...spriteCards(modifiers.names, MODIFIER_DECK_KEY, modifierEntry, klass.name),
+    ...spriteCards(reminders.names, REMINDER_DECK_KEY, reminderEntry, ""),
+  ];
+  return deck("Attack Modifiers", cards, { scale: MODIFIER_CARD_SCALE, description: klass.name, hands: false });
+}
+
+function customMesh(meshUrl, diffuseUrl, materialIndex, typeIndex, colliderUrl = "") {
+  return {
+    MeshURL: meshUrl,
+    DiffuseURL: diffuseUrl,
+    NormalURL: "",
+    ColliderURL: colliderUrl,
+    Convex: true,
+    MaterialIndex: materialIndex,
+    TypeIndex: typeIndex,
+    CastShadows: true,
+  };
+}
+
+function figure(klass) {
+  return ttsObject({
+    GUID: `${klass.id}-figure`,
+    Name: "Custom_Model",
+    Transform: transform(FIGURE_SCALE),
+    Nickname: klass.name,
+    Tags: ["Character"],
+    LuaScript: figureScript(klass.startingHealth, klass.color),
+    XmlUI: figureXml(),
+    extra: {
+      CustomMesh: customMesh(FHE_MESHES.standee, klass.urls.standee, MESH_MATERIAL_PLASTIC, MESH_TYPE_FIGURE, FHE_MESHES.standeeCollider),
+    },
+  });
+}
+
+const TILE_SHAPE = { Type: 0, Thickness: TILE_THICKNESS, Stackable: false, Stretch: true };
+
+function tileImage(image) {
+  return { ImageURL: image.front, ImageSecondaryURL: image.back, ImageScalar: 1, WidthScale: 0, CustomTile: TILE_SHAPE };
+}
+
+function tile(guid, nickname, description, scale, image) {
+  return ttsObject({
+    GUID: guid,
+    Name: "Custom_Tile",
+    Transform: flatTransform(scale),
+    Nickname: nickname,
+    Description: description,
+    extra: { CustomImage: tileImage(image) },
+  });
+}
+
+function sheet(klass) {
+  const sheetTile = tile(`${klass.id}-sheet`, "Character Sheet", klass.name, SHEET_SCALE, {
+    front: klass.urls.sheet,
+    back: FHE_MESHES.sheetBack,
+  });
+  return { ...sheetTile, LuaScript: klass.sheetScript };
+}
+
+function uiAsset(name, url) {
+  return { Type: UI_ASSET_IMAGE, Name: name, URL: url };
+}
+
+function iconAsset(klass) {
+  return uiAsset(classIconName(klass), klass.urls.icon);
+}
+
+function boxExtras(klass) {
+  return {
+    CustomMesh: customMesh(FHE_MESHES.tuckbox, FHE_MESHES.tuckboxTexture, MESH_MATERIAL_CARDBOARD, MESH_TYPE_BAG),
+    CustomUIAssets: [
+      iconAsset(klass),
+      uiAsset(BOX_FRONT_MASK, FHE_MESHES.tuckboxFrontMask),
+      uiAsset(BOX_SIDE_MASK, FHE_MESHES.tuckboxSideMask),
+    ],
+    Bag: { Order: 0 },
+    ContainedObjects: boxContents(klass),
+  };
+}
+
+function box(klass) {
+  return ttsObject({
+    GUID: `${klass.id}-box`,
+    Name: "Custom_Model_Bag",
+    Transform: transform(BOX_SCALE, BOX_ROTATION),
+    Nickname: klass.name,
+    Description: BOX_DESCRIPTION,
+    LuaScript: boxScript(),
+    XmlUI: boxXml(klass),
+    extra: boxExtras(klass),
+  });
+}
+
+function boxContents(klass) {
+  const advancedFirstKey = ABILITY_DECK_FIRST_KEY + klass.startingCards.length;
+  return [
+    abilityDeck("Starting Abilities", klass.startingCards, ABILITY_DECK_FIRST_KEY, klass),
+    abilityDeck("Advanced Abilities", klass.advancedCards, advancedFirstKey, klass),
+    modifierDeck(klass),
+    figure(klass),
+    tile(`${klass.id}-mat`, "Character Mat", klass.name, MAT_SCALE, { front: klass.urls.mat, back: klass.urls.mat }),
+    sheet(klass),
+  ];
+}
+
+function envelope(klass) {
+  return ttsObject({
+    GUID: `${klass.id}-envelope`,
+    Name: "Custom_Model_Infinite_Bag",
+    Transform: transform(ENVELOPE_SCALE, FACE_UP_ROTATION, ENVELOPE_HEIGHT),
+    Nickname: klass.name,
+    Tags: ["Class Envelope"],
+    LuaScript: envelopeScript({ ...klass, abilityCards: [...klass.startingCards, ...klass.advancedCards] }),
+    XmlUI: envelopeXml(klass),
+    extra: envelopeExtras(klass),
+  });
+}
+
+function envelopeExtras(klass) {
+  return {
+    Memo: klass.name,
+    CustomMesh: customMesh(FHE_MESHES.envelope, FHE_MESHES.envelopeTexture, MESH_MATERIAL_CARDBOARD, MESH_TYPE_INFINITE_BAG),
+    CustomUIAssets: [iconAsset(klass)],
+    ContainedObjects: [box(klass)],
+  };
+}
+
+const SAVED_OBJECT_HEADER = {
+  SaveName: "",
+  Date: "",
+  VersionNumber: "",
+  GameMode: "",
+  GameType: "",
+  GameComplexity: "",
+  Tags: [],
+  Gravity: TTS_DEFAULT_GRAVITY,
+  PlayArea: TTS_DEFAULT_PLAY_AREA,
+  Table: "",
+  Sky: "",
+  Note: "",
+  TabStates: {},
+  LuaScript: "",
+  LuaScriptState: "",
+  XmlUI: "",
+};
+
+export function savedObject(klass) {
+  return { ...SAVED_OBJECT_HEADER, ObjectStates: [envelope(klass)] };
+}

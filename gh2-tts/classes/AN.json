@@ -1,0 +1,37 @@
+{
+  "id": "AN",
+  "game": "merc",
+  "name": "Anaphi",
+  "race": "Vermling",
+  "hp": "Low",
+  "icon": "mp-anaphi",
+  "thumbnail": "mp-anaphi",
+  "handSize": 11,
+  "traits": [
+    "Nimble",
+    "Resourceful",
+    "Outcast"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-2% card with one %amd-plus-0% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %poison% card",
+    "  checks: 3",
+    "- perk: Replace two %amd-plus-0% cards with one %amd-plus-1% \"Add +1 %attack% when drawn by a summon\" card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-0% %stun% card",
+    "- perk: Replace one %amd-plus-1% card with one %amd-plus-1% \"%invisible% self\" card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-2% %air/dark% card",
+    "  checks: 3",
+    "- perk: Add one %amd-plus-2% \"%strengthen% 1 of your summons\" card",
+    "  checks: 2",
+    "- perk: Ignore negative scenario effects and remove one %amd-plus-0% card",
+    "- perk: Whenever you long rest, you may %air/dark%",
+    "- perk: Once each scenario, during your turn, all enemies adjacent to a wall suffer 1 damage",
+    "- perk: 'At the start of the first round of each scenario, after all ability cards have been revealed, control one enemy within %range% 5: %move% 2'"
+  ],
+  "masteries": [
+    "- mastery: Have 3 different summons kill 3 enemies each",
+    "- mastery: In each of 3 scenarios, perform 8 attacks targeting enemies that have negative conditions"
+  ]
+}

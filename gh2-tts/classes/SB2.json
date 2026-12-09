@@ -1,0 +1,37 @@
+{
+  "id": "SB2",
+  "game": "gh2",
+  "name": "Sawbones",
+  "race": "Human",
+  "hp": "Medium",
+  "icon": "gh-saw",
+  "thumbnail": "gh2e-saw",
+  "handSize": 10,
+  "traits": [
+    "Educated",
+    "Persuasive",
+    "Resourceful"
+  ],
+  "perks": [
+    "- perk: Remove two %amd-minus-1% cards",
+    "- perk: Replace one %amd-minus-2% card with one %amd-minus-2% \"Give one adjacent ally or self one medical pack\" card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-1% card",
+    "  checks: 3",
+    "- perk: Replace two %amd-plus-0% cards with one %amd-plus-1% \"You may gain %disarm% to add %stun%\" card",
+    "  checks: 2",
+    "- perk: Add two %amd-plus-1% \"Add +1 %attack% if an ally has an active Prescription\" cards",
+    "  checks: 2",
+    "- perk: Add one \"%heal% 3, %range% 1\" %rolling% card",
+    "  checks: 2",
+    "- perk: Add +1 %heal% to all heal abilities on \"Medical Pack\" ability cards",
+    "  linked: 2",
+    "- perk: Each City Phase after completing a scenario, your or one ally's donation to the Sanctuary of the Great Oak is free",
+    "  linked: 2",
+    "- perk: At the end of each of your rests, if an ally as an active Prescription, gain one \"Medical Pack\" ability card and move the token on one ally's active Prescription backward one slot",
+    "  linked: 3"
+  ],
+  "masteries": [
+    "- mastery: In a single scenario, give an ally a medical pack or Prescription each round except when performing a long rest",
+    "- mastery: In a single scenario, never attack an undamaged enemy while there are any damaged monsters alive, and perform at least 10 attacks"
+  ]
+}

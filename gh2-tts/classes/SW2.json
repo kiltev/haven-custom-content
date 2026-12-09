@@ -1,0 +1,37 @@
+{
+  "id": "SW2",
+  "game": "gh2",
+  "name": "Spellweaver",
+  "race": "Orchid",
+  "hp": "Low",
+  "icon": "gh-spellweaver",
+  "thumbnail": "gh2e-spellweaver",
+  "handSize": 8,
+  "traits": [
+    "Arcane",
+    "Educated",
+    "Resourceful"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-2% card with one %amd-plus-0% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %wild% card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% \"Add +2 %attack% if drawn during an action with %lost%\" card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %curse% card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-1% %stun% card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-2% %fire/ice% card",
+    "  checks: 2",
+    "- perk: Ignore scenario effects and remove one %amd-plus-0% card",
+    "- perk: Once each scenario, when you would suffer damage, you may gain %invisible% and %stun% to negate the damage",
+    "- perk: Whenever you short rest, if %i%Reviving Ether%ie% is in your discard pile, first %recover% it",
+    "- perk: At the end of each of your turns during which you performed an action with %lost%, gain %bless%",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: In a single scenario, consume both %fire% and %ice% during the same turn 6 times",
+    "- mastery: In a single scenario, perform 4 different %lost% actions twice each"
+  ]
+}

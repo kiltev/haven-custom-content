@@ -1,0 +1,38 @@
+{
+  "id": "BS2",
+  "game": "gh2",
+  "name": "Bladeswarm",
+  "race": "Harrower",
+  "hp": "Medium",
+  "icon": "gh-envx",
+  "thumbnail": "gh2e-crossed-swords",
+  "handSize": 11,
+  "traits": [
+    "Armored",
+    "Chaotic",
+    "Outcast"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %wound% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %poison% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %air/dark% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %earth/light% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-0% \"Add +1 %attack% for each card with a %lost% in Bladeswarm's active area\" card",
+    "  checks: 2",
+    "- perk: Ignore scenario effects and add one %amd-plus-1% card",
+    "- perk: Ignore item %item-minus-1% effects and add one %amd-plus-1% card",
+    "- perk: Whenever you long rest, you may %teleport% to a hex occupied by one of your summons and simultaneously %teleport% that summon to the hex you occupied",
+    "- perk: Once each scenario, when you perform an action with %lost%, you may immediately play one card from your hand to perform an action with %lost% of the card",
+    "  linked: 2",
+    "- perk: You may additionally bring four %equip-hand% items, two %equip-two-hand% items, or two %equip-hand% items and one %equip-two-hand% item into each scenario.",
+    "  linked: 3"
+  ],
+  "masteries": [
+    "- mastery: Perform 6 different %persistent%%lost% abilities with no more than 3 of the 6 being summon abilities",
+    "- mastery: Gain this mastery when you feel you deserve it"
+  ]
+}

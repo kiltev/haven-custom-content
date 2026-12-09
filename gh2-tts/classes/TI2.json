@@ -1,0 +1,37 @@
+{
+  "id": "TI2",
+  "game": "gh2",
+  "name": "Tinkerer",
+  "race": "Quatryl",
+  "hp": "Medium",
+  "icon": "gh-tinkerer",
+  "thumbnail": "gh2e-tinkerer",
+  "handSize": 12,
+  "traits": [
+    "Educated",
+    "Nimble",
+    "Resourceful"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-2% card with one %amd-plus-0% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% \"%heal% 1, ally\" card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %wound% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %poison% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %immobilize% card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-2% \"%strengthen% ally\" card",
+    "  checks: 3",
+    "- perk: Ignore scenario effects and add one %amd-plus-0% \"%heal% 1, ally\" card",
+    "- perk: Once each scenario, one adjacent ally may use one of your %i%potion%ie% %equip-small-item% items during their turn without it becoming %lost%",
+    "- perk: Whenever you perform an action with %lost%, you may %wild%",
+    "- perk: 'Whenever you long rest, you may perform: %heal% 2, %range% 3'",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: For an entire scenario, during each of your turns, give an enemy a negative condition, give an ally a positive condition, heal an ally, or grant an ally shield",
+    "- mastery: Perform 11 different %lost% actions"
+  ]
+}

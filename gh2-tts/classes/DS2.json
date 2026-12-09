@@ -1,0 +1,38 @@
+{
+  "id": "DS2",
+  "game": "gh2",
+  "name": "Doomstalker",
+  "race": "Orchid",
+  "hp": "Medium",
+  "icon": "gh-angry-face",
+  "thumbnail": "gh2e-angry-face",
+  "handSize": 11,
+  "traits": [
+    "Chaotic",
+    "Intimidating",
+    "Nimble"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-2% card with one %amd-plus-0% card",
+    "- perk: 'Replace one %amd-minus-1% card with one %amd-minus-1% \"Doomstalker performs: %attack% 2, %range% 5\" card'",
+    "  checks: 3",
+    "- perk: Replace two %amd-plus-0% cards with two %amd-plus-1% cards",
+    "  checks: 2",
+    "- perk: 'Add one %amd-plus-0% \"Grant one of your summons adjacent to the target: %attack% +0\" card'",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-3% card",
+    "  checks: 2",
+    "- perk: Add one %stun% %rolling% card",
+    "  checks: 2",
+    "- perk: Ignore scenario effects and add one %amd-plus-1% %rolling% card",
+    "- perk: At the start of each scenario, reveal the top card of each monster ability card deck in the scenario",
+    "- perk: Whenever you rest, after you %recover% your cards from your discard pile, you may play one card from your hand to perform a Doom action of the card",
+    "  linked: 2",
+    "- perk: On each of your summons' turns, you may have them skip their turn and instead perform %move% +0 treating you as their focus",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: Kill 20 enemies that have Doom",
+    "- mastery: In a single round, you and one of your summons must perform a combined total of 6 or more attack abilities"
+  ]
+}

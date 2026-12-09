@@ -1,0 +1,37 @@
+{
+  "id": "WF2",
+  "game": "gh2",
+  "name": "Wildfury",
+  "race": "Vermling",
+  "hp": "Low",
+  "icon": "gh-two-mini",
+  "thumbnail": "gh2e-two-mini",
+  "handSize": 10,
+  "traits": [
+    "Armored",
+    "Outcast",
+    "Strong"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-1% card with one \"%heal% 2, %target% Bear\" %rolling% card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %wound% card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-2% \"Add +1 %attack% if the Wildfury and Bear are within %range% 4 of each other\" card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-2% card with one %amd-plus-4% card",
+    "- perk: Add two %amd-plus-1% %air/earth% cards",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-2% %push% 2 card",
+    "  checks: 2",
+    "- perk: Ignore scenario effects and add one %amd-plus-1% \"%safeguard% ally\" card",
+    "- perk: Whenever Bear is attacked, treat and %amd-double% attack modifier card the enemy draws as %amd-plus-0% instead",
+    "- perk: 'Once each scenario, during your turn, Command: %move% 4. If Bear exits a hex adjacent to you during this movement, you may %teleport% to an empty hex adjacent to Bear at the end of the movement'",
+    "- perk: 'At the start or end of each of your long rests, you may %air/earth% and reduce your current hit point value by X (X must be at least 1) to Command: %heal% X, self'",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: In a single scenario, infuse or consume %air% or %earth% during each of your turns",
+    "- mastery: In a single scenario, kill 4 or more enemies with Command attacks of 7 or greater (after all bonuses, before attack modifiers)"
+  ]
+}

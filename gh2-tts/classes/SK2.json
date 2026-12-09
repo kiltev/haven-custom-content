@@ -1,0 +1,38 @@
+{
+  "id": "SK2",
+  "game": "gh2",
+  "name": "Sunkeeper",
+  "race": "Valrath",
+  "hp": "High",
+  "icon": "gh-sun",
+  "thumbnail": "gh2e-sun",
+  "handSize": 11,
+  "traits": [
+    "Armored",
+    "Educated",
+    "Persuasive"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-1% card with two %amd-plus-0% %light% cards",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% \"%shield% 1\" %rolling% card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-2% card",
+    "  checks: 2",
+    "- perk: Add two %amd-plus-1% \"%heal% 1, %range% 3\" cards",
+    "  checks: 2",
+    "- perk: Add one %amd-minus-1% \"You or an adjacent ally may %recover% on level 1 card from the discard pile\" card",
+    "- perk: Add one %stun% %rolling% card",
+    "- perk: Ignore scenario effects and add one %amd-plus-1% card",
+    "- perk: Ignore item %item-minus-1% effects and remove one %amd-minus-1% card",
+    "- perk: Whenever you open one or more doors during your turn, gain %shield% 1, %retaliate% 1 for the round",
+    "  linked: 2",
+    "- perk: Whenever you long rest, you may %light%",
+    "- perk: Whenever one of your heals would cause an ally's hit point value to increase beyond their maximum hit point value, that ally gains %ward%",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: In a single scenario, infuse or consume %light% during each of your turns",
+    "- mastery: In a single scenario, deal 8 or more damage with an attack 3 or more times"
+  ]
+}

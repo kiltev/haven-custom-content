@@ -1,0 +1,15 @@
+{
+  "notes": [
+    "- custom: Much of your power comes from the otherworldly beings you summon onto the battlefield. They have a variety of different strengths and weaknesses, making choosing the right summon to fill your party's needs a high priority. Additionally, certain monsters may present unique issues for your summons, so you may want to have a look at the monsters in the scenario before you start summoning.",
+    "- custom: While you do have some tools to protect or recover your summons, many of them are naturally frail, so being careful with their positioning and your initiative is essential to your success.",
+    "- divider",
+    "- custom: Some of your summons have a negative condition in the place of an attack stat. On their turns, they will determine their focus, and subsequently the target for the negative condition, as if they were going to perform a single-target ranged attack ability (disregarding disadvantage from adjacency), ignoring all monsters that already have the negative condition they apply."
+  ],
+  "rulesReferences": [
+    { "title": "Teleport", "page": "p.22" },
+    { "title": "Elements", "page": "p.21" },
+    { "title": "Summon", "page": "p.29" },
+    { "title": "Commanding Figures", "page": "p.31" }
+  ],
+  "iconLegend": { "jump": true, "flying": true, "teleport": true }
+}
