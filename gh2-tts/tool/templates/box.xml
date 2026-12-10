@@ -1,0 +1,18 @@
+<Panel rotation="0 90 270">
+  <Defaults>
+    <Image preserveAspect="true" color="Black" />
+  </Defaults>
+  <Panel id="top" position="0 705 0" rotation="90 0 0">
+    <Image id="top-image" image="__ICON__" width="250" height="250"/>
+  </Panel>
+  <Panel id="front" position="200 350 -205" width="600" height="600">
+    <Mask image="character-box-mask-front">
+      <Image id="front-image" image="__ICON__"/>
+    </Mask>
+  </Panel>
+  <Panel id="side" position="201 350 -205" rotation="0 -90 0" width="600" height="600">
+    <Mask image="character-box-mask-side">
+      <Image id="side-image" image="__ICON__"/>
+    </Mask>
+  </Panel>
+</Panel>

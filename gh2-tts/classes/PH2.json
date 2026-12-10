@@ -1,0 +1,39 @@
+{
+  "id": "PH2",
+  "game": "gh2",
+  "name": "Plagueherald",
+  "race": "Harrower",
+  "hp": "Low",
+  "icon": "gh-squidface",
+  "thumbnail": "gh2e-squidface",
+  "handSize": 10,
+  "traits": [
+    "Arcane",
+    "Intimidating",
+    "Outcast"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-1% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% \"Give the target or one enemy within %range% 2 of the target Plague\" card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %curse% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% %immobilize% card",
+    "  checks: 2",
+    "- perk: Replace two %amd-plus-1% cards with two %amd-plus-2% cards",
+    "- perk: Add one %amd-plus-1% %stun% card",
+    "  checks: 2",
+    "- perk: Add three \"Give the target or one enemy within %range% 2 of the target %poison%\" %rolling% cards",
+    "- perk: Add two \"%heal% 1, ally\" %rolling% cards",
+    "- perk: Ignore scenario effects and add one %amd-plus-1% card",
+    "- perk: You have %flying%",
+    "- perk: Whenever you heal from a long rest, you may remove %poison% from on ally to add +1 %heal%",
+    "- perk: Once each scenario, when an enemy that has a Plague would die, you first control that enemy and have it perform the abilities on its ability card, adding Plague to all its attack, then it dies",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: In a single turn, kill 3 or more enemies without drawing an attack modifier card",
+    "- mastery: In a single scenario, either apply or remove %poison% from an ally or enemy each round"
+  ]
+}

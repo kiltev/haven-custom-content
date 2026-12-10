@@ -1,0 +1,39 @@
+{
+  "id": "HA",
+  "game": "merc",
+  "name": "Hail",
+  "race": "Aesther",
+  "hp": "Medium",
+  "icon": "mp-hail",
+  "thumbnail": "mp-hail",
+  "handSize": 9,
+  "traits": [
+    "Chaotic",
+    "Educated",
+    "Resourceful"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-2% card with one %amd-plus-0% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% \"%wound% or %immobilize%\" card",
+    "  checks: 2",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-1% %wild% card",
+    "  checks: 2",
+    "- perk: Replace two %amd-plus-0% cards with one %amd-plus-1% \"%poison% or %muddle%\" card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% \"%heal% 1, ally\" %rolling% card",
+    "  checks: 2",
+    "- perk: Replace two %amd-plus-1% cards with two %amd-plus-2% cards",
+    "- perk: Add one %amd-plus-1% %stun% card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-3% \"%safeguard% ally\" card",
+    "  checks: 2",
+    "- perk: Ignore negative scenario effects and add two %amd-plus-1% cards",
+    "- perk: Whenever you short rest, you may choose which card to lose",
+    "- perk: Your and your allies' enhancements cost five gold less and whenever an ally enhances a card, you gain five gold",
+    "- perk: Monsters add one %amd-plus-1% \"Hail gains 1 Resolve\" card to their attack modifier deck"
+  ],
+  "masteries": [
+    "- mastery: For an entire scenario, gain at least 1 Resolve each round",
+    "- mastery: In a single scenario, across three consecutive rounds, spend at least 3 Resolve each round"
+  ]
+}

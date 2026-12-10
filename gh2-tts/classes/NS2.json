@@ -1,0 +1,38 @@
+{
+  "id": "NS2",
+  "game": "gh2",
+  "name": "Nightshroud",
+  "race": "Aesther",
+  "hp": "Medium",
+  "icon": "gh-eclipse",
+  "thumbnail": "gh2e-eclipse",
+  "handSize": 9,
+  "traits": [
+    "Chaotic",
+    "Intimidating",
+    "Nimble"
+  ],
+  "perks": [
+    "- perk: Remove one %amd-minus-2% card",
+    "- perk: Remove two %amd-minus-1% cards",
+    "  checks: 2",
+    "- perk: 'Replace one %amd-minus-1% card with two \"After the attack ability, grant one adjacent ally or self: %teleport% 2\" %rolling% cards'",
+    "- perk: Replace one %amd-null% card with one %amd-minus-2% card",
+    "- perk: Replace two %amd-plus-0% cards with two %amd-plus-1% \"If this attack kills the target, shuffle one %curse% card into the monster attack modifier deck\" cards",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-2% %dark% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-1% card with one %amd-plus-0% \"Place one Tear in a hex adjacent to the target\" card",
+    "  checks: 2",
+    "- perk: Ignore scenario effects and add two %amd-plus-1% cards",
+    "- perk: Whenever you long rest, you may %dark%",
+    "- perk: Once each scenario, during your turn, place one Tear in an adjacent hex",
+    "  linked: 2",
+    "- perk: If a %curse% causes an enemy to deal no damage during its attack, that enemy suffers 3 damage",
+    "  linked: 3"
+  ],
+  "masteries": [
+    "- mastery: In a single scenario, infuse or consume %dark% during each of your turns",
+    "- mastery: In a single scenario, perform an attack ability during your turn in 5 consecutive rounds"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "ST2",
+  "game": "gh2",
+  "name": "Soultether",
+  "race": "Aesther",
+  "hp": "Low",
+  "icon": "gh-circles",
+  "thumbnail": "gh2e-circles",
+  "handSize": 12,
+  "traits": [
+    "Arcane",
+    "Chaotic",
+    "Resourceful"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-2% card with one %amd-plus-0% card",
+    "- perk: 'Replace one %amd-minus-1% card with one %amd-plus-0% \"After the attack ability, grant one of your summons: %teleport% 2\" card'",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% \"%invisible% %target% 1 of your summons\" card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with two %wound% %rolling% cards",
+    "- perk: Replace one %amd-plus-0% card with two %poison% %rolling% cards",
+    "- perk: Replace two %amd-plus-1% cards with two %amd-plus-1% %curse% cards",
+    "- perk: Add one %amd-plus-2% %fire/air% card",
+    "- perk: Add one %amd-plus-2% %fire/dark% card",
+    "- perk: Add one %amd-plus-2% %air/dark% card",
+    "- perk: Ignore scenario effects and add two %amd-plus-1% cards",
+    "- perk: At the beginning of each round in which you long rest, all your summons gain %shield% 1 for the round",
+    "- perk: Once each scenario, during your turn, %teleport% one of your summons to an empty hex adjacent to you",
+    "- perk: Once each scenario, during ordering of initiative, after all ability cards have been revealed, all your summons gain %invisible%",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: Perform 3 different summon actions before your first rest and keep those cards in your active area for the entire scenario",
+    "- mastery: Perform 6 different summon abilities from your ability cards over the course of the first rounds of 6 scenarios"
+  ]
+}

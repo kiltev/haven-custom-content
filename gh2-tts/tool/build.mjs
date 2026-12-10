@@ -1,0 +1,146 @@
+import fs from "node:fs";
+import path from "node:path";
+import { parseArgs } from "node:util";
+import { classIcon, standeeTexture, trackerToken } from "./art.mjs";
+import { abilityCardBack, officialAbilityBack } from "./card-back.mjs";
+import { classIconSourceUrl, fetchAbilityCards, fetchBuffer, fetchCharacterRecord, publishedMatUrl } from "./catalog.mjs";
+import { classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
+import {
+  CLASSES_DIRECTORY,
+  DEFAULT_GENERATOR_ORIGIN,
+  GAMES,
+  GENERATOR_EDITION,
+  HP_PROGRESSION_STARTING_HEALTH,
+  MATS_DIRECTORY,
+  SAVED_OBJECTS_DIRECTORY,
+  SAVED_OBJECT_PREFIX,
+  STARTING_LEVELS,
+} from "./config.mjs";
+import { hexToHsl } from "./colors.mjs";
+import { matPalette } from "./mat-palette.mjs";
+import { editDerivedDeck } from "./deck-edits.mjs";
+import { generatedMat } from "./generated-mat.mjs";
+import { cleanedMat } from "./scanned-mat.mjs";
+import { renderWithGenerator } from "./generator.mjs";
+import { savedObject } from "./saved-object.mjs";
+
+const EMPTY_NOTES = "- custom: ";
+const MAT_FILE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
+const SHEET_MATDATA_VERSION = 1;
+const CLASS_COLORED_REMINDER_GROUPS = ["banners", "underbanners", "title-background"];
+
+function readSpec(classId) {
+  return JSON.parse(fs.readFileSync(path.join(CLASSES_DIRECTORY, `${classId}.json`), "utf8"));
+}
+
+function reminderDeck(classColor) {
+  const color = hexToHsl(classColor);
+  return { cardEdition: GENERATOR_EDITION, cardColors: Object.fromEntries(CLASS_COLORED_REMINDER_GROUPS.map((group) => [group, color])) };
+}
+
+function generatorMatData(spec, iconUrl, classColor) {
+  const sheet = { perks: spec.perks.join("\n"), masteries: spec.masteries.join("\n"), notes: EMPTY_NOTES };
+  const identity = { name: spec.name, race: spec.race, icon: iconUrl, templateId: GENERATOR_EDITION, edition: GENERATOR_EDITION };
+  return { ...identity, sheet, deck: reminderDeck(classColor), sheetVersion: SHEET_MATDATA_VERSION };
+}
+
+async function abilityBack(spec, icon, matBuffer) {
+  if (GAMES[spec.game].officialAbilityBack) return officialAbilityBack(spec.game, spec.id);
+  return abilityCardBack(icon, await matPalette(matBuffer), spec.name);
+}
+
+function suppliedMatPath(classId) {
+  return MAT_FILE_EXTENSIONS.map((extension) => path.join(MATS_DIRECTORY, `${classId}${extension}`)).find(fs.existsSync);
+}
+
+async function classMat(spec, icon, color, generatorOrigin) {
+  const supplied = suppliedMatPath(spec.id);
+  if (supplied) return { url: null, buffer: await cleanedMat(fs.readFileSync(supplied)) };
+  const url = await publishedMatUrl(spec.game, spec.name);
+  if (url) return { url, buffer: await fetchBuffer(url) };
+  return { url: null, buffer: await generatedMat(generatorOrigin, spec, icon, color) };
+}
+
+async function classArt(spec, icon, color, mat) {
+  return {
+    icon,
+    standee: await standeeTexture(mat.buffer, color),
+    abilityBack: await abilityBack(spec, icon, mat.buffer),
+    tracker: await trackerToken(icon, color),
+    ...(mat.url ? {} : { mat: mat.buffer }),
+  };
+}
+
+function pngDataUrl(buffer) {
+  return `data:image/png;base64,${buffer.toString("base64")}`;
+}
+
+function splitByStartingLevel(abilityCards) {
+  return {
+    startingCards: abilityCards.filter((card) => STARTING_LEVELS.has(card.level)),
+    advancedCards: abilityCards.filter((card) => !STARTING_LEVELS.has(card.level)),
+  };
+}
+
+function classUrls(spec, useLocalFiles, matUrl) {
+  const assetUrls = classAssetUrls(spec.id, useLocalFiles);
+  return { ...assetUrls, mat: matUrl ?? assetUrls.mat };
+}
+
+async function describeClass(spec, record, generated, useLocalFiles, matUrl) {
+  const abilityCards = await fetchAbilityCards(spec.game, spec.id);
+  return {
+    ...spec,
+    ...splitByStartingLevel(abilityCards),
+    color: record.colour,
+    startingHealth: HP_PROGRESSION_STARTING_HEALTH[spec.hp],
+    perksTable: generated["perks.lua"].toString("utf8"),
+    sheetScript: generated["sheet.lua"].toString("utf8"),
+    sprites: await spriteSheets(generated),
+    urls: classUrls(spec, useLocalFiles, matUrl),
+  };
+}
+
+function writeSavedObject(klass) {
+  const target = path.join(SAVED_OBJECTS_DIRECTORY, `${SAVED_OBJECT_PREFIX}${klass.name}.json`);
+  fs.writeFileSync(target, JSON.stringify(savedObject(klass), null, 2));
+  return target;
+}
+
+async function buildClass(classId, options) {
+  const spec = readSpec(classId);
+  const record = await fetchCharacterRecord(spec.game, spec.id);
+  const icon = await classIcon(await fetchBuffer(classIconSourceUrl(spec.icon)));
+  const mat = await classMat(spec, icon, record.colour, options.generator);
+  const matData = generatorMatData(spec, pngDataUrl(icon), record.colour);
+  const generated = await renderWithGenerator(options.generator, matData, editDerivedDeck);
+  const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, record.colour, mat));
+  const savedObjectPath = writeSavedObject(await describeClass(spec, record, generated, options.local, mat.url));
+  console.log(`${spec.name}: assets in ${assetsDirectory}, saved object ${savedObjectPath}`);
+}
+
+const { values, positionals } = parseArgs({
+  allowPositionals: true,
+  options: { generator: { type: "string", default: DEFAULT_GENERATOR_ORIGIN }, local: { type: "boolean", default: false } },
+});
+
+function allClassIds() {
+  return fs.readdirSync(CLASSES_DIRECTORY).map((file) => path.basename(file, ".json"));
+}
+
+async function buildReportingFailure(classId) {
+  try {
+    await buildClass(classId, values);
+    return [];
+  } catch (error) {
+    console.error(`${classId}: ${error.message}`);
+    return [classId];
+  }
+}
+
+const failed = [];
+for (const classId of positionals.length ? positionals : allClassIds()) failed.push(...(await buildReportingFailure(classId)));
+if (failed.length) {
+  console.error(`Failed: ${failed.join(", ")}`);
+  process.exitCode = 1;
+}

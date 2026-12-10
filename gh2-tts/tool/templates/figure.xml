@@ -1,0 +1,129 @@
+<!-- include Figures/CharacterMini.xml -->
+<Defaults>
+  <Button fontSize="80" fontStyle="Bold" textColor="#FFFFFF" color="#00000000"/>
+  <Text fontSize="80" fontStyle="Bold" color="#FFFFFF"/>
+</Defaults>
+
+<Panel id="Frame" scale="0.2 0.2">
+  <Panel>
+     <!-- include ../Frames/HealthBar.xml -->
+     <Panel id="HealthBar" active="false">
+       <Panel color="#000000" height="100" width="600">
+         <ProgressBar id="progressBar" height="90" width="590" showPercentageText="false" color="#000000" percentage="100" fillImageColor="#710000">
+           <!-- Defeat monster at 0 hp -->
+           <Panel id="defeatPanel" height="100" width="600" offsetXY="0 0" active="false">
+             <Button onClick="defeatClick" text="Defeat"/>
+           </Panel>
+           <!-- Health Bar -->
+           <HorizontalLayout>
+             <Panel id="healthSubPanel" active="true" width="30">
+               <Button id="subHP" onClick="hits(sub)" text="-"></Button>
+             </Panel>
+             <Panel id="healthSubMaxPanel" active="false" width="30">
+               <Button id="subMax" onClick="hits(subMax)" text="◄"></Button>
+             </Panel>
+             <Panel id="health" width="300">
+               <Text id="healthText" width="600"></Text>
+             </Panel>
+             <Panel id="healthAddMaxPanel" active="false" width="30">
+               <Button id="addMax" onClick="hits(addMax)" text="►"></Button>
+             </Panel>
+             <Panel id="healthAddPanel" active="true" width="30">
+               <Button id="addHP" onClick="hits(add)" text="+"></Button>
+             </Panel>
+           </HorizontalLayout>
+           <Button id="editButton" onClick="toggleEditHealth" width="300"></Button>
+         </ProgressBar>
+       </Panel>
+     </Panel>
+
+     <!-- include ../Frames/HealthBar.xml -->
+     <!-- include ../Frames/ResourceBar.xml -->
+     <Panel id="rb.main.panel" offsetXY="0 -100">
+       <Defaults>
+         <ProgressBar class="rb.progress" height="90" width="590" showPercentageText="false" color="#000000" percentage="100"
+                      fillImageColor="#710000"/>
+         <Button class="rb.button" onClick="resourceBarHit" width="30"/>
+         <Panel class="rb.icon.panel" height="200" width="150" active="false"/>
+       </Defaults>
+
+       <Panel id="rb.1.panel" active="false">
+         <Panel color="#000000" height="100" width="600">
+           <ProgressBar id="rb.1.progressBar" class="rb.progress">
+             <HorizontalLayout>
+               <Button id="rb.1.resource.sub" class="rb.button" text="-"/>
+               <Text id="rb.1.resource.text" width="300"/>
+               <Button id="rb.1.resource.add" class="rb.button" text="+"/>
+             </HorizontalLayout>
+             <Button id="rb.1.resource.edit" onClick="toggleEditResource" width="300"/>
+           </ProgressBar>
+         </Panel>
+         <Panel id="rb.1.icon.panel" class="rb.icon.panel" offsetXY="390 0">
+           <Image id="rb.1.icon" height="150" width="150" offsetXY="0 0 0" preserveAspect="true" image=""/>
+         </Panel>
+       </Panel>
+
+       <Panel id="rb.2.panel" active="false" offsetXY="0 -100">
+         <Panel color="#000000" height="100" width="600">
+           <ProgressBar id="rb.2.progressBar" class="rb.progress">
+             <HorizontalLayout>
+               <Button id="rb.2.resource.sub" class="rb.button" text="-"/>
+               <Text id="rb.2.resource.text" width="300"/>
+               <Button id="rb.2.resource.add" class="rb.button" text="+"/>
+             </HorizontalLayout>
+             <Button id="rb.2.resource.edit" onClick="toggleEditResource" width="300"/>
+           </ProgressBar>
+         </Panel>
+         <Panel id="rb.2.icon.panel" class="rb.icon.panel" offsetXY="-390 0">
+           <Image id="rb.2.icon" height="150" width="150" offsetXY="0 0 0" preserveAspect="true" image=""/>
+         </Panel>
+       </Panel>
+
+       <Panel id="rb.3.panel" active="false" offsetXY="0 -200">
+         <Panel color="#000000" height="100" width="600">
+           <ProgressBar id="rb.3.progressBar" class="rb.progress">
+             <HorizontalLayout>
+               <Button id="rb.3.resource.sub" class="rb.button" text="-"/>
+               <Text id="rb.3.resource.text" width="300"/>
+               <Button id="rb.3.resource.add" class="rb.button" text="+"/>
+             </HorizontalLayout>
+             <Button id="rb.3.resource.edit" onClick="toggleEditResource" width="300"/>
+           </ProgressBar>
+         </Panel>
+         <Panel id="rb.3.icon.panel" class="rb.icon.panel" offsetXY="390 0">
+           <Image id="rb.3.icon" height="150" width="150" offsetXY="0 0 0" preserveAspect="true" image=""/>
+         </Panel>
+       </Panel>
+     </Panel>
+
+     <!-- include ../Frames/ResourceBar.xml -->
+     <!-- include ../Frames/StanceBar.xml -->
+     <Panel id="sb.panel" active="false" offsetXY="0 -100">
+       <Panel id="sb.stance.panel" color="#03f748" height="100" width="600">
+         <Button id="sb.stance.left" textColor="#000000" height="100" width="100" offsetXY="-255 0" onClick="stanceLeft"
+                 text="◄"/>
+         <Text id="sb.stance.text"/>
+         <Button id="sb.stance.right" textColor="#000000" height="100" width="100" offsetXY="255 0" onClick="stanceRight"
+                 text="►"/>
+       </Panel>
+       <Panel id="sb.icon.panel" height="200" width="150" offsetXY="-390 0" active="false">
+         <Image id="sb.icon" height="150" width="150" image="" offsetXY="0 0 0" preserveAspect="true"/>
+       </Panel>
+     </Panel>
+
+     <!-- include ../Frames/StanceBar.xml -->
+  </Panel>
+  <Panel offsetXY="0 210">
+    <!-- include ../Frames/ConditionsPanel.xml -->
+    <Panel id="statePanel" height="260" width="-5">
+      <VerticalLayout>
+        <HorizontalLayout id="Conditions" spacing="5">
+        </HorizontalLayout>
+      </VerticalLayout>
+    </Panel>
+
+    <!-- include ../Frames/ConditionsPanel.xml -->
+  </Panel>
+</Panel>
+
+<!-- include Figures/CharacterMini.xml -->

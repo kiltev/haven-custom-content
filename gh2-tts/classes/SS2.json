@@ -1,0 +1,37 @@
+{
+  "id": "SS2",
+  "game": "gh2",
+  "name": "Soothsinger",
+  "race": "Quatryl",
+  "hp": "Low",
+  "icon": "gh-music-note",
+  "thumbnail": "gh2e-music-note",
+  "handSize": 11,
+  "traits": [
+    "Educated",
+    "Nimble",
+    "Persuasive"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-2% card with one %amd-minus-2% \"%bless% %target% 2\" card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% \"Skip moving your character tokens on active Song at the end of this round\" card",
+    "  checks: 3",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% %stun% card",
+    "  checks: 2",
+    "- perk: Replace two %amd-plus-0% cards with one %amd-plus-1% \"%strengthen% ally\" card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card and one %amd-plus-1% card with two %amd-plus-2% cards",
+    "  checks: 2",
+    "- perk: 'Add one \"Grant one ally: %move% 2 or %attack% 2\" %rolling% card'",
+    "  checks: 3",
+    "- perk: Add three %curse% %rolling% cards",
+    "- perk: At the end of each scenario, each character in that scenario gains %xp% 8 if you completed your battle goal",
+    "- perk: Whenever you perform a Song, if you have any unused Notes, gain one Note of your choice in addition to any other Note gained that round",
+    "- perk: During ordering of initiative in rounds in which you declare a long rest, gain one Note of your choice, and each of your allies may decrease their initiative by 10",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: In a single scenario, perform 7 different Song actions",
+    "- mastery: In a single scenario, create 20 or more Notes and use each Note you create in a Song"
+  ]
+}

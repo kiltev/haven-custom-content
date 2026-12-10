@@ -1,0 +1,39 @@
+{
+  "id": "BR2",
+  "game": "gh2",
+  "name": "Bruiser",
+  "race": "Inox",
+  "hp": "High",
+  "icon": "gh-brute",
+  "thumbnail": "gh2e-bruiser",
+  "handSize": 10,
+  "traits": [
+    "Intimidating",
+    "Strong",
+    "Armored"
+  ],
+  "perks": [
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-1% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-minus-1% card with one \"%shield% 1\" %rolling% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one \"Add this card to your active area. On the next attack targeting you performed by an adjacent enemy, discard this card to gain %retaliate% 2 for the attack\" %rolling% card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-0% %stun% card",
+    "- perk: Add one %amd-plus-1% \"%heal% 2, self\" card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-2% %push% 2 card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-3% card",
+    "- perk: Add one %disarm% %rolling% card and one %muddle% %rolling% card",
+    "- perk: Ignore item %item-minus-1% effects and add two %amd-plus-1% cards",
+    "- perk: 'Once each scenario, during your turn, you may perform: %loot% 1, if this ability loots at least one money token, you may %refresh% one %equip-body% item'",
+    "  linked: 2",
+    "- perk: Whenever you long rest, add +1 %move% to your first move ability the following round",
+    "- perk: Each character gains advantage on their first attack during the first round of each scenario"
+  ],
+  "masteries": [
+    "- mastery: In 3 different scenarios, kill an enemy that you Pushed or Pulled that round",
+    "- mastery: In a single scenario, across 3 consecutive rounds, play 6 different ability cards and cause enemies to suffer 7 or more damage during each of those rounds"
+  ]
+}

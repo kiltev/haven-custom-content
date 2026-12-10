@@ -1,0 +1,37 @@
+{
+  "id": "BE2",
+  "game": "gh2",
+  "name": "Berserker",
+  "race": "Inox",
+  "hp": "High",
+  "icon": "gh-lightning",
+  "thumbnail": "gh2e-lightning",
+  "handSize": 9,
+  "traits": [
+    "Chaotic",
+    "Intimidating",
+    "Strong"
+  ],
+  "perks": [
+    "- perk: Remove one %amd-minus-2% card",
+    "- perk: Replace one %amd-minus-1% card with one \"%heal% 1, self\" %rolling% card",
+    "  checks: 3",
+    "- perk: Replace two %amd-plus-0% cards with one %amd-plus-1% \"You may suffer 2 damage to add +2 %attack%\" card",
+    "  checks: 2",
+    "- perk: Replace one %amd-plus-0% card with two %wound% %rolling% cards",
+    "- perk: Add one %amd-plus-2% %fire% card",
+    "  checks: 2",
+    "- perk: Add one %stun% %rolling% card",
+    "- perk: Add one %amd-double% \"Suffer damage equal to half your current hit point value (rounded down)\" card",
+    "- perk: Ignore item %item-minus-1% effects and add one %amd-plus-1% card",
+    "- perk: Whenever you heal from a long rest, add +1 %heal%",
+    "- perk: 'Once each scenario, when damage from an attack would reduce your current hit point value to less than 1, instead set your current hit point value to 1 and perform: %attack% 2, %target% the attacker'",
+    "  linked: 2",
+    "- perk: 'At the end of each of your turns, you may control all adjacent enemies: %attack% +0 %target% Berserker'",
+    "  linked: 3"
+  ],
+  "masteries": [
+    "- mastery: Kill 20 enemies with your retaliate",
+    "- mastery: In a single scenario, end all your turns with your hit point value at half your maximum or lower without exhausting"
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "CA",
+  "game": "merc",
+  "name": "Cassandra",
+  "race": "Aesther",
+  "hp": "Low",
+  "icon": "mp-cassandra",
+  "thumbnail": "mp-cassandra",
+  "handSize": 10,
+  "traits": [
+    "Arcane",
+    "Outcast",
+    "Resourceful"
+  ],
+  "perks": [
+    "- perk: Remove one %amd-minus-2% card",
+    "- perk: Remove two %amd-minus-1% cards",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% \"%bless% self or 1 ally\" card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-2% \"Add +1 %attack% if the top card of the monster attack modifier deck is revealed\" card",
+    "  checks: 3",
+    "- perk: Replace one %amd-plus-0% card with one %amd-plus-2% %light/dark% card",
+    "  checks: 2",
+    "- perk: Add one %amd-plus-1% \"Place this card in your active area. When you next place a rift, discard this card to place another rift within %range% 1 of it\" %rolling% card",
+    "  checks: 2",
+    "- perk: Ignore negative scenario effects and add two %amd-plus-1% cards",
+    "- perk: Whenever you long rest, you may read one unread section from the current scenario's \"Section Links\"",
+    "- perk: Whenever you place a rift, you may perform \"%pull% 1, %target% 1 ally or enemy, %range% 1\" as if you occupied a hex containing a rift",
+    "  linked: 2",
+    "- perk: Whenever a deck is shuffled, you may set aside all revealed cards from that deck and place them back on top after shuffling",
+    "  linked: 2"
+  ],
+  "masteries": [
+    "- mastery: For an entire scenario, reveal at least one card from an attack modifier deck or monster ability card deck each round",
+    "- mastery: Target 6 figures with an ability that targets figures occupying hexes containing rift"
+  ]
+}

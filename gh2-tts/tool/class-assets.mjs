@@ -1,0 +1,71 @@
+import fs from "node:fs";
+import path from "node:path";
+import { pathToFileURL } from "node:url";
+import sharp from "sharp";
+import { ASSETS_DIRECTORY, DECK_COLUMNS, GENERATED_CARD_HEIGHT, PUBLISHED_ASSETS_BASE } from "./config.mjs";
+
+const JPEG_QUALITY = 90;
+
+export const ASSET_FILES = {
+  sheet: "sheet.jpg",
+  modifiers: "attack-modifiers.jpg",
+  reminders: "reminders.png",
+  remindersBack: "reminders-back.png",
+  abilityBack: "ability-back.png",
+  standee: "standee.png",
+  tracker: "tracker.png",
+  icon: "icon.png",
+  mat: "mat.jpg",
+};
+
+function asJpeg(buffer) {
+  return sharp(buffer).flatten({ background: "#ffffff" }).jpeg({ quality: JPEG_QUALITY }).toBuffer();
+}
+
+async function encodedAssets(generated, art) {
+  return {
+    sheet: await asJpeg(generated["sheet.png"]),
+    modifiers: await asJpeg(generated["perks.png"]),
+    reminders: generated["reminders.png"],
+    remindersBack: generated["reminders-back.png"],
+    ...art,
+    ...(art.mat ? { mat: await asJpeg(art.mat) } : {}),
+  };
+}
+
+export async function writeClassAssets(classId, generated, art) {
+  const directory = path.join(ASSETS_DIRECTORY, classId);
+  fs.mkdirSync(directory, { recursive: true });
+  const encoded = await encodedAssets(generated, art);
+  for (const [key, buffer] of Object.entries(encoded)) fs.writeFileSync(path.join(directory, ASSET_FILES[key]), buffer);
+  return directory;
+}
+
+function assetUrl(classId, fileName, useLocalFiles) {
+  if (useLocalFiles) return pathToFileURL(path.join(ASSETS_DIRECTORY, classId, fileName)).href;
+  return `${PUBLISHED_ASSETS_BASE}/${classId}/${fileName}`;
+}
+
+export function classAssetUrls(classId, useLocalFiles) {
+  return Object.fromEntries(Object.entries(ASSET_FILES).map(([key, fileName]) => [key, assetUrl(classId, fileName, useLocalFiles)]));
+}
+
+function namesOf(listing) {
+  return listing
+    .toString("utf8")
+    .split("\n")
+    .map((line) => line.trim())
+    .filter(Boolean);
+}
+
+async function spriteSheet(image, listing, columns) {
+  const { height } = await sharp(image).metadata();
+  return { names: namesOf(listing), columns, rows: Math.round(height / GENERATED_CARD_HEIGHT) };
+}
+
+export async function spriteSheets(generated) {
+  return {
+    modifiers: await spriteSheet(generated["perks.png"], generated["perks-names"], DECK_COLUMNS.modifiers),
+    reminders: await spriteSheet(generated["reminders.png"], generated["reminder-names"], DECK_COLUMNS.reminders),
+  };
+}
