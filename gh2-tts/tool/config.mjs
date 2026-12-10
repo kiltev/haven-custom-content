@@ -7,6 +7,7 @@ export const PROJECT_DIRECTORY = path.dirname(TOOL_DIRECTORY);
 export const CLASSES_DIRECTORY = path.join(PROJECT_DIRECTORY, "classes");
 export const ASSETS_DIRECTORY = path.join(PROJECT_DIRECTORY, "assets");
 export const MATS_DIRECTORY = path.join(PROJECT_DIRECTORY, "mats");
+export const EXTRAS_DIRECTORY = path.join(PROJECT_DIRECTORY, "extras");
 export const TEMPLATES_DIRECTORY = path.join(TOOL_DIRECTORY, "templates");
 export const SAVED_OBJECTS_DIRECTORY = path.join(os.homedir(), "Documents", "My Games", "Tabletop Simulator", "Saves", "Saved Objects");
 export const SAVED_OBJECT_PREFIX = "GH2 ";

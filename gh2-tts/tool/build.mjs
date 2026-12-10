@@ -4,7 +4,8 @@ import { parseArgs } from "node:util";
 import { classIcon, standeeTexture, trackerToken } from "./art.mjs";
 import { abilityCardBack, officialAbilityBack } from "./card-back.mjs";
 import { classIconSourceUrl, fetchAbilityCards, fetchBuffer, fetchCharacterRecord, publishedMatUrl } from "./catalog.mjs";
-import { classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
+import { assetUrl, classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
+import { conditionFile, extrasArt, overlayFile, readExtras, resourceFile } from "./extras.mjs";
 import {
   CLASSES_DIRECTORY,
   DEFAULT_GENERATOR_ORIGIN,
@@ -87,11 +88,34 @@ function classUrls(spec, useLocalFiles, matUrl) {
   return { ...assetUrls, mat: matUrl ?? assetUrls.mat };
 }
 
+function sideDeckLevels(extras) {
+  return new Set(extras.sideDecks.map((sideDeck) => sideDeck.abilityLevel).filter(Boolean));
+}
+
+function sideDeckCards(sideDeck, abilityCards) {
+  if (!sideDeck.abilityLevel) return sideDeck;
+  return { ...sideDeck, abilityCards: abilityCards.filter((card) => card.level === sideDeck.abilityLevel) };
+}
+
+function resolvedExtras(extras, abilityCards, urlOf) {
+  return {
+    ...extras,
+    overlays: extras.overlays.map((overlay) => ({ ...overlay, imageUrl: urlOf(overlayFile(overlay)) })),
+    conditions: extras.conditions.map((condition) => ({ ...condition, imageUrl: urlOf(conditionFile(condition)) })),
+    resources: extras.resources.map((resource) => ({ ...resource, iconUrl: urlOf(resourceFile(resource)) })),
+    sideDecks: extras.sideDecks.map((sideDeck) => sideDeckCards(sideDeck, abilityCards)),
+  };
+}
+
 async function describeClass(spec, record, generated, useLocalFiles, matUrl) {
-  const abilityCards = await fetchAbilityCards(spec.game, spec.id);
+  const allAbilityCards = await fetchAbilityCards(spec.game, spec.id);
+  const extras = readExtras(spec.id);
+  const sideLevels = sideDeckLevels(extras);
+  const abilityCards = allAbilityCards.filter((card) => !sideLevels.has(card.level));
   return {
     ...spec,
     ...splitByStartingLevel(abilityCards),
+    extras: resolvedExtras(extras, allAbilityCards, (fileName) => assetUrl(spec.id, fileName, useLocalFiles)),
     color: record.colour,
     startingHealth: HP_PROGRESSION_STARTING_HEALTH[spec.hp],
     perksTable: generated["perks.lua"].toString("utf8"),
@@ -114,7 +138,8 @@ async function buildClass(classId, options) {
   const mat = await classMat(spec, icon, record.colour, options.generator);
   const matData = generatorMatData(spec, pngDataUrl(icon), record.colour);
   const generated = await renderWithGenerator(options.generator, matData, editDerivedDeck);
-  const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, record.colour, mat));
+  const extraFiles = await extrasArt(readExtras(spec.id), record.colour);
+  const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, record.colour, mat), extraFiles);
   const savedObjectPath = writeSavedObject(await describeClass(spec, record, generated, options.local, mat.url));
   console.log(`${spec.name}: assets in ${assetsDirectory}, saved object ${savedObjectPath}`);
 }

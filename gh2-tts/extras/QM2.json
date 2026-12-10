@@ -1,0 +1,16 @@
+{
+  "resources": [{ "name": "Supplies", "starting": 10, "max": 50, "step": 10, "icon": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/character/token/three-spears-supplies.svg" }],
+  "sideDecks": [
+    {
+      "name": "Supply Items",
+      "sheet": {
+        "face": "https://steamusercontent-a.akamaihd.net/ugc/2017100309087388417/581C1B66DC53C82D57A1538AD9DAA0023CD88E63/",
+        "back": "https://steamusercontent-a.akamaihd.net/ugc/2017100309087949534/500AC18B19E31420355D7C2C214B979874DC832A/",
+        "columns": 5,
+        "rows": 2,
+        "cardShape": "item",
+        "names": ["Sharpened Dirk", "Sturdy Spear", "Scroll of Embers", "Weighted Bolas", "Scroll of Relocation", "Corrosive Coating", "Iron Plate", "Barbed Strip", "Scroll of Foresight"]
+      }
+    }
+  ]
+}

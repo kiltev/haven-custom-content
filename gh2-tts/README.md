@@ -34,9 +34,16 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    portrait, saved as `assets/<ID>/mat.jpg`. The envelope and box use
    FHE's own meshes and textures and draw the icon through FHE's XmlUI layout; the envelope also adds
    `<Name>_Icon` to Global's UI assets so the class unlocker can show it.
-5. `tool/saved-object.mjs` + `tool/lua.mjs` — envelope → box → starting/advanced/AMD decks, figure, mat, sheet,
+5. `extras/<ID>.json` adds class-specific pieces, read by `tool/extras.mjs` (art) and `tool/extras-lua.mjs` (Lua):
+   overlay tokens (a bag of Terrain-tagged tokens FHE places in a player-mat Extra slot, plus `registerOverlay`),
+   conditions (`api_condition_registerCondition` with a stack limit), figure resource tracks (the figure script's
+   `info.resources`, with a per-track step), side decks and a summon. Side decks and the summon are tagged
+   "Remove After Unpack" and placed by the envelope's `onCharacterLoad` extension: decks face down and shuffled
+   in the mat's Extra2 slot, the summon beside the figure with its stats for the character's level, updated again
+   by `onCharacterChangeLevel`. The summon uses FHE's `Figures.Summon` bundle (`tool/templates/summon.*`).
+6. `tool/saved-object.mjs` + `tool/lua.mjs` — envelope → box → starting/advanced/AMD decks, figure, mat, sheet,
    using the FHE bundle halves in `tool/templates/`.
-6. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
+7. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
 
 ## Class specs
 
