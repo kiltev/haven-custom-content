@@ -29,7 +29,7 @@ const TOKEN_SHAPES = { round: trackerToken, rectangle: rectangleToken };
 
 async function tokenArt(iconUrl, classColor, shape = "round") {
   const icon = await classIcon(await fetchBuffer(iconUrl));
-  return TOKEN_SHAPES[shape](await sharp(icon).trim().png().toBuffer(), classColor);
+  return TOKEN_SHAPES[shape](icon, classColor);
 }
 
 function circleSvg(radius, fill) {
