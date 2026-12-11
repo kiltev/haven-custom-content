@@ -14,7 +14,7 @@
   ],
   "perks": [
     "- perk: Replace one %amd-minus-2% card with one %amd-plus-0% card",
-    "- perk: 'Replace one %amd-minus-1% card with one %amd-plus-0% \"After the attack ability, grant one of your summons: %teleport% 2\" card'",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% \"After the attack ability, grant one of your summons: %teleport% 2\" card",
     "  checks: 3",
     "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% \"%invisible% %target% 1 of your summons\" card",
     "  checks: 3",

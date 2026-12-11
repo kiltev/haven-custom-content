@@ -27,7 +27,7 @@
     "- perk: Add one %amd-plus-3% card",
     "- perk: Add one %disarm% %rolling% card and one %muddle% %rolling% card",
     "- perk: Ignore item %item-minus-1% effects and add two %amd-plus-1% cards",
-    "- perk: 'Once each scenario, during your turn, you may perform: %loot% 1, if this ability loots at least one money token, you may %refresh% one %equip-body% item'",
+    "- perk: Once each scenario, during your turn, you may perform: %loot% 1, if this ability loots at least one money token, you may %refresh% one %equip-body% item",
     "  linked: 2",
     "- perk: Whenever you long rest, add +1 %move% to your first move ability the following round",
     "- perk: Each character gains advantage on their first attack during the first round of each scenario"

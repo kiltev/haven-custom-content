@@ -25,9 +25,9 @@
     "- perk: Add one %amd-double% \"Suffer damage equal to half your current hit point value (rounded down)\" card",
     "- perk: Ignore item %item-minus-1% effects and add one %amd-plus-1% card",
     "- perk: Whenever you heal from a long rest, add +1 %heal%",
-    "- perk: 'Once each scenario, when damage from an attack would reduce your current hit point value to less than 1, instead set your current hit point value to 1 and perform: %attack% 2, %target% the attacker'",
+    "- perk: Once each scenario, when damage from an attack would reduce your current hit point value to less than 1, instead set your current hit point value to 1 and perform: %attack% 2, %target% the attacker",
     "  linked: 2",
-    "- perk: 'At the end of each of your turns, you may control all adjacent enemies: %attack% +0 %target% Berserker'",
+    "- perk: At the end of each of your turns, you may control all adjacent enemies: %attack% +0 %target% Berserker",
     "  linked: 3"
   ],
   "masteries": [

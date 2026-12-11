@@ -27,7 +27,7 @@
     "  checks: 2",
     "- perk: Ignore scenario effects and add one %wild% %rolling% card",
     "- perk: At the start of each scenario, you may %wild%",
-    "- perk: 'Whenever you long rest, %wild%%consume%: %wild%'",
+    "- perk: Whenever you long rest, %wild%%consume%: %wild%",
     "- perk: %fire%,%ice%,%air%, and %earth% do not wane at the end of each round",
     "  linked: 3"
   ],

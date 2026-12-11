@@ -3,7 +3,7 @@ import sharp from "sharp";
 import { colorizePixel } from "./colorize.mjs";
 import { hexToHsl } from "./colors.mjs";
 import { TEMPLATES_DIRECTORY } from "./config.mjs";
-import { bevelledIconOver } from "./icon-bevel.mjs";
+import { shadedIconOver } from "./icon-shade.mjs";
 
 const STANDEE_SIZE = 1024;
 const STANDEE_BASE_STRIP_WIDTH = 222;
@@ -13,8 +13,15 @@ const MAT_PORTRAIT_REGION = { left: 98, top: 78, width: 376, height: 522 };
 const MAT_REFERENCE_WIDTH = 1360;
 
 const TRACKER_ICON_SIZE = 200;
-const TRACKER_ICON_INK = [0, 0, 0];
-const TRACKER_ICON_INK_HEX = "#000000";
+const ICON_SHAPE_INK = "#000000";
+const TRACKER_DISC_CENTER = 162;
+const TRACKER_DISC_INSCRIBED_HALF = 90;
+const CARD_TOKEN_WIDTH = 286;
+const CARD_TOKEN_HEIGHT = 198;
+const CARD_TOKEN_CORNER_RATIO = 0.3;
+const CARD_TOKEN_BORDER = 6;
+const CARD_TOKEN_ICON_RATIO = 0.8;
+const CARD_TOKEN_BORDER_COLOR = "#1a1a1a";
 const TRACKER_BASE_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-base.png");
 const TRACKER_DISC_MASK_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-disc-mask.png");
 const RGBA_CHANNELS = 4;
@@ -100,6 +107,34 @@ async function colorizedTracker(classColor) {
 }
 
 export async function trackerToken(iconBuffer, classColor) {
-  const iconShape = await inkedIcon(iconBuffer, TRACKER_ICON_SIZE, TRACKER_ICON_INK_HEX);
-  return bevelledIconOver(await colorizedTracker(classColor), iconShape, TRACKER_ICON_INK);
+  const iconShape = await inkedIcon(iconBuffer, TRACKER_ICON_SIZE, ICON_SHAPE_INK);
+  return shadedIconOver(await colorizedTracker(classColor), iconShape, classColor);
+}
+
+function diagonalCornersPath(inset, width, height) {
+  const corner = Math.min(width, height) * CARD_TOKEN_CORNER_RATIO;
+  const right = inset + width;
+  const bottom = inset + height;
+  const arc = `A ${corner} ${corner} 0 0 1`;
+  return `M ${inset + corner} ${inset} H ${right} V ${bottom - corner} ${arc} ${right - corner} ${bottom} H ${inset} V ${inset + corner} ${arc} ${inset + corner} ${inset} Z`;
+}
+
+function roundedRectangleSvg(inset, fill) {
+  const shape = `<path d="${diagonalCornersPath(inset, CARD_TOKEN_WIDTH - inset * 2, CARD_TOKEN_HEIGHT - inset * 2)}" fill="${fill}"/>`;
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${CARD_TOKEN_WIDTH}" height="${CARD_TOKEN_HEIGHT}">${shape}</svg>`);
+}
+
+async function rectangleTexture(classColor) {
+  const inscribedSide = TRACKER_DISC_INSCRIBED_HALF * 2;
+  const longSide = Math.max(CARD_TOKEN_WIDTH, CARD_TOKEN_HEIGHT);
+  const crop = { width: Math.round((inscribedSide * CARD_TOKEN_WIDTH) / longSide), height: Math.round((inscribedSide * CARD_TOKEN_HEIGHT) / longSide) };
+  Object.assign(crop, { left: TRACKER_DISC_CENTER - Math.round(crop.width / 2), top: TRACKER_DISC_CENTER - Math.round(crop.height / 2) });
+  const texture = await sharp(await colorizedTracker(classColor)).extract(crop).resize(CARD_TOKEN_WIDTH, CARD_TOKEN_HEIGHT).toBuffer();
+  const face = await sharp(texture).composite([{ input: roundedRectangleSvg(CARD_TOKEN_BORDER, CARD_TOKEN_BORDER_COLOR), blend: "dest-in" }]).png().toBuffer();
+  return sharp(roundedRectangleSvg(0, CARD_TOKEN_BORDER_COLOR)).composite([{ input: face }]).png().toBuffer();
+}
+
+export async function rectangleToken(iconBuffer, classColor) {
+  const iconShape = await inkedIcon(iconBuffer, Math.round(Math.min(CARD_TOKEN_WIDTH, CARD_TOKEN_HEIGHT) * CARD_TOKEN_ICON_RATIO), ICON_SHAPE_INK);
+  return shadedIconOver(await rectangleTexture(classColor), iconShape, classColor);
 }

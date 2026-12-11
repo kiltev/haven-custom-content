@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { classIcon, trackerToken } from "./art.mjs";
+import { classIcon, rectangleToken, trackerToken } from "./art.mjs";
 import { fetchBuffer } from "./catalog.mjs";
 import { EXTRAS_DIRECTORY } from "./config.mjs";
 
@@ -25,9 +25,11 @@ function fileSlug(name) {
   return name.toLowerCase().replaceAll(" ", "-");
 }
 
-async function tokenArt(iconUrl, classColor) {
+const TOKEN_SHAPES = { round: trackerToken, rectangle: rectangleToken };
+
+async function tokenArt(iconUrl, classColor, shape = "round") {
   const icon = await classIcon(await fetchBuffer(iconUrl));
-  return trackerToken(await sharp(icon).trim().png().toBuffer(), classColor);
+  return TOKEN_SHAPES[shape](await sharp(icon).trim().png().toBuffer(), classColor);
 }
 
 function circleSvg(radius, fill) {
@@ -89,7 +91,7 @@ export async function extrasArt(extras, classColor) {
   const entries = [
     ...(await Promise.all(extras.overlays.map(async (overlay) => [overlayFile(overlay), await overlayArt(overlay, classColor)]))),
     ...(await Promise.all(extras.conditions.map(async (condition) => [conditionFile(condition), await conditionArt(condition.image)]))),
-    ...(await Promise.all(extras.resources.map(async (resource) => [resourceFile(resource), await tokenArt(resource.icon, classColor)]))),
+    ...(await Promise.all(extras.resources.map(async (resource) => [resourceFile(resource), await tokenArt(resource.icon, classColor, resource.shape)]))),
   ];
   return Object.fromEntries(entries);
 }
