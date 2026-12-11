@@ -1,0 +1,3 @@
+{
+  "conditions": [{ "name": "Plague", "image": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/condition/plague.svg", "max": 3 }]
+}

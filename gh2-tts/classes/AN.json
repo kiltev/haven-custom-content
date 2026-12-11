@@ -28,7 +28,7 @@
     "- perk: Ignore negative scenario effects and remove one %amd-plus-0% card",
     "- perk: Whenever you long rest, you may %air/dark%",
     "- perk: Once each scenario, during your turn, all enemies adjacent to a wall suffer 1 damage",
-    "- perk: 'At the start of the first round of each scenario, after all ability cards have been revealed, control one enemy within %range% 5: %move% 2'"
+    "- perk: At the start of the first round of each scenario, after all ability cards have been revealed, control one enemy within %range% 5: %move% 2"
   ],
   "masteries": [
     "- mastery: Have 3 different summons kill 3 enemies each",

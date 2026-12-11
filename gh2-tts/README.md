@@ -19,7 +19,12 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    icon, and reminders the deriver split into drawn rows are folded back into one line of text.
 4. `tool/art.mjs` — class icon (the GHS vector icon named by the spec's `icon`, rendered white at 1024 px),
    standee (mat portrait) and HP tracker token (the greyscale FH-style token in `tool/templates`, its disc
-   colorized: lightness kept, hue and saturation from the class colour), in the class colour.
+   colorized: lightness kept, hue and saturation from the class colour). Its icon multiplies the disc twice by a dark
+   shade of the class colour at 70% (`tool/icon-shade.mjs`), so it darkens the token's colour instead of
+   greying it. Track icons use the same token, or a 13:9 rectangle with its top-left and bottom-right corners rounded when the track's `shape` is
+   `rectangle` (Quartermaster's Supplies);
+   an overlay with a `style` (Nightshroud's Tear) is instead a flat disc: the GHS icon's shapes in one colour,
+   its gaps in another, inside a rim.
    `tool/card-back.mjs` builds the ability card back from the Custom Class Creator's GH2 greyscale layers
    (background, decoration, frame, banner, sides, icon texture). `tool/mat-palette.mjs` samples the
    banner, background and knotwork decoration colours from the class's mat, and each side banner in bands
@@ -34,14 +39,20 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    portrait, saved as `assets/<ID>/mat.jpg`. The envelope and box use
    FHE's own meshes and textures and draw the icon through FHE's XmlUI layout; the envelope also adds
    `<Name>_Icon` to Global's UI assets so the class unlocker can show it.
-5. `tool/saved-object.mjs` + `tool/lua.mjs` — envelope → box → starting/advanced/AMD decks, figure, mat, sheet,
+5. `extras/<ID>.json` adds class-specific pieces, read by `tool/extras.mjs` (art) and `tool/extras-lua.mjs` (Lua):
+   overlay tokens (a bag of Terrain-tagged tokens FHE places in a player-mat Extra slot, plus `registerOverlay`),
+   conditions (`api_condition_registerCondition` with a stack limit), figure resource tracks (the figure script's
+   `info.resources`, with a per-track step), side decks and a summon. Side decks and the summon are tagged
+   "Remove After Unpack" and placed by the envelope's `onCharacterLoad` extension: decks face down and shuffled
+   in the mat's Extra2 slot, the summon beside the figure with its stats for the character's level, updated again
+   by `onCharacterChangeLevel`. The summon uses FHE's `Figures.Summon` bundle (`tool/templates/summon.*`).
+6. `tool/saved-object.mjs` + `tool/lua.mjs` — envelope → box → starting/advanced/AMD decks, figure, mat, sheet,
    using the FHE bundle halves in `tool/templates/`.
-6. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
+7. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
 
 ## Class specs
 
-Specs are generated; edit the importer rather than a spec. A perk line containing `: ` is wrapped in single
-quotes, or the generator's DSL reads it as a key and drops the text.
+Specs are generated; edit the importer rather than a spec.
 
 ## Run
 

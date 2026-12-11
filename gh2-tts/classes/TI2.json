@@ -27,7 +27,7 @@
     "- perk: Ignore scenario effects and add one %amd-plus-0% \"%heal% 1, ally\" card",
     "- perk: Once each scenario, one adjacent ally may use one of your %i%potion%ie% %equip-small-item% items during their turn without it becoming %lost%",
     "- perk: Whenever you perform an action with %lost%, you may %wild%",
-    "- perk: 'Whenever you long rest, you may perform: %heal% 2, %range% 3'",
+    "- perk: Whenever you long rest, you may perform: %heal% 2, %range% 3",
     "  linked: 2"
   ],
   "masteries": [

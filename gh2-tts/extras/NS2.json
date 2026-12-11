@@ -1,0 +1,15 @@
+{
+  "overlays": [
+    {
+      "name": "Tear",
+      "bag": "Tears",
+      "count": 2,
+      "icon": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/action/custom/gh2e-tear.svg",
+      "style": {
+        "shapes": "#10133f",
+        "gaps": "#ffffff",
+        "rim": "#ffffff"
+      }
+    }
+  ]
+}

@@ -33,15 +33,16 @@ async function encodedAssets(generated, art) {
   };
 }
 
-export async function writeClassAssets(classId, generated, art) {
+export async function writeClassAssets(classId, generated, art, extraFiles) {
   const directory = path.join(ASSETS_DIRECTORY, classId);
   fs.mkdirSync(directory, { recursive: true });
   const encoded = await encodedAssets(generated, art);
   for (const [key, buffer] of Object.entries(encoded)) fs.writeFileSync(path.join(directory, ASSET_FILES[key]), buffer);
+  for (const [fileName, buffer] of Object.entries(extraFiles)) fs.writeFileSync(path.join(directory, fileName), buffer);
   return directory;
 }
 
-function assetUrl(classId, fileName, useLocalFiles) {
+export function assetUrl(classId, fileName, useLocalFiles) {
   if (useLocalFiles) return pathToFileURL(path.join(ASSETS_DIRECTORY, classId, fileName)).href;
   return `${PUBLISHED_ASSETS_BASE}/${classId}/${fileName}`;
 }

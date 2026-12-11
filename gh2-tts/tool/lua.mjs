@@ -1,6 +1,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { TEMPLATES_DIRECTORY, X_CARD_LEVEL } from "./config.mjs";
+import {
+  contentRegistrations,
+  extensionRegistration,
+  figureResources,
+  registerClassExtras,
+  resourceStepOverride,
+  unpackExtension,
+} from "./extras-lua.mjs";
+import { luaString, luaValue } from "./lua-text.mjs";
 
 const X_LEVEL_NAME = "X";
 const FIGURE_HEALTH_TEXT_COLOR = "#FFFFFFFF";
@@ -17,10 +26,6 @@ function bundled(templateName, rootBody) {
   return template(`${templateName}.head.lua`) + root.join("\n") + template(`${templateName}.tail.lua`);
 }
 
-function luaString(text) {
-  return JSON.stringify(text);
-}
-
 function abilityLevel(level) {
   return level === X_CARD_LEVEL ? luaString(X_LEVEL_NAME) : String(level);
 }
@@ -35,6 +40,7 @@ function registerClassCall(klass) {
     "    boxGuid = self.getGUID(),",
     `    hp = ClassApi.HpProgression.${klass.hp},`,
     `    tracker = { image = ${luaString(klass.urls.tracker)} },`,
+    ...registerClassExtras(klass.extras),
     klass.perksTable.trimEnd(),
     "    abilities = {",
     ...klass.abilityCards.map(abilityEntry),
@@ -66,13 +72,22 @@ function envelopeOnLoad(klass) {
     "  registerGlobalIcon()",
     `  if self.getPosition().y > ${ENVELOPE_ON_TABLE_HEIGHT} then`,
     ...registerClassCall(klass),
+    ...contentRegistrations(klass.extras),
+    ...extensionRegistration(klass.extras),
     "  end",
     "end",
   ];
 }
 
 export function envelopeScript(klass) {
-  const rootLines = ['local ClassApi = require("api.ClassApi")', "", ...registerGlobalIcon(klass), "", ...envelopeOnLoad(klass)];
+  const rootLines = [
+    'local ClassApi = require("api.ClassApi")',
+    "",
+    ...registerGlobalIcon(klass),
+    "",
+    ...unpackExtension(klass.name, klass.extras),
+    ...envelopeOnLoad(klass),
+  ];
   return bundled("envelope", rootLines.join("\n"));
 }
 
@@ -88,25 +103,46 @@ export function boxXml(klass) {
   return iconXml("box.xml", klass);
 }
 
-function figureInfo(startingHealth, healthColor) {
+function figureInfo(klass) {
   return [
     "info = {",
-    `  hpColour = ${luaString(healthColor)},`,
+    `  hpColour = ${luaString(klass.color)},`,
     `  hpTextColour = ${luaString(FIGURE_HEALTH_TEXT_COLOR)},`,
-    `  startingHealth = ${startingHealth},`,
+    `  startingHealth = ${klass.startingHealth},`,
+    ...figureResources(klass.name, klass.extras.resources, klass.color),
     "}",
   ];
 }
 
-export function figureScript(startingHealth, healthColor) {
+export function figureScript(klass) {
   const rootLines = [
-    ...figureInfo(startingHealth, healthColor),
+    ...figureInfo(klass),
     "",
     `FrameOffset = ${FIGURE_FRAME_OFFSET}`,
     "",
     'require("Figures.CharacterMini")',
+    ...resourceStepOverride(klass.extras.resources),
   ];
   return bundled("figure", rootLines.join("\n"));
+}
+
+const SUMMON_HEALTH_TEXT_COLOR = "#FFFFFF";
+const SUMMON_FRAME_OFFSET = 210;
+const FIRST_LEVEL = 1;
+
+export function summonScript(summon, healthColor) {
+  const stats = { health: summon.health.base + summon.health.perLevel * FIRST_LEVEL, attack: summon.attack, movement: summon.movement };
+  const rootLines = [
+    `stats = ${luaValue(stats)}`,
+    `info = ${luaValue({ hpColor: healthColor, hpTextColor: SUMMON_HEALTH_TEXT_COLOR })}`,
+    `FrameOffset = ${SUMMON_FRAME_OFFSET}`,
+    'require("Figures.Summon")',
+  ];
+  return bundled("summon", rootLines.join("\n"));
+}
+
+export function summonXml() {
+  return template("summon.xml");
 }
 
 export function boxScript() {

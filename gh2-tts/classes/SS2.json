@@ -22,7 +22,7 @@
     "  checks: 2",
     "- perk: Replace one %amd-plus-0% card and one %amd-plus-1% card with two %amd-plus-2% cards",
     "  checks: 2",
-    "- perk: 'Add one \"Grant one ally: %move% 2 or %attack% 2\" %rolling% card'",
+    "- perk: Add one \"Grant one ally: %move% 2 or %attack% 2\" %rolling% card",
     "  checks: 3",
     "- perk: Add three %curse% %rolling% cards",
     "- perk: At the end of each scenario, each character in that scenario gains %xp% 8 if you completed your battle goal",

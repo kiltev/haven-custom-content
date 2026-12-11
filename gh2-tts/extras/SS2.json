@@ -1,0 +1,6 @@
+{
+  "resources": [
+    { "name": "High Notes", "starting": 0, "max": 2, "step": 1, "icon": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/character/token/music-note-high-note.svg" },
+    { "name": "Low Notes", "starting": 0, "max": 2, "step": 1, "icon": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/character/token/music-note-low-note.svg" }
+  ]
+}

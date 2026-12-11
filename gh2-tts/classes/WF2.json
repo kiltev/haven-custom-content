@@ -26,8 +26,8 @@
     "  checks: 2",
     "- perk: Ignore scenario effects and add one %amd-plus-1% \"%safeguard% ally\" card",
     "- perk: Whenever Bear is attacked, treat and %amd-double% attack modifier card the enemy draws as %amd-plus-0% instead",
-    "- perk: 'Once each scenario, during your turn, Command: %move% 4. If Bear exits a hex adjacent to you during this movement, you may %teleport% to an empty hex adjacent to Bear at the end of the movement'",
-    "- perk: 'At the start or end of each of your long rests, you may %air/earth% and reduce your current hit point value by X (X must be at least 1) to Command: %heal% X, self'",
+    "- perk: Once each scenario, during your turn, Command: %move% 4. If Bear exits a hex adjacent to you during this movement, you may %teleport% to an empty hex adjacent to Bear at the end of the movement",
+    "- perk: At the start or end of each of your long rests, you may %air/earth% and reduce your current hit point value by X (X must be at least 1) to Command: %heal% X, self",
     "  linked: 2"
   ],
   "masteries": [

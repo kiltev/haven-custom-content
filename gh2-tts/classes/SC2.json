@@ -25,9 +25,9 @@
     "  checks: 2",
     "- perk: Add one %amd-plus-1% %disarm% card",
     "  checks: 2",
-    "- perk: 'At the end of each of your rests, you may place one of your money tokens in the hex occupied by an enemy within %range% 3 to perform: %attack% 1, %target% that enemy, %range% 3'",
+    "- perk: At the end of each of your rests, you may place one of your money tokens in the hex occupied by an enemy within %range% 3 to perform: %attack% 1, %target% that enemy, %range% 3",
     "- perk: Whenever you complete a city event, draw an attack modifier card as though you were performing an %attack% 4. Gain an amount of gold equal to the damage the attack would have dealt",
-    "- perk: 'Once each scenario, during your turn, you may perform: %invisible%, self'",
+    "- perk: Once each scenario, during your turn, you may perform: %invisible%, self",
     "  linked: 2"
   ],
   "masteries": [

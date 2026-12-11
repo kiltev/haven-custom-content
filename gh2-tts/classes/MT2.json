@@ -13,7 +13,7 @@
     "Persuasive"
   ],
   "perks": [
-    "- perk: 'Replace two %amd-minus-1% cards with one %amd-plus-0% \"After the attack ability, control the target: %move% 1\" card'",
+    "- perk: Replace two %amd-minus-1% cards with one %amd-plus-0% \"After the attack ability, control the target: %move% 1\" card",
     "  checks: 2",
     "- perk: Replace one %amd-plus-0% card with one %amd-plus-1% \"Add +1 %attack% for each negative condition the target has\" card",
     "  checks: 3",
@@ -27,7 +27,7 @@
     "- perk: Ignore scenario effects and add one %amd-plus-1% %rolling% card",
     "- perk: Whenever you control the attack of an enemy, you may have the enemy use your attack modifier deck",
     "- perk: You are considered to be last in initiative order when determining monster focus",
-    "- perk: 'At the end of each of your rests, you may %ice/dark%%consume% to control one enemy within %range% 5: %attack% 1'",
+    "- perk: At the end of each of your rests, you may %ice/dark%%consume% to control one enemy within %range% 5: %attack% 1",
     "  linked: 2"
   ],
   "masteries": [

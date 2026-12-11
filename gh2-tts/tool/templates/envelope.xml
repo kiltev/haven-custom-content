@@ -9,6 +9,6 @@
     <Image id="back-image" image="__ICON__" width="250" height="250"/>
   </Panel>
   <Panel id="top" position="-620 605 0" rotation="90 0 0">
-    <Image id="top-image" image="__ICON__" width="100" height="100"/>
+    <Image id="top-image" image="__ICON__" width="160" height="160"/>
   </Panel>
 </Panel>

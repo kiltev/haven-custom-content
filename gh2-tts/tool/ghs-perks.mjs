@@ -7,7 +7,6 @@ const ROLLING = "%rolling%";
 const NEUTRAL_MODIFIER = "plus0";
 const CLAUSE_SEPARATOR = ", ";
 const FINAL_SEPARATOR = " and ";
-const YAML_KEY_SEPARATOR = ": ";
 
 function glyph(name) {
   return `%${name}%`;
@@ -81,19 +80,15 @@ function perkSentence(perk, context) {
   return `${ghsText(perk.custom, context)} and ${sentence.charAt(0).toLowerCase()}${sentence.slice(1)}`;
 }
 
-function scalar(text) {
-  return text.includes(YAML_KEY_SEPARATOR) ? `'${text.replaceAll("'", "''")}'` : text;
-}
-
 function boxesLine(perk) {
   if (perk.count < 2) return [];
   return [`  ${perk.combined ? "linked" : "checks"}: ${perk.count}`];
 }
 
 export function perkLines(perks, context) {
-  return perks.flatMap((perk) => [`- perk: ${scalar(perkSentence(perk, context))}`, ...boxesLine(perk)]);
+  return perks.flatMap((perk) => [`- perk: ${perkSentence(perk, context)}`, ...boxesLine(perk)]);
 }
 
 export function masteryLines(masteries, context) {
-  return masteries.map((mastery) => `- mastery: ${scalar(ghsText(mastery, context))}`);
+  return masteries.map((mastery) => `- mastery: ${ghsText(mastery, context)}`);
 }

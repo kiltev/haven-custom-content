@@ -21,16 +21,16 @@
     "- perk: Replace two %amd-plus-0% cards with one %amd-plus-1% \"%heal% 1, 1 ally and self\" card",
     "  checks: 2",
     "- perk: Replace two %amd-plus-1% cards with two %amd-plus-2% cards",
-    "- perk: 'Add one %amd-plus-0% \"Grant one ally within %range% 3: %attack% 2 %range% 3 or %attack% 3\" card'",
+    "- perk: Add one %amd-plus-0% \"Grant one ally within %range% 3: %attack% 2 %range% 3 or %attack% 3\" card",
     "  checks: 2",
-    "- perk: 'Add one %disarm% %rolling% card and one \"Grant one ally within %range% 3: %move% 2\" %rolling% card'",
+    "- perk: Add one %disarm% %rolling% card and one \"Grant one ally within %range% 3: %move% 2\" %rolling% card",
     "  checks: 2",
     "- perk: Add two \"%ward% %range% 1\" %rolling% cards",
     "  checks: 2",
     "- perk: Ignore item %item-minus-1% effects and whenever you would gain %stun%, prevent the condition",
-    "- perk: 'Whenever you long rest, perform: %strengthen%, %target% 1 ally, %range% 3'",
+    "- perk: Whenever you long rest, perform: %strengthen%, %target% 1 ally, %range% 3",
     "- perk: All initiative values may be discussed freely and precisely",
-    "- perk: 'The first time each scenario that you or an ally exhaust, perform: %heal% 3, %target% all, %ward%, %strengthen%'"
+    "- perk: The first time each scenario that you or an ally exhaust, perform: %heal% 3, %target% all, %ward%, %strengthen%"
   ],
   "masteries": [
     "- mastery: For an entire scenario, have at least one ally perform a move or attack ability during each of your turns except when performing a long rest",

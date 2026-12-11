@@ -1,9 +1,17 @@
 import { FHE_MESHES } from "./config.mjs";
-import { boxScript, boxXml, classIconName, envelopeScript, envelopeXml, figureScript, figureXml } from "./lua.mjs";
+import { overlayBagName, resourceIconName, UNPACK_ONLY_TAG } from "./extras-lua.mjs";
+import { boxScript, boxXml, classIconName, envelopeScript, envelopeXml, figureScript, figureXml, summonScript, summonXml } from "./lua.mjs";
 
 const ABILITY_DECK_FIRST_KEY = 1001;
 const MODIFIER_DECK_KEY = 3001;
 const REMINDER_DECK_KEY = 3002;
+const SIDE_DECK_FIRST_KEY = 4001;
+const SIDE_DECK_KEY_STRIDE = 100;
+const ITEM_CARD_SCALE = 0.93;
+const OVERLAY_TOKEN_SCALE = 0.3;
+const OVERLAY_TOKEN_THICKNESS = 0.1;
+const OVERLAY_TAG = "Terrain";
+const SUMMON_TAG = "Summon";
 const CARD_ID_MULTIPLIER = 100;
 const SINGLE_CARD_GRID = 1;
 const TTS_DEFAULT_GRAVITY = 0.5;
@@ -152,10 +160,11 @@ function figure(klass) {
     Transform: transform(FIGURE_SCALE),
     Nickname: klass.name,
     Tags: ["Character"],
-    LuaScript: figureScript(klass.startingHealth, klass.color),
+    LuaScript: figureScript(klass),
     XmlUI: figureXml(),
     extra: {
       CustomMesh: customMesh(FHE_MESHES.standee, klass.urls.standee, MESH_MATERIAL_PLASTIC, MESH_TYPE_FIGURE, FHE_MESHES.standeeCollider),
+      CustomUIAssets: klass.extras.resources.map((resource) => uiAsset(resourceIconName(klass.name, resource), resource.iconUrl)),
     },
   });
 }
@@ -228,7 +237,65 @@ function boxContents(klass) {
     figure(klass),
     tile(`${klass.id}-mat`, "Character Mat", klass.name, MAT_SCALE, { front: klass.urls.mat, back: klass.urls.mat }),
     sheet(klass),
+    ...klass.extras.overlays.map(overlayBag),
+    ...klass.extras.sideDecks.map((sideDeck, position) => sideDeckObject(sideDeck, SIDE_DECK_FIRST_KEY + position * SIDE_DECK_KEY_STRIDE, klass)),
+    ...(klass.extras.summon ? [summonFigure(klass.extras.summon, klass)] : []),
   ];
+}
+
+function overlayToken(overlay, position) {
+  const image = { ImageURL: overlay.imageUrl, ImageSecondaryURL: "", ImageScalar: 1, WidthScale: 0 };
+  const token = { Thickness: OVERLAY_TOKEN_THICKNESS, MergeDistancePixels: 0, StandUp: false, Stackable: false };
+  return ttsObject({
+    GUID: `${overlay.name.toLowerCase()}-${position + 1}`,
+    Name: "Custom_Token",
+    Transform: flatTransform(OVERLAY_TOKEN_SCALE),
+    Nickname: overlay.name,
+    Tags: [OVERLAY_TAG],
+    extra: { CustomImage: { ...image, CustomToken: token } },
+  });
+}
+
+function overlayBag(overlay) {
+  return ttsObject({
+    GUID: `${overlay.bag.toLowerCase()}-bag`,
+    Name: "Bag",
+    Transform: transform(UNIT_SCALE),
+    Nickname: overlayBagName(overlay),
+    extra: { Bag: { Order: 0 }, ContainedObjects: Array.from({ length: overlay.count }, (_, position) => overlayToken(overlay, position)) },
+  });
+}
+
+function sheetCards(sheet, deckKey, sideDeckName) {
+  const entry = { ...customDeckEntry(sheet.face, sheet.back, sheet.columns, sheet.rows), BackIsHidden: true };
+  const look = { scale: ITEM_CARD_SCALE, description: sideDeckName, tags: [], hands: true };
+  return sheet.names.map((name, position) => card(deckKey * CARD_ID_MULTIPLIER + position, deckKey, entry, name, look));
+}
+
+function sideDeckCardsOf(sideDeck, firstKey, klass) {
+  if (sideDeck.sheet) return { cards: sheetCards(sideDeck.sheet, firstKey, sideDeck.name), scale: ITEM_CARD_SCALE };
+  const cards = sideDeck.abilityCards.map((abilityCard, position) => abilityCardObject(abilityCard, firstKey + position, klass));
+  return { cards, scale: ABILITY_CARD_SCALE };
+}
+
+function sideDeckObject(sideDeck, firstKey, klass) {
+  const { cards, scale } = sideDeckCardsOf(sideDeck, firstKey, klass);
+  const sideDeckDeck = deck(sideDeck.name, cards, { scale, description: klass.name, hands: true });
+  return { ...sideDeckDeck, Tags: [UNPACK_ONLY_TAG] };
+}
+
+function summonFigure(summon, klass) {
+  const { mesh, diffuse, collider } = summon.mesh;
+  return ttsObject({
+    GUID: `${klass.id}-${summon.name.toLowerCase()}`,
+    Name: "Custom_Model",
+    Transform: transform(summon.scale, 0),
+    Nickname: summon.name,
+    Tags: [SUMMON_TAG, UNPACK_ONLY_TAG],
+    LuaScript: summonScript(summon, klass.color),
+    XmlUI: summonXml(),
+    extra: { CustomMesh: customMesh(mesh, diffuse, MESH_MATERIAL_PLASTIC, MESH_TYPE_FIGURE, collider) },
+  });
 }
 
 function envelope(klass) {
