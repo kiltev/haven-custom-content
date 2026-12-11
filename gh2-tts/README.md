@@ -10,18 +10,22 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    generator's deriver reads; `tool/ghs-text.mjs` turns GHS label markup into DSL glyphs. Each class is matched
    to its card browser record by name.
 2. `tool/catalog.mjs` — reads the ability card list (name, initiative, level; 1.5 = X) from gloomhavencards.com
-   and the class colour from the card browser's character data. Card, mat and icon images stay on
+   and the class record from the card browser's character data. The class colour is the official mat's class gem,
+   sampled by `tool/gem-colour.mjs`. Card, mat and icon images stay on
    `cmlenius/gloomhaven-card-browser` and are linked, not copied.
 3. `tool/generator.mjs` — loads haven-mat-generator's `/sheet` and `/perks` in headless Chromium as a fake CCC
    host and asks for a `haven:bundle`: sheet PNG + sheet Lua, AMD sheet + names, reminder sheet + names, perk table.
-   Reminder cards use the GH2E card edition tinted in the class colour. Before the `/perks` bundle,
+   The sheet uses the FH template for every class. Reminder cards use the GH2E card edition (FH for Satha):
+   the title band takes the mat's banner colour, and `tool/card-back-colours.mjs` samples the ability card
+   back's background, ornaments, inner rim and icon and converts each to the generator input that renders
+   the same colour. Before the `/perks` bundle,
    `tool/deck-edits.mjs` adjusts the derived deck: "Add this card to your active area" cards get the persistent
    icon, and reminders the deriver split into drawn rows are folded back into one line of text.
 4. `tool/art.mjs` — class icon (the GHS vector icon named by the spec's `icon`, rendered white at 1024 px),
-   standee (mat portrait) and HP tracker token (the greyscale FH-style token in `tool/templates`, its disc
+   centred and scaled by its opaque pixels so every class fills the same area, standee (mat portrait) and HP tracker token (the greyscale FH-style token in `tool/templates`, its disc
    colorized: lightness kept, hue and saturation from the class colour). Its icon multiplies the disc twice by a dark
    shade of the class colour at 70% (`tool/icon-shade.mjs`), so it darkens the token's colour instead of
-   greying it. Track icons use the same token, or a 13:9 rectangle with its top-left and bottom-right corners rounded when the track's `shape` is
+   greying it. Track icons use the same token, or a 4:3 rectangle with its top-left and bottom-right corners rounded when the track's `shape` is
    `rectangle` (Quartermaster's Supplies);
    an overlay with a `style` (Nightshroud's Tear) is instead a flat disc: the GHS icon's shapes in one colour,
    its gaps in another, inside a rim.

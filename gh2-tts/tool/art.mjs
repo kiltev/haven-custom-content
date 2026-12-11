@@ -16,19 +16,22 @@ const TRACKER_ICON_SIZE = 200;
 const ICON_SHAPE_INK = "#000000";
 const TRACKER_DISC_CENTER = 162;
 const TRACKER_DISC_INSCRIBED_HALF = 90;
-const CARD_TOKEN_WIDTH = 286;
+const CARD_TOKEN_WIDTH = 264;
 const CARD_TOKEN_HEIGHT = 198;
 const THUMBNAIL_SIZE = 256;
-const THUMBNAIL_ICON_SIZE = 224;
 const CARD_TOKEN_CORNER_RATIO = 0.3;
 const CARD_TOKEN_BORDER = 6;
-const CARD_TOKEN_ICON_RATIO = 0.8;
+const CARD_TOKEN_ICON_RATIO = 0.95;
 const CARD_TOKEN_BORDER_COLOR = "#1a1a1a";
 const TRACKER_BASE_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-base.png");
 const TRACKER_DISC_MASK_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-disc-mask.png");
 const RGBA_CHANNELS = 4;
 
 const ICON_SIZE = 1024;
+const ICON_FILL_RADIUS = 500;
+const ICON_TARGET_AREA = 0.3;
+const ALPHA_OFFSET = 3;
+const OPAQUE_ALPHA = 8;
 const ICON_RENDER_SIZE = 2048;
 const SVG_ROOT_SIZE_PATTERN = /(<svg\b[^>]*?\s)width="[^"]*"([^>]*?\s)height="[^"]*"/s;
 const ICON_INK_WHITE = "#ffffff";
@@ -90,8 +93,63 @@ export async function inkedIcon(iconSource, size, color) {
   return sharp({ create: ink }).joinChannel(alpha.data, { raw: alpha.info }).png().toBuffer();
 }
 
-export function classIcon(iconSvg) {
-  return inkedIcon(rasterizableSvg(iconSvg), ICON_SIZE, ICON_INK_WHITE);
+function opaqueStatistics({ data, info }) {
+  const totals = { count: 0, sumX: 0, sumY: 0, left: info.width, top: info.height, right: 0, bottom: 0 };
+  for (let index = 0; index < info.width * info.height; index++) {
+    if (data[index * info.channels + ALPHA_OFFSET] > OPAQUE_ALPHA) addOpaquePixel(totals, index % info.width, Math.floor(index / info.width));
+  }
+  return totals;
+}
+
+function addOpaquePixel(totals, column, row) {
+  Object.assign(totals, { count: totals.count + 1, sumX: totals.sumX + column, sumY: totals.sumY + row });
+  Object.assign(totals, { left: Math.min(totals.left, column), right: Math.max(totals.right, column) });
+  Object.assign(totals, { top: Math.min(totals.top, row), bottom: Math.max(totals.bottom, row) });
+}
+
+function farthestOpaqueDistance({ data, info }, centre) {
+  let farthest = 0;
+  for (let index = 0; index < info.width * info.height; index++) {
+    if (data[index * info.channels + ALPHA_OFFSET] <= OPAQUE_ALPHA) continue;
+    farthest = Math.max(farthest, Math.hypot((index % info.width) - centre.x, Math.floor(index / info.width) - centre.y));
+  }
+  return farthest;
+}
+
+function opticalScale(raw, totals, centre) {
+  const circleScale = ICON_FILL_RADIUS / farthestOpaqueDistance(raw, centre);
+  const areaScale = Math.sqrt((ICON_TARGET_AREA * ICON_SIZE * ICON_SIZE) / totals.count);
+  return Math.min(circleScale, Math.sqrt(circleScale * areaScale));
+}
+
+function opticalCentre(totals) {
+  const boxCentre = { x: (totals.left + totals.right) / 2, y: (totals.top + totals.bottom) / 2 };
+  const massCentre = { x: totals.sumX / totals.count, y: totals.sumY / totals.count };
+  return { x: (boxCentre.x + massCentre.x) / 2, y: (boxCentre.y + massCentre.y) / 2 };
+}
+
+async function centredIcon(iconBuffer) {
+  const raw = await sharp(iconBuffer).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const totals = opaqueStatistics(raw);
+  const centre = opticalCentre(totals);
+  const scale = opticalScale(raw, totals, centre);
+  const scaledSize = Math.round(raw.info.width * scale);
+  const scaled = await sharp(iconBuffer).resize(scaledSize, scaledSize).png().toBuffer();
+  const offset = { left: Math.round(ICON_SIZE / 2 - centre.x * scale), top: Math.round(ICON_SIZE / 2 - centre.y * scale) };
+  return placedOnCanvas(scaled, offset);
+}
+
+async function placedOnCanvas(image, offset) {
+  const size = (await sharp(image).metadata()).width;
+  const before = { left: Math.max(0, offset.left), top: Math.max(0, offset.top) };
+  const cut = { left: Math.max(0, -offset.left), top: Math.max(0, -offset.top) };
+  const after = { right: Math.max(0, cut.left + ICON_SIZE - size - before.left), bottom: Math.max(0, cut.top + ICON_SIZE - size - before.top) };
+  const extended = await sharp(image).extend({ ...before, ...after, background: TRANSPARENT }).png().toBuffer();
+  return sharp(extended).extract({ ...cut, width: ICON_SIZE, height: ICON_SIZE }).png().toBuffer();
+}
+
+export async function classIcon(iconSvg) {
+  return centredIcon(await inkedIcon(rasterizableSvg(iconSvg), ICON_SIZE, ICON_INK_WHITE));
 }
 
 function colorizeMaskedPixels(pixels, mask, classColor) {
@@ -142,7 +200,5 @@ export async function rectangleToken(iconBuffer, classColor) {
 }
 
 export async function savedObjectThumbnail(iconBuffer, classColor) {
-  const icon = await inkedIcon(iconBuffer, THUMBNAIL_ICON_SIZE, classColor);
-  const canvas = { width: THUMBNAIL_SIZE, height: THUMBNAIL_SIZE, channels: 4, background: TRANSPARENT };
-  return sharp({ create: canvas }).composite([{ input: icon, gravity: "center" }]).png().toBuffer();
+  return sharp(await trackerToken(iconBuffer, classColor)).resize(THUMBNAIL_SIZE, THUMBNAIL_SIZE).png().toBuffer();
 }

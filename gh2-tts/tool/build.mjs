@@ -17,8 +17,9 @@ import {
   SAVED_OBJECT_PREFIX,
   STARTING_LEVELS,
 } from "./config.mjs";
-import { hexToHsl } from "./colors.mjs";
 import { matPalette } from "./mat-palette.mjs";
+import { gemColour } from "./gem-colour.mjs";
+import { reminderBackColours } from "./card-back-colours.mjs";
 import { editDerivedDeck } from "./deck-edits.mjs";
 import { generatedMat } from "./generated-mat.mjs";
 import { cleanedMat } from "./scanned-mat.mjs";
@@ -29,26 +30,37 @@ const EMPTY_NOTES = "- custom: ";
 const SAVED_OBJECT_THUMBNAIL_EXTENSION = ".png";
 const MAT_FILE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 const SHEET_MATDATA_VERSION = 1;
-const CLASS_COLORED_REMINDER_GROUPS = ["banners", "underbanners", "title-background"];
+const MAT_BANNER_REMINDER_GROUPS = ["title-background"];
+const ICON_REMINDER_GROUP = "class-icon";
+const ORNAMENT_REMINDER_GROUP = "banners";
+const RIM_REMINDER_GROUP = "underbanners";
+const BACKGROUND_REMINDER_GROUP = "background";
+const SHEET_EDITION = "fh";
+const CLASS_COLOUR_OVERRIDES = { ST2: "#723b4d" };
+const REMINDER_EDITION_OVERRIDES = { SA: "fh" };
+const REMINDER_OUTPUTS = ["reminders.png", "reminders-back.png", "reminder-names"];
 
 function readSpec(classId) {
   return JSON.parse(fs.readFileSync(path.join(CLASSES_DIRECTORY, `${classId}.json`), "utf8"));
 }
 
-function reminderDeck(classColor) {
-  const color = hexToHsl(classColor);
-  return { cardEdition: GENERATOR_EDITION, cardColors: Object.fromEntries(CLASS_COLORED_REMINDER_GROUPS.map((group) => [group, color])) };
+function reminderDeck(edition, mat, backColours) {
+  const bannerColored = MAT_BANNER_REMINDER_GROUPS.map((group) => [group, mat.palette.banner]);
+  const ornaments = [[ORNAMENT_REMINDER_GROUP, backColours.ornament], [RIM_REMINDER_GROUP, backColours.rim]];
+  const fromCardBack = [[BACKGROUND_REMINDER_GROUP, backColours.background], [ICON_REMINDER_GROUP, backColours.icon]];
+  return { cardEdition: edition, cardColors: Object.fromEntries([...bannerColored, ...ornaments, ...fromCardBack]) };
 }
 
-function generatorMatData(spec, iconUrl, classColor) {
+function generatorMatData(spec, iconUrl, mat, editions) {
   const sheet = { perks: spec.perks.join("\n"), masteries: spec.masteries.join("\n"), notes: EMPTY_NOTES };
-  const identity = { name: spec.name, race: spec.race, icon: iconUrl, templateId: GENERATOR_EDITION, edition: GENERATOR_EDITION };
-  return { ...identity, sheet, deck: reminderDeck(classColor), sheetVersion: SHEET_MATDATA_VERSION };
+  const identity = { name: spec.name, race: spec.race, icon: iconUrl, templateId: editions.template, edition: editions.template };
+  return { ...identity, sheet, deck: reminderDeck(editions.template, mat, editions.backColours), sheetVersion: SHEET_MATDATA_VERSION };
 }
 
-async function abilityBack(spec, icon, matBuffer) {
+
+async function abilityBack(spec, icon, palette) {
   if (GAMES[spec.game].officialAbilityBack) return officialAbilityBack(spec.game, spec.id);
-  return abilityCardBack(icon, await matPalette(matBuffer), spec.name);
+  return abilityCardBack(icon, palette, spec.name);
 }
 
 function suppliedMatPath(classId) {
@@ -67,7 +79,7 @@ async function classArt(spec, icon, color, mat) {
   return {
     icon,
     standee: await standeeTexture(mat.buffer, color),
-    abilityBack: await abilityBack(spec, icon, mat.buffer),
+    abilityBack: mat.abilityBack,
     tracker: await trackerToken(icon, color),
     ...(mat.url ? {} : { mat: mat.buffer }),
   };
@@ -133,17 +145,38 @@ function writeSavedObject(klass, thumbnail) {
   return target;
 }
 
+async function renderedClass(spec, icon, mat, generatorOrigin) {
+  const reminderEdition = REMINDER_EDITION_OVERRIDES[spec.id] ?? GENERATOR_EDITION;
+  const backColours = await reminderBackColours(mat.abilityBack, reminderEdition);
+  const render = (template) => renderWithGenerator(generatorOrigin, generatorMatData(spec, pngDataUrl(icon), mat, { template, backColours }), editDerivedDeck);
+  const sheetRender = await render(SHEET_EDITION);
+  if (reminderEdition === SHEET_EDITION) return sheetRender;
+  const reminderRender = await render(reminderEdition);
+  return { ...sheetRender, ...Object.fromEntries(REMINDER_OUTPUTS.map((name) => [name, reminderRender[name]])) };
+}
+
+async function classLook(spec, record, icon, generatorOrigin) {
+  const mat = await classMat(spec, icon, record.colour, generatorOrigin);
+  const palette = await matPalette(mat.buffer);
+  const backImage = await abilityBack(spec, icon, palette);
+  const looks = { palette, abilityBack: backImage };
+  return { mat: { ...mat, ...looks }, color: await gemColour(mat.buffer, spec.id) };
+}
+
+function recoloured(record) {
+  return { ...record, colour: CLASS_COLOUR_OVERRIDES[record.id] ?? record.colour };
+}
+
 async function buildClass(classId, options) {
   const spec = readSpec(classId);
-  const record = await fetchCharacterRecord(spec.game, spec.id);
+  const record = recoloured(await fetchCharacterRecord(spec.game, spec.id));
   const icon = await classIcon(await fetchBuffer(classIconSourceUrl(spec.icon)));
-  const mat = await classMat(spec, icon, record.colour, options.generator);
-  const matData = generatorMatData(spec, pngDataUrl(icon), record.colour);
-  const generated = await renderWithGenerator(options.generator, matData, editDerivedDeck);
-  const extraFiles = await extrasArt(readExtras(spec.id), record.colour);
-  const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, record.colour, mat), extraFiles);
-  const klass = await describeClass(spec, record, generated, options.local, mat.url);
-  const savedObjectPath = writeSavedObject(klass, await savedObjectThumbnail(icon, record.colour));
+  const { mat, color } = await classLook(spec, record, icon, options.generator);
+  const generated = await renderedClass(spec, icon, mat, options.generator);
+  const extraFiles = await extrasArt(readExtras(spec.id), color);
+  const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, color, mat), extraFiles);
+  const klass = await describeClass(spec, { ...record, colour: color }, generated, options.local, mat.url);
+  const savedObjectPath = writeSavedObject(klass, await savedObjectThumbnail(icon, color));
   console.log(`${spec.name}: assets in ${assetsDirectory}, saved object ${savedObjectPath}`);
 }
 
