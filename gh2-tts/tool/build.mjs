@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
-import { classIcon, standeeTexture, trackerToken } from "./art.mjs";
+import { classIcon, savedObjectThumbnail, standeeTexture, trackerToken } from "./art.mjs";
 import { abilityCardBack, officialAbilityBack } from "./card-back.mjs";
 import { classIconSourceUrl, fetchAbilityCards, fetchBuffer, fetchCharacterRecord, publishedMatUrl } from "./catalog.mjs";
 import { assetUrl, classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
@@ -26,6 +26,7 @@ import { renderWithGenerator } from "./generator.mjs";
 import { savedObject } from "./saved-object.mjs";
 
 const EMPTY_NOTES = "- custom: ";
+const SAVED_OBJECT_THUMBNAIL_EXTENSION = ".png";
 const MAT_FILE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 const SHEET_MATDATA_VERSION = 1;
 const CLASS_COLORED_REMINDER_GROUPS = ["banners", "underbanners", "title-background"];
@@ -125,9 +126,10 @@ async function describeClass(spec, record, generated, useLocalFiles, matUrl) {
   };
 }
 
-function writeSavedObject(klass) {
+function writeSavedObject(klass, thumbnail) {
   const target = path.join(SAVED_OBJECTS_DIRECTORY, `${SAVED_OBJECT_PREFIX}${klass.name}.json`);
   fs.writeFileSync(target, JSON.stringify(savedObject(klass), null, 2));
+  fs.writeFileSync(target.replace(/\.json$/, SAVED_OBJECT_THUMBNAIL_EXTENSION), thumbnail);
   return target;
 }
 
@@ -140,7 +142,8 @@ async function buildClass(classId, options) {
   const generated = await renderWithGenerator(options.generator, matData, editDerivedDeck);
   const extraFiles = await extrasArt(readExtras(spec.id), record.colour);
   const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, record.colour, mat), extraFiles);
-  const savedObjectPath = writeSavedObject(await describeClass(spec, record, generated, options.local, mat.url));
+  const klass = await describeClass(spec, record, generated, options.local, mat.url);
+  const savedObjectPath = writeSavedObject(klass, await savedObjectThumbnail(icon, record.colour));
   console.log(`${spec.name}: assets in ${assetsDirectory}, saved object ${savedObjectPath}`);
 }
 

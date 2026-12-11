@@ -18,6 +18,8 @@ const TRACKER_DISC_CENTER = 162;
 const TRACKER_DISC_INSCRIBED_HALF = 90;
 const CARD_TOKEN_WIDTH = 286;
 const CARD_TOKEN_HEIGHT = 198;
+const THUMBNAIL_SIZE = 256;
+const THUMBNAIL_ICON_SIZE = 224;
 const CARD_TOKEN_CORNER_RATIO = 0.3;
 const CARD_TOKEN_BORDER = 6;
 const CARD_TOKEN_ICON_RATIO = 0.8;
@@ -137,4 +139,10 @@ async function rectangleTexture(classColor) {
 export async function rectangleToken(iconBuffer, classColor) {
   const iconShape = await inkedIcon(iconBuffer, Math.round(Math.min(CARD_TOKEN_WIDTH, CARD_TOKEN_HEIGHT) * CARD_TOKEN_ICON_RATIO), ICON_SHAPE_INK);
   return shadedIconOver(await rectangleTexture(classColor), iconShape, classColor);
+}
+
+export async function savedObjectThumbnail(iconBuffer, classColor) {
+  const icon = await inkedIcon(iconBuffer, THUMBNAIL_ICON_SIZE, classColor);
+  const canvas = { width: THUMBNAIL_SIZE, height: THUMBNAIL_SIZE, channels: 4, background: TRANSPARENT };
+  return sharp({ create: canvas }).composite([{ input: icon, gravity: "center" }]).png().toBuffer();
 }
