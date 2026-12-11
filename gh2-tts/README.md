@@ -19,7 +19,10 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    icon, and reminders the deriver split into drawn rows are folded back into one line of text.
 4. `tool/art.mjs` — class icon (the GHS vector icon named by the spec's `icon`, rendered white at 1024 px),
    standee (mat portrait) and HP tracker token (the greyscale FH-style token in `tool/templates`, its disc
-   colorized: lightness kept, hue and saturation from the class colour), in the class colour.
+   colorized: lightness kept, hue and saturation from the class colour). Its icon is black at 75% fill with an
+   inner bevel (`tool/icon-bevel.mjs`), the mat editor's class-icon settings. Track icons use the same token;
+   an overlay with a `style` (Nightshroud's Tear) is instead a flat disc: the GHS icon's shapes in one colour,
+   its gaps in another, inside a rim.
    `tool/card-back.mjs` builds the ability card back from the Custom Class Creator's GH2 greyscale layers
    (background, decoration, frame, banner, sides, icon texture). `tool/mat-palette.mjs` samples the
    banner, background and knotwork decoration colours from the class's mat, and each side banner in bands

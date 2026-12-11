@@ -3,6 +3,7 @@ import sharp from "sharp";
 import { colorizePixel } from "./colorize.mjs";
 import { hexToHsl } from "./colors.mjs";
 import { TEMPLATES_DIRECTORY } from "./config.mjs";
+import { bevelledIconOver } from "./icon-bevel.mjs";
 
 const STANDEE_SIZE = 1024;
 const STANDEE_BASE_STRIP_WIDTH = 222;
@@ -12,9 +13,8 @@ const MAT_PORTRAIT_REGION = { left: 98, top: 78, width: 376, height: 522 };
 const MAT_REFERENCE_WIDTH = 1360;
 
 const TRACKER_ICON_SIZE = 200;
-const TRACKER_ICON_LIGHTNESS_RATIO = 0.4;
-const TRACKER_ICON_OPACITY = [1, 1, 1, 0.7];
-const UNCHANGED_OFFSET = [0, 0, 0, 0];
+const TRACKER_ICON_INK = [0, 0, 0];
+const TRACKER_ICON_INK_HEX = "#000000";
 const TRACKER_BASE_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-base.png");
 const TRACKER_DISC_MASK_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-disc-mask.png");
 const RGBA_CHANNELS = 4;
@@ -85,11 +85,6 @@ export function classIcon(iconSvg) {
   return inkedIcon(rasterizableSvg(iconSvg), ICON_SIZE, ICON_INK_WHITE);
 }
 
-function trackerIconColor(classColor) {
-  const { h, s: saturation, l: lightness } = hexToHsl(classColor);
-  return `hsl(${h}, ${saturation}%, ${Math.round(lightness * TRACKER_ICON_LIGHTNESS_RATIO)}%)`;
-}
-
 function colorizeMaskedPixels(pixels, mask, classColor) {
   const color = hexToHsl(classColor);
   for (let index = 0; index < mask.length; index++) {
@@ -105,10 +100,6 @@ async function colorizedTracker(classColor) {
 }
 
 export async function trackerToken(iconBuffer, classColor) {
-  const inked = await inkedIcon(iconBuffer, TRACKER_ICON_SIZE, trackerIconColor(classColor));
-  const icon = await sharp(inked).linear(TRACKER_ICON_OPACITY, UNCHANGED_OFFSET).png().toBuffer();
-  return sharp(await colorizedTracker(classColor))
-    .composite([{ input: icon, gravity: "center" }])
-    .png()
-    .toBuffer();
+  const iconShape = await inkedIcon(iconBuffer, TRACKER_ICON_SIZE, TRACKER_ICON_INK_HEX);
+  return bevelledIconOver(await colorizedTracker(classColor), iconShape, TRACKER_ICON_INK);
 }
