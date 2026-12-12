@@ -1,0 +1,41 @@
+{
+  "summonCards": {
+    "soul-leeches": {
+      "card": "Corrupting Parasites",
+      "side": "top"
+    },
+    "creeping-beetles": {
+      "card": "Death March",
+      "side": "top"
+    },
+    "angry-wasps": {
+      "card": "Engulfing Stingers",
+      "side": "top"
+    },
+    "steel-scarabs": {
+      "card": "Unstoppable Army",
+      "side": "bottom"
+    },
+    "bloat-maggot": {
+      "card": "Putrid Grubs",
+      "side": "top"
+    },
+    "lightning-moth": {
+      "card": "Bioluminescence",
+      "side": "bottom"
+    },
+    "rage-hornets": {
+      "card": "Fury of the Horde",
+      "side": "top"
+    },
+    "rust-vermin": {
+      "card": "Wasteland",
+      "side": "top"
+    }
+  },
+  "summonStatOverrides": {
+    "angry-wasps": {
+      "attack": 0
+    }
+  }
+}

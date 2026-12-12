@@ -1,0 +1,110 @@
+{
+ "Anticipate Intricacies": {
+  "slots": []
+ },
+ "Approach of the Void": {
+  "slots": []
+ },
+ "Cursed Ground": {
+  "slots": []
+ },
+ "Dimensional Transfer": {
+  "slots": []
+ },
+ "Duality Shards": {
+  "slots": []
+ },
+ "Envision the Course": {
+  "slots": []
+ },
+ "Otherworldly Journey": {
+  "slots": []
+ },
+ "Peer Into Battle": {
+  "slots": []
+ },
+ "Ray of Light": {
+  "slots": []
+ },
+ "Void Snare": {
+  "slots": []
+ },
+ "Call of the Nether": {
+  "slots": [
+   {
+    "position": [
+     0.2933,
+     0.8057
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.512,
+     0.8057
+    ]
+   },
+   {
+    "position": [
+     0.7227,
+     0.8038
+    ],
+    "xp": 1
+   }
+  ]
+ },
+ "Inspiration from Beyond": {
+  "slots": []
+ },
+ "Recurrence": {
+  "slots": []
+ },
+ "Cleansing Rite": {
+  "slots": []
+ },
+ "Dimensional Divide": {
+  "slots": []
+ },
+ "Ethereal Vortex": {
+  "slots": []
+ },
+ "Past and Future": {
+  "slots": []
+ },
+ "Enfeebling Hex": {
+  "slots": []
+ },
+ "Protective Aura": {
+  "slots": []
+ },
+ "Constant Flux": {
+  "slots": []
+ },
+ "Seal Their Fate": {
+  "slots": []
+ },
+ "Careful Attunement": {
+  "slots": []
+ },
+ "Tether the Planes": {
+  "slots": []
+ },
+ "Tear Reality": {
+  "slots": []
+ },
+ "Time and Again": {
+  "slots": []
+ },
+ "Deep Contemplation": {
+  "slots": []
+ },
+ "Planar Chaos": {
+  "slots": []
+ },
+ "Convergence": {
+  "slots": []
+ },
+ "Hand of Destiny": {
+  "slots": []
+ }
+}

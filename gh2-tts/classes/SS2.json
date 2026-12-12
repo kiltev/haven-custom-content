@@ -25,7 +25,7 @@
     "- perk: Add one \"Grant one ally: %move% 2 or %attack% 2\" %rolling% card",
     "  checks: 3",
     "- perk: Add three %curse% %rolling% cards",
-    "- perk: At the end of each scenario, each character in that scenario gains %xp% 8 if you completed your battle goal",
+    "- perk: At the end of each scenario, each character in that scenario gains %xp8% if you completed your battle goal",
     "- perk: Whenever you perform a Song, if you have any unused Notes, gain one Note of your choice in addition to any other Note gained that round",
     "- perk: During ordering of initiative in rounds in which you declare a long rest, gain one Note of your choice, and each of your allies may decrease their initiative by 10",
     "  linked: 2"

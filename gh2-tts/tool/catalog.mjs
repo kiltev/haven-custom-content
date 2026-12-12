@@ -1,6 +1,7 @@
 import { CARD_BROWSER_CHARACTER_DATA, CARD_BROWSER_IMAGES, CARD_BROWSER_SITE, CLASS_ICON_SOURCE, GAMES } from "./config.mjs";
 
 const NEXT_DATA_PATTERN = /<script id="__NEXT_DATA__" type="application\/json">(.*?)<\/script>/s;
+const NOT_FOUND = 404;
 const MINOR_WORDS = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"]);
 
 async function fetchText(url) {
@@ -38,11 +39,19 @@ function abilityCardOf(entry) {
 export async function fetchAbilityCards(game, classId) {
   const page = await fetchText(`${CARD_BROWSER_SITE}/${game}/characters/${classId}`);
   const nextData = JSON.parse(NEXT_DATA_PATTERN.exec(page)[1]);
-  return nextData.props.pageProps.searchResults.abilityCards.map(abilityCardOf);
+  const cards = nextData.props.pageProps.searchResults.abilityCards.map(abilityCardOf);
+  return cards.filter((card) => card.imageUrl !== officialAbilityBackUrl(game, classId));
 }
 
 export async function fetchJson(url) {
   return JSON.parse(await fetchText(url));
+}
+
+export async function fetchOptionalJson(url) {
+  const response = await fetch(url);
+  if (response.status === NOT_FOUND) return null;
+  if (!response.ok) throw new Error(`${url} answered ${response.status}`);
+  return response.json();
 }
 
 export function fetchCharacterRecords(game) {

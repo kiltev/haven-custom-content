@@ -13,7 +13,7 @@ const ICON_OVERSCAN = 1.04;
 const OUTLINE_COLOR = "#000000";
 const SVG_DENSITY = 300;
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
-const NO_EXTRAS = { overlays: [], conditions: [], resources: [], sideDecks: [], summon: null };
+const NO_EXTRAS = { overlays: [], conditions: [], resources: [], sideDecks: [], summon: null, summonCards: {}, summonStatOverrides: {}, roundStartConditions: [], matSnapPoints: [] };
 
 export function readExtras(classId) {
   const extrasPath = path.join(EXTRAS_DIRECTORY, `${classId}.json`);
@@ -65,6 +65,7 @@ async function rimmedToken(iconUrl, style) {
 }
 
 function overlayArt(overlay, classColor) {
+  if (overlay.image) return fs.promises.readFile(path.join(EXTRAS_DIRECTORY, overlay.image));
   return overlay.style ? rimmedToken(overlay.icon, overlay.style) : tokenArt(overlay.icon, classColor);
 }
 
@@ -87,11 +88,30 @@ export function resourceFile(resource) {
   return `resource-${fileSlug(resource.name)}.png`;
 }
 
+export function summonFile(summon) {
+  return `summon-${fileSlug(summon.name)}.png`;
+}
+
+export function resourceTokenFile(resource) {
+  return `resource-token-${fileSlug(resource.name)}.png`;
+}
+
+async function whiteIcon(iconUrl) {
+  return classIcon(await fetchBuffer(iconUrl));
+}
+
+async function resourceArt(resource, classColor) {
+  const bar = [resourceFile(resource), await whiteIcon(resource.icon)];
+  if (!resource.token) return [bar];
+  return [bar, [resourceTokenFile(resource), await tokenArt(resource.icon, classColor, resource.shape)]];
+}
+
 export async function extrasArt(extras, classColor) {
   const entries = [
     ...(await Promise.all(extras.overlays.map(async (overlay) => [overlayFile(overlay), await overlayArt(overlay, classColor)]))),
     ...(await Promise.all(extras.conditions.map(async (condition) => [conditionFile(condition), await conditionArt(condition.image)]))),
-    ...(await Promise.all(extras.resources.map(async (resource) => [resourceFile(resource), await tokenArt(resource.icon, classColor, resource.shape)]))),
+    ...(await Promise.all(extras.resources.map((resource) => resourceArt(resource, classColor)))).flat(),
+    ...(extras.summon?.icon ? [[summonFile(extras.summon), await tokenArt(extras.summon.icon, classColor)]] : []),
   ];
   return Object.fromEntries(entries);
 }

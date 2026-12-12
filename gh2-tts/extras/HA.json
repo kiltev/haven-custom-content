@@ -1,0 +1,6 @@
+{
+  "resources": [
+    { "name": "Resolve", "starting": 0, "max": 5, "step": 1, "icon": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/character/token/hail-resolve.svg" }
+  ],
+  "matSnapPoints": [[0.4366, 0.1766], [0.4366, 0.2875], [0.4366, 0.3943], [0.4366, 0.5051], [0.4366, 0.616]]
+}

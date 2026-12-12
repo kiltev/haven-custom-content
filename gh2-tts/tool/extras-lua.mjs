@@ -1,6 +1,11 @@
 import { luaString, luaValue } from "./lua-text.mjs";
 
-const EXTRA2_SLOT = [-0.385, 0.1, 0.912];
+const EXTRA_SLOTS = [
+  [-0.192, 0.1, 0.912],
+  [-0.385, 0.1, 0.912],
+];
+const DISCARD_SLOT = [0.318, 0.1, -0.126];
+const RETURN_DELAY_SECONDS = 1;
 const SUMMON_SLOT = [0.29, 0.1, -0.93];
 const MAX_LEVEL = 9;
 const EXTENSION_REGISTER_DELAY_SECONDS = 0.5;
@@ -11,10 +16,19 @@ export function overlayBagName(overlay) {
   return overlay.bag;
 }
 
+export function resourceTokenName(resource) {
+  return `${resource.name} Tracker`;
+}
+
+function matExtraNames(extras) {
+  const tokens = extras.resources.filter((resource) => resource.token).map(resourceTokenName);
+  return [...extras.overlays.map(overlayBagName), ...extras.sideDecks.map((sideDeck) => sideDeck.name), ...tokens];
+}
+
 export function registerClassExtras(extras) {
-  if (!extras.overlays.length) return [];
-  const targets = extras.overlays.map((overlay) => ({ name: overlayBagName(overlay), target: "PlayerMat" }));
-  return [`    extra = ${luaValue(targets)},`];
+  const names = matExtraNames(extras);
+  if (!names.length) return [];
+  return [`    extra = ${luaValue(names.map((name) => ({ name, target: "PlayerMat" })))},`];
 }
 
 function overlayRegistration(overlay) {
@@ -26,8 +40,13 @@ function conditionRegistration(condition) {
   return `    Global.call("api_condition_registerCondition", { ${luaString(condition.name)}, ${luaValue(definition)} })`;
 }
 
+function summonRegistration(summon) {
+  return `    Global.call("api_component_registerSummon", { ${luaValue({ name: summon.name, image: summon.imageUrl })} })`;
+}
+
 export function contentRegistrations(extras) {
-  return [...extras.overlays.map(overlayRegistration), ...extras.conditions.map(conditionRegistration)];
+  const summons = extras.summon ? [summonRegistration(extras.summon)] : [];
+  return [...extras.overlays.map(overlayRegistration), ...extras.conditions.map(conditionRegistration), ...summons];
 }
 
 function healthByLevel(health) {
@@ -40,18 +59,25 @@ function summonSpec(summon) {
   return { name: summon.name, position: SUMMON_SLOT, ...stats };
 }
 
+function returningDecks(extras) {
+  const names = matExtraNames(extras);
+  const returning = extras.sideDecks.filter((sideDeck) => sideDeck.returnsOnDiscard);
+  return returning.map((sideDeck) => ({ tag: sideDeck.name, home: EXTRA_SLOTS[names.indexOf(sideDeck.name)] })).filter((deck) => deck.home);
+}
+
 export function needsUnpackExtension(extras) {
-  return extras.sideDecks.length > 0 || Boolean(extras.summon);
+  return Boolean(extras.summon) || extras.roundStartConditions.length > 0 || returningDecks(extras).length > 0;
 }
 
 function extensionSettings(className, extras) {
-  const sideDecks = extras.sideDecks.map((sideDeck) => ({ name: sideDeck.name, position: EXTRA2_SLOT }));
   return [
     `local EXTENSION_CLASS = ${luaString(className)}`,
     `local UNPACK_ONLY_TAG = ${luaString(UNPACK_ONLY_TAG)}`,
-    `local SIDE_DECKS = ${luaValue(sideDecks)}`,
     `local SUMMON = ${luaValue(summonSpec(extras.summon))}`,
-    "local FACE_DOWN = 180",
+    `local ROUND_START_CONDITIONS = ${luaValue(extras.roundStartConditions)}`,
+    `local RETURNING_DECKS = ${luaValue(returningDecks(extras))}`,
+    `local DISCARD_SLOT = ${luaValue(DISCARD_SLOT)}`,
+    `local RETURN_DELAY_SECONDS = ${RETURN_DELAY_SECONDS}`,
     "local FACE_UP = 0",
   ];
 }
@@ -79,8 +105,16 @@ local function placedCopy(data)
   return copy
 end
 
+local LOAD_TIMEOUT_SECONDS = 20
+
+local function isGone(object)
+  return object == nil or object.isDestroyed()
+end
+
 local function whenLoaded(object, action)
-  Wait.condition(function() action(object) end, function() return not object.spawning and not object.loading_custom end)
+  local function ready() return isGone(object) or (not object.spawning and not object.loading_custom) end
+  local function act() if not isGone(object) then action(object) end end
+  Wait.condition(act, ready, LOAD_TIMEOUT_SECONDS)
 end
 
 local function spawnOnMat(mat, data, localPosition, flip, action)
@@ -92,12 +126,79 @@ local function spawnOnMat(mat, data, localPosition, flip, action)
   })
 end`;
 
-const SIDE_DECK_PLACEMENT = `
-local function placeSideDecks(mat, boxContent)
-  for _, sideDeck in ipairs(SIDE_DECKS) do
-    local data = contentNamed(boxContent, sideDeck.name)
-    if data then spawnOnMat(mat, data, sideDeck.position, FACE_DOWN, function(deck) deck.shuffle() end) end
+const ROUND_START = `
+function onRoundStart()
+  for _, figure in ipairs(getObjectsWithTag("Character")) do
+    if figure.getName() == EXTENSION_CLASS then
+      for _, condition in ipairs(ROUND_START_CONDITIONS) do figure.call("addCondition", condition) end
+    end
   end
+end`;
+
+const DISCARD_RETURN = `
+local function ownerTagOf(tags)
+  for _, tag in ipairs(tags or {}) do
+    if tag:match("^Owner %d+$") then return tag end
+  end
+end
+
+local function pileAt(position)
+  local hits = Physics.cast({ origin = position, direction = { 0, 1, 0 }, type = 3, size = { 0.6, 2, 0.6 }, max_distance = 0 })
+  for _, hit in ipairs(hits) do
+    local kind = hit.hit_object.type
+    if kind == "Deck" or kind == "Card" then return hit.hit_object end
+  end
+end
+
+local function homeOf(ownerTag, returning)
+  for _, mat in ipairs(getObjectsWithTag("Player Mat")) do
+    if ownerTag and mat.hasTag(ownerTag) then return mat.positionToWorld(returning.home) end
+  end
+end
+
+local function sendHome(card, returning)
+  local home = homeOf(ownerTagOf(card.getTags()), returning)
+  if not home then return end
+  local pile = pileAt(home)
+  if pile and pile ~= card then return pile.putObject(card) end
+  card.setPosition({ home.x, home.y + 0.5, home.z })
+end
+
+local function taggedGuids(deck, tag)
+  local guids = {}
+  for _, entry in ipairs(deck.getObjects()) do
+    for _, entryTag in ipairs(entry.tags or {}) do
+      if entryTag == tag then table.insert(guids, entry.guid) end
+    end
+  end
+  return guids
+end
+
+local function returnFromDeck(deck, returning)
+  for _, guid in ipairs(taggedGuids(deck, returning.tag)) do
+    if deck == nil or deck.isDestroyed() then return end
+    local above = deck.getPosition() + Vector(0, 2, 0)
+    deck.takeObject({ guid = guid, position = above, callback_function = function(card) sendHome(card, returning) end })
+  end
+end
+
+local function returnFromPile(pile, returning)
+  if pile.type == "Card" and pile.hasTag(returning.tag) then return sendHome(pile, returning) end
+  if pile.type == "Deck" then returnFromDeck(pile, returning) end
+end
+
+local function returnDiscardedCards()
+  for _, mat in ipairs(getObjectsWithTag("Player Mat")) do
+    local pile = pileAt(mat.positionToWorld(DISCARD_SLOT))
+    if pile then
+      for _, returning in ipairs(RETURNING_DECKS) do returnFromPile(pile, returning) end
+    end
+  end
+end
+
+function onRoundEnd()
+  if #RETURNING_DECKS == 0 then return end
+  Wait.time(returnDiscardedCards, RETURN_DELAY_SECONDS)
 end`;
 
 const SUMMON_PLACEMENT = `
@@ -116,7 +217,6 @@ function onCharacterLoad(character, playerNumber, boxContent)
   if character.class ~= EXTENSION_CLASS then return end
   local mat = playerMat(playerNumber)
   if not mat then return end
-  placeSideDecks(mat, boxContent)
   placeSummon(mat, boxContent, character.level)
 end
 
@@ -128,12 +228,16 @@ function onCharacterChangeLevel(character, level)
 end
 
 function __callExtension(request)
-  return _G[request.event](table.unpack(request.parameters))
+  local handler = _G[request.event]
+  if not handler then return end
+  local succeeded, result = pcall(handler, table.unpack(request.parameters))
+  if succeeded then return result end
+  return "__ERROR_IN_EXTENSION__"
 end`;
 
 export function unpackExtension(className, extras) {
   if (!needsUnpackExtension(extras)) return [];
-  return [...extensionSettings(className, extras), PLACEMENT_HELPERS, SIDE_DECK_PLACEMENT, SUMMON_PLACEMENT, EXTENSION_HANDLERS, ""];
+  return [...extensionSettings(className, extras), PLACEMENT_HELPERS, SUMMON_PLACEMENT, ROUND_START, DISCARD_RETURN, EXTENSION_HANDLERS, ""];
 }
 
 export function extensionRegistration(extras) {

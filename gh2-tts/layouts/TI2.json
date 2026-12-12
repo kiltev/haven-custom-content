@@ -1,0 +1,783 @@
+{
+ "Disorienting Flash": {
+  "slots": []
+ },
+ "Enhancement Field": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Flamethrower": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.7667,
+     0.159
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.8707,
+     0.2838
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Harmless Contraption": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4933,
+     0.2057
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.8,
+     0.2057
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Ink Bomb": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.2933,
+     0.2105
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.808,
+     0.2229
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Jet Propulsion": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5093,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Net Shooter": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.2907,
+     0.2305
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.808,
+     0.2429
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond",
+    "position": [
+     0.484,
+     0.6848
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.8343
+    ]
+   }
+  ]
+ },
+ "Potent Potables": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.4493,
+     0.261
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Reinvigorating Elixir": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.5,
+     0.261
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Restorative Mist": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.5,
+     0.261
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6933
+    ]
+   }
+  ]
+ },
+ "Stun Shot": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Toxic Bolt": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.3907,
+     0.2619
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6427,
+     0.26
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4413,
+     0.7476
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.68,
+     0.7476
+    ]
+   }
+  ]
+ },
+ "Gas Canister": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.532,
+     0.2476
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Hook Gun": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4253,
+     0.261
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6943
+    ]
+   }
+  ]
+ },
+ "Volatile Concoction": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.4013,
+     0.2524
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.528,
+     0.7305
+    ]
+   }
+  ]
+ },
+ "Crank Bow": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4987,
+     0.2619
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4253,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Repulsor Gun": {
+  "slots": [],
+  "top": [
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.6907,
+     0.2629
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6943
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.504,
+     0.8267
+    ]
+   }
+  ]
+ },
+ "Stamina Booster": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.5,
+     0.26
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Teleportation Pad": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Dangerous Contraption": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.472,
+     0.2057
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.8,
+     0.2057
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.472,
+     0.2838
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6762
+    ]
+   },
+   {
+    "type": "shield",
+    "shape": "diamond-plus",
+    "position": [
+     0.624,
+     0.8514
+    ]
+   }
+  ]
+ },
+ "Proximity Mine": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4987,
+     0.24
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.528,
+     0.7305
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7507,
+     0.7771
+    ]
+   }
+  ]
+ },
+ "Disintegration Beam": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.5,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Noxious Vials": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.3107,
+     0.6857
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.8253,
+     0.6962
+    ]
+   }
+  ]
+ },
+ "Auto Turret": {
+  "slots": [
+   {
+    "position": [
+     0.3707,
+     0.2981
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5813,
+     0.299
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.32,
+     0.4229
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5253,
+     0.4229
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.484,
+     0.6429
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7581
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond",
+    "position": [
+     0.4867,
+     0.8762
+    ]
+   }
+  ]
+ },
+ "Invigorating Aerosol": {
+  "slots": [
+   {
+    "position": [
+     0.264,
+     0.7667
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4747,
+     0.7676
+    ]
+   },
+   {
+    "position": [
+     0.68,
+     0.7676
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3653,
+     0.8914
+    ]
+   },
+   {
+    "position": [
+     0.5707,
+     0.8914
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.5,
+     0.1552
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.2495
+    ]
+   },
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4987,
+     0.3457
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Murderous Contraption": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.2019
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.2771
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.5,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Pernicious Fogger": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6743
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.484,
+     0.8219
+    ]
+   }
+  ]
+ },
+ "Cryonic Snare": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.4813,
+     0.2457
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7493,
+     0.2924
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6762
+    ]
+   },
+   {
+    "type": "retaliate",
+    "shape": "diamond-plus",
+    "position": [
+     0.624,
+     0.8514
+    ]
+   }
+  ]
+ },
+ "Harsh Stimulants": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.3181
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.4
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.8027,
+     0.681
+    ]
+   }
+  ]
+ },
+ "Chimeric Formula": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.3067,
+     0.1943
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Gravity Bomb": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ }
+}

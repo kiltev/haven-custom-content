@@ -10,6 +10,7 @@ import {
   unpackExtension,
 } from "./extras-lua.mjs";
 import { luaString, luaValue } from "./lua-text.mjs";
+import { abilityLayoutFields } from "./ability-layout.mjs";
 
 const X_LEVEL_NAME = "X";
 const FIGURE_HEALTH_TEXT_COLOR = "#FFFFFFFF";
@@ -21,7 +22,7 @@ function template(name) {
   return fs.readFileSync(path.join(TEMPLATES_DIRECTORY, name), "utf8");
 }
 
-function bundled(templateName, rootBody) {
+export function bundled(templateName, rootBody) {
   const root = ['__bundle_register("__root", function(require, _LOADED, __bundle_register, __bundle_modules)', rootBody, "end)", ""];
   return template(`${templateName}.head.lua`) + root.join("\n") + template(`${templateName}.tail.lua`);
 }
@@ -31,7 +32,7 @@ function abilityLevel(level) {
 }
 
 function abilityEntry(card) {
-  return `    [${luaString(card.name)}] = { level = ${abilityLevel(card.level)}, initiative = ${card.initiative}, enhancements = {} },`;
+  return `    [${luaString(card.name)}] = { level = ${abilityLevel(card.level)}, initiative = ${card.initiative}${abilityLayoutFields(card.layout)} },`;
 }
 
 function registerClassCall(klass) {
@@ -139,6 +140,12 @@ export function summonScript(summon, healthColor) {
     'require("Figures.Summon")',
   ];
   return bundled("summon", rootLines.join("\n"));
+}
+
+const CONTENT_METADATA = { version: "1.0.0", author: "haven-custom-content" };
+
+export function contentBoxScript() {
+  return `function getMetadata()\n  return ${luaValue(CONTENT_METADATA)}\nend\n`;
 }
 
 export function summonXml() {

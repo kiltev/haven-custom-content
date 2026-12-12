@@ -6,7 +6,8 @@
       "max": 50,
       "step": 10,
       "icon": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/character/token/three-spears-supplies.svg",
-      "shape": "rectangle"
+      "shape": "rectangle",
+      "token": true
     }
   ],
   "sideDecks": [
@@ -31,5 +32,6 @@
         ]
       }
     }
-  ]
+  ],
+  "matSnapPoints": [[0.4145, 0.1022], [0.4145, 0.1929], [0.4145, 0.2844], [0.4145, 0.3778], [0.4145, 0.4684], [0.4145, 0.56]]
 }

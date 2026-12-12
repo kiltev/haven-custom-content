@@ -1,0 +1,711 @@
+{
+ "Dual Nature": {
+  "slots": [],
+  "top": [
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.4387,
+     0.2057
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.6952
+    ]
+   }
+  ]
+ },
+ "Formless Power": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4973,
+     0.2133
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Frigid Torrent": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4533,
+     0.259
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.6943
+    ]
+   }
+  ]
+ },
+ "Ice Spikes": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.444,
+     0.24
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.3907,
+     0.7295
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6293,
+     0.9019
+    ]
+   }
+  ]
+ },
+ "Infernal Vortex": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4427,
+     0.2581
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.6943
+    ]
+   }
+  ]
+ },
+ "Magma Scales": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.752,
+     0.2057
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.508,
+     0.2676
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.752,
+     0.6495
+    ]
+   },
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.7181
+    ]
+   }
+  ]
+ },
+ "Malleable Evocation": {
+  "slots": [],
+  "top": [
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.44,
+     0.159
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.7019
+    ]
+   }
+  ]
+ },
+ "Pulsing Cores": {
+  "slots": [
+   {
+    "position": [
+     0.2587,
+     0.7667
+    ]
+   },
+   {
+    "position": [
+     0.4693,
+     0.7676
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.6747,
+     0.7676
+    ]
+   },
+   {
+    "position": [
+     0.208,
+     0.8914
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4133,
+     0.8914
+    ]
+   },
+   {
+    "position": [
+     0.6213,
+     0.8914
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4453,
+     0.201
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Shaping the Ether": {
+  "slots": [],
+  "top": [
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.444,
+     0.16
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.7543
+    ]
+   }
+  ]
+ },
+ "Stoking Hail": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4413,
+     0.2533
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.6924
+    ]
+   }
+  ]
+ },
+ "Encompassing Shadow": {
+  "slots": [],
+  "top": [
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.3453,
+     0.2562
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.6876
+    ]
+   }
+  ]
+ },
+ "Flash of Brilliance": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4813,
+     0.7886
+    ]
+   }
+  ]
+ },
+ "Lingering Essence": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.7533
+    ]
+   }
+  ]
+ },
+ "Gravel Guard": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7507,
+     0.1371
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6253,
+     0.1952
+    ]
+   },
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.2733
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.8762
+    ]
+   }
+  ]
+ },
+ "Wave of Frost": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 5,
+    "position": [
+     0.5693,
+     0.1781
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 5,
+    "position": [
+     0.7227,
+     0.3676
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.7229
+    ]
+   }
+  ]
+ },
+ "Arresting Gale": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.3813,
+     0.2581
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.3987,
+     0.2524
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.4253,
+     0.721
+    ]
+   }
+  ]
+ },
+ "Empowering Flame": {
+  "slots": [],
+  "top": [
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.4453,
+     0.1981
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4853,
+     0.319
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6147,
+     0.6762
+    ]
+   }
+  ]
+ },
+ "Burial": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.492,
+     0.7324
+    ]
+   }
+  ]
+ },
+ "Chain Lightning": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.4493,
+     0.1333
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Obsidian Shards": {
+  "slots": [
+   {
+    "position": [
+     0.4333,
+     0.8724
+    ]
+   },
+   {
+    "position": [
+     0.6347,
+     0.8743
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.392,
+     0.2448
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6253,
+     0.6343
+    ]
+   }
+  ]
+ },
+ "Winter's Edge": {
+  "slots": [],
+  "top": [
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.4427,
+     0.2429
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7507,
+     0.8343
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.9029
+    ]
+   }
+  ]
+ },
+ "Duskstorm": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.384,
+     0.2219
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.8373,
+     0.1667
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7314
+    ]
+   }
+  ]
+ },
+ "Pragmatic Reinforcement": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.496,
+     0.1914
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.7286
+    ]
+   }
+  ]
+ },
+ "Confluence of Elements": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4427,
+     0.1714
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.628,
+     0.7295
+    ]
+   }
+  ]
+ },
+ "Elemental Juggernaut": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.4373,
+     0.2505
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6347,
+     0.7276
+    ]
+   }
+  ]
+ },
+ "Eye of the Hurricane": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Prismatic Barrage": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Ethereal Manifestation": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4427,
+     0.2362
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.6467,
+     0.2352
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.62,
+     0.7267
+    ]
+   }
+  ]
+ },
+ "Primal Duality": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ }
+}

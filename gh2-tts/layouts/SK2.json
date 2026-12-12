@@ -1,0 +1,652 @@
+{
+ "Brilliant Prayer": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.7086
+    ]
+   }
+  ]
+ },
+ "Dazzling Charge": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4893,
+     0.26
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.62,
+     0.6676
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond",
+    "position": [
+     0.4853,
+     0.8
+    ]
+   }
+  ]
+ },
+ "Defensive Stance": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.5067,
+     0.2933
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Empowering Command": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.5413,
+     0.2524
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.8057
+    ]
+   }
+  ]
+ },
+ "Hammer Blow": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.5093,
+     0.2448
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4853,
+     0.8457
+    ]
+   }
+  ]
+ },
+ "Holy Strike": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4867,
+     0.2448
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4973,
+     0.7381
+    ]
+   }
+  ]
+ },
+ "Lay on Hands": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Protective Blessing": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.2952
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Purifying Aura": {
+  "slots": [
+   {
+    "position": [
+     0.288,
+     0.28
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4987,
+     0.28
+    ]
+   },
+   {
+    "position": [
+     0.704,
+     0.28
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3893,
+     0.4076
+    ]
+   },
+   {
+    "position": [
+     0.5973,
+     0.4057
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Soothing Light": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4413,
+     0.2257
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Tactical Order": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.3248
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Beacon of Light": {
+  "slots": [
+   {
+    "position": [
+     0.288,
+     0.3714
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.496,
+     0.3733
+    ]
+   },
+   {
+    "position": [
+     0.704,
+     0.3733
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.6848
+    ]
+   }
+  ]
+ },
+ "Daybreak": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.2476
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.7038
+    ]
+   }
+  ]
+ },
+ "Sanctify": {
+  "slots": [
+   {
+    "position": [
+     0.288,
+     0.3181
+    ]
+   },
+   {
+    "position": [
+     0.4987,
+     0.3162
+    ]
+   },
+   {
+    "position": [
+     0.7067,
+     0.3162
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4493,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Holy Defense": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6133,
+     0.2162
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.6943
+    ]
+   }
+  ]
+ },
+ "Mobilizing Axiom": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.2229
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4827,
+     0.36
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.7971
+    ]
+   }
+  ]
+ },
+ "Burning Flash": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.3133,
+     0.2171
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Engulfing Radiance": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.4813,
+     0.26
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Cautious Advance": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6387,
+     0.2629
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.7181
+    ]
+   },
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.8448
+    ]
+   }
+  ]
+ },
+ "Righteous Strength": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4987,
+     0.7267
+    ]
+   }
+  ]
+ },
+ "Arresting March": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.5093,
+     0.2381
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6267,
+     0.6838
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.8762
+    ]
+   }
+  ]
+ },
+ "Path of Glory": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4493,
+     0.2457
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6524
+    ]
+   }
+  ]
+ },
+ "Divine Intervention": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Scales of Justice": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Bright Aegis": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6253,
+     0.1905
+    ]
+   },
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.32
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Illuminate the Target": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.8057
+    ]
+   }
+  ]
+ },
+ "Supportive Chant": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.62,
+     0.3724
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Warding Blow": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.1619
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4827,
+     0.2705
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6267,
+     0.7305
+    ]
+   }
+  ]
+ },
+ "Divine Ascension": {
+  "slots": [
+   {
+    "position": [
+     0.2893,
+     0.2943
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4987,
+     0.2952
+    ]
+   },
+   {
+    "position": [
+     0.704,
+     0.2952
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3893,
+     0.419
+    ]
+   },
+   {
+    "position": [
+     0.5973,
+     0.419
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5093,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Solar Bastion": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.6571
+    ]
+   }
+  ]
+ }
+}

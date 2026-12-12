@@ -63,10 +63,16 @@ function standeeBackStrip() {
     .toBuffer();
 }
 
+export const STANDEE_PORTRAIT_SIZE = { width: STANDEE_PORTRAIT_WIDTH, height: STANDEE_SIZE };
+
 export async function standeeTexture(matBuffer, classColor) {
+  return standeeWithPortrait(await standeePortrait(matBuffer), classColor);
+}
+
+export async function standeeWithPortrait(portrait, classColor) {
   return sharp(solidSvg(STANDEE_SIZE, STANDEE_SIZE, classColor))
     .composite([
-      { input: await standeePortrait(matBuffer), left: STANDEE_BASE_STRIP_WIDTH, top: 0 },
+      { input: portrait, left: STANDEE_BASE_STRIP_WIDTH, top: 0 },
       { input: await standeeBackStrip(), left: STANDEE_BASE_STRIP_WIDTH + STANDEE_PORTRAIT_WIDTH, top: 0 },
     ])
     .png()

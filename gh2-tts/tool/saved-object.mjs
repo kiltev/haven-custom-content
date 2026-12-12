@@ -1,6 +1,8 @@
+import { abilitySnapPoints } from "./ability-layout.mjs";
 import { FHE_MESHES } from "./config.mjs";
-import { overlayBagName, resourceIconName, UNPACK_ONLY_TAG } from "./extras-lua.mjs";
-import { boxScript, boxXml, classIconName, envelopeScript, envelopeXml, figureScript, figureXml, summonScript, summonXml } from "./lua.mjs";
+import { overlayBagName, resourceIconName, resourceTokenName, UNPACK_ONLY_TAG } from "./extras-lua.mjs";
+import { cardSummonFigureScript, summonCardScript } from "./card-summon-lua.mjs";
+import { boxScript, boxXml, classIconName, contentBoxScript, envelopeScript, envelopeXml, figureScript, figureXml, summonScript, summonXml } from "./lua.mjs";
 
 const ABILITY_DECK_FIRST_KEY = 1001;
 const MODIFIER_DECK_KEY = 3001;
@@ -12,6 +14,7 @@ const OVERLAY_TOKEN_SCALE = 0.3;
 const OVERLAY_TOKEN_THICKNESS = 0.1;
 const OVERLAY_TAG = "Terrain";
 const SUMMON_TAG = "Summon";
+const SUMMONS_BAG_NAME = "Summons";
 const CARD_ID_MULTIPLIER = 100;
 const SINGLE_CARD_GRID = 1;
 const TTS_DEFAULT_GRAVITY = 0.5;
@@ -23,6 +26,7 @@ const FACE_UP_ROTATION = 180;
 const ABILITY_CARD_SCALE = 1.2;
 const MODIFIER_CARD_SCALE = 0.6;
 const FIGURE_SCALE = 0.8;
+const STANDEE_STATE = "2";
 const MAT_SCALE = 1.87;
 const SHEET_SCALE = 2.89;
 const BOX_SCALE = 0.27;
@@ -36,6 +40,7 @@ const MESH_TYPE_FIGURE = 1;
 const MESH_TYPE_BAG = 6;
 const MESH_TYPE_INFINITE_BAG = 7;
 const ABILITY_CARD_TAG = "Ability Card";
+const CONTENT_BOX_TAG = "Content Box";
 const UI_ASSET_IMAGE = 0;
 const BOX_FRONT_MASK = "character-box-mask-front";
 const BOX_SIDE_MASK = "character-box-mask-side";
@@ -113,10 +118,16 @@ function deck(nickname, cards, look) {
   });
 }
 
-function abilityCardObject(abilityCard, deckKey, klass) {
+function abilityCardObject(abilityCard, deckKey, klass, extraTags = []) {
   const entry = customDeckEntry(abilityCard.imageUrl, klass.urls.abilityBack, SINGLE_CARD_GRID, SINGLE_CARD_GRID);
-  const look = { scale: ABILITY_CARD_SCALE, description: klass.name, tags: [ABILITY_CARD_TAG], hands: true };
-  return card(deckKey * CARD_ID_MULTIPLIER, deckKey, entry, `${abilityCard.name} (${abilityCard.initiative})`, look);
+  const look = { scale: ABILITY_CARD_SCALE, description: klass.name, tags: [ABILITY_CARD_TAG, ...extraTags], hands: true };
+  const abilityCardState = card(deckKey * CARD_ID_MULTIPLIER, deckKey, entry, `${abilityCard.name} (${abilityCard.initiative})`, look);
+  return { ...abilityCardState, ...snapPointFields(abilitySnapPoints(abilityCard.layout)), ...summonCardFields(abilityCard, klass) };
+}
+
+function summonCardFields(abilityCard, klass) {
+  const summons = klass.cardSummons.filter((summon) => summon.cardName === abilityCard.name);
+  return summons.length ? { LuaScript: summonCardScript(summons) } : {};
 }
 
 function abilityDeck(nickname, abilityCards, firstKey, klass) {
@@ -153,20 +164,39 @@ function customMesh(meshUrl, diffuseUrl, materialIndex, typeIndex, colliderUrl =
   };
 }
 
-function figure(klass) {
-  return ttsObject({
-    GUID: `${klass.id}-figure`,
-    Name: "Custom_Model",
-    Transform: transform(FIGURE_SCALE),
+function figureCommon(klass, guid) {
+  return {
+    GUID: guid,
     Nickname: klass.name,
     Tags: ["Character"],
     LuaScript: figureScript(klass),
     XmlUI: figureXml(),
-    extra: {
-      CustomMesh: customMesh(FHE_MESHES.standee, klass.urls.standee, MESH_MATERIAL_PLASTIC, MESH_TYPE_FIGURE, FHE_MESHES.standeeCollider),
-      CustomUIAssets: klass.extras.resources.map((resource) => uiAsset(resourceIconName(klass.name, resource), resource.iconUrl)),
-    },
-  });
+  };
+}
+
+function figureAssets(klass) {
+  return klass.extras.resources.map((resource) => uiAsset(resourceIconName(klass.name, resource), resource.iconUrl));
+}
+
+function standeeFigure(klass, guid) {
+  const mesh = customMesh(FHE_MESHES.standee, klass.urls.standee, MESH_MATERIAL_PLASTIC, MESH_TYPE_FIGURE, FHE_MESHES.standeeCollider);
+  const look = { Name: "Custom_Model", Transform: transform(FIGURE_SCALE) };
+  return ttsObject({ ...figureCommon(klass, guid), ...look, extra: { CustomMesh: mesh, CustomUIAssets: figureAssets(klass) } });
+}
+
+function modelLook(model) {
+  if (!model.assetbundle) return { Name: "Custom_Model", CustomMesh: customMesh(model.mesh, model.diffuse, model.material, MESH_TYPE_FIGURE, model.collider) };
+  const bundle = { AssetbundleURL: model.assetbundle, AssetbundleSecondaryURL: "", MaterialIndex: model.material, TypeIndex: MESH_TYPE_FIGURE, LoopingEffectIndex: 0 };
+  return { Name: "Custom_Assetbundle", CustomAssetbundle: bundle };
+}
+
+function figure(klass) {
+  const standeeGuid = `${klass.id}-standee`;
+  if (!klass.model) return standeeFigure(klass, `${klass.id}-figure`);
+  const { Name, ...look } = modelLook(klass.model);
+  const states = { [STANDEE_STATE]: standeeFigure(klass, standeeGuid) };
+  const extra = { ...look, CustomUIAssets: figureAssets(klass), States: states };
+  return ttsObject({ ...figureCommon(klass, `${klass.id}-figure`), Name, Transform: transform(klass.model.scale), extra });
 }
 
 const TILE_SHAPE = { Type: 0, Thickness: TILE_THICKNESS, Stackable: false, Stretch: true };
@@ -175,15 +205,19 @@ function tileImage(image) {
   return { ImageURL: image.front, ImageSecondaryURL: image.back, ImageScalar: 1, WidthScale: 0, CustomTile: TILE_SHAPE };
 }
 
-function tile(guid, nickname, description, scale, image) {
+function tile(guid, nickname, description, scale, image, snapPoints = []) {
   return ttsObject({
     GUID: guid,
     Name: "Custom_Tile",
     Transform: flatTransform(scale),
     Nickname: nickname,
     Description: description,
-    extra: { CustomImage: tileImage(image) },
+    extra: { CustomImage: tileImage(image), ...snapPointFields(snapPoints) },
   });
+}
+
+function snapPointFields(snapPoints) {
+  return snapPoints.length ? { AttachedSnapPoints: snapPoints } : {};
 }
 
 function sheet(klass) {
@@ -235,11 +269,13 @@ function boxContents(klass) {
     abilityDeck("Advanced Abilities", klass.advancedCards, advancedFirstKey, klass),
     modifierDeck(klass),
     figure(klass),
-    tile(`${klass.id}-mat`, "Character Mat", klass.name, MAT_SCALE, { front: klass.urls.mat, back: klass.urls.mat }),
+    tile(`${klass.id}-mat`, "Character Mat", klass.name, MAT_SCALE, { front: klass.urls.mat, back: klass.urls.mat }, klass.matSnapPoints),
     sheet(klass),
     ...klass.extras.overlays.map(overlayBag),
     ...klass.extras.sideDecks.map((sideDeck, position) => sideDeckObject(sideDeck, SIDE_DECK_FIRST_KEY + position * SIDE_DECK_KEY_STRIDE, klass)),
+    ...klass.extras.resources.filter((resource) => resource.token).map(resourceToken),
     ...(klass.extras.summon ? [summonFigure(klass.extras.summon, klass)] : []),
+    ...summonsBag(klass),
   ];
 }
 
@@ -252,6 +288,18 @@ function overlayToken(overlay, position) {
     Transform: flatTransform(OVERLAY_TOKEN_SCALE),
     Nickname: overlay.name,
     Tags: [OVERLAY_TAG],
+    extra: { CustomImage: { ...image, CustomToken: token } },
+  });
+}
+
+function resourceToken(resource) {
+  const image = { ImageURL: resource.tokenUrl, ImageSecondaryURL: "", ImageScalar: 1, WidthScale: 0 };
+  const token = { Thickness: OVERLAY_TOKEN_THICKNESS, MergeDistancePixels: 0, StandUp: false, Stackable: false };
+  return ttsObject({
+    GUID: `${resource.name.toLowerCase().replaceAll(" ", "-")}-tracker`,
+    Name: "Custom_Token",
+    Transform: flatTransform(OVERLAY_TOKEN_SCALE),
+    Nickname: resourceTokenName(resource),
     extra: { CustomImage: { ...image, CustomToken: token } },
   });
 }
@@ -274,14 +322,14 @@ function sheetCards(sheet, deckKey, sideDeckName) {
 
 function sideDeckCardsOf(sideDeck, firstKey, klass) {
   if (sideDeck.sheet) return { cards: sheetCards(sideDeck.sheet, firstKey, sideDeck.name), scale: ITEM_CARD_SCALE };
-  const cards = sideDeck.abilityCards.map((abilityCard, position) => abilityCardObject(abilityCard, firstKey + position, klass));
+  const tags = sideDeck.returnsOnDiscard ? [sideDeck.name] : [];
+  const cards = sideDeck.abilityCards.map((abilityCard, position) => abilityCardObject(abilityCard, firstKey + position, klass, tags));
   return { cards, scale: ABILITY_CARD_SCALE };
 }
 
 function sideDeckObject(sideDeck, firstKey, klass) {
   const { cards, scale } = sideDeckCardsOf(sideDeck, firstKey, klass);
-  const sideDeckDeck = deck(sideDeck.name, cards, { scale, description: klass.name, hands: true });
-  return { ...sideDeckDeck, Tags: [UNPACK_ONLY_TAG] };
+  return deck(sideDeck.name, cards, { scale, description: klass.name, hands: true });
 }
 
 function summonFigure(summon, klass) {
@@ -296,6 +344,27 @@ function summonFigure(summon, klass) {
     XmlUI: summonXml(),
     extra: { CustomMesh: customMesh(mesh, diffuse, MESH_MATERIAL_PLASTIC, MESH_TYPE_FIGURE, collider) },
   });
+}
+
+function cardSummonFigure(summon, klass) {
+  const mesh = customMesh(FHE_MESHES.standee, summon.standeeUrl, MESH_MATERIAL_PLASTIC, MESH_TYPE_FIGURE, FHE_MESHES.standeeCollider);
+  return ttsObject({
+    GUID: `${klass.id}-summon-${summon.slug}`,
+    Name: "Custom_Model",
+    Transform: transform(FIGURE_SCALE),
+    Nickname: summon.name,
+    Tags: [SUMMON_TAG],
+    LuaScript: cardSummonFigureScript(summon, klass.color),
+    XmlUI: summonXml(),
+    extra: { CustomMesh: mesh },
+  });
+}
+
+function summonsBag(klass) {
+  if (!klass.cardSummons.length) return [];
+  const contents = { Bag: { Order: 0 }, ContainedObjects: klass.cardSummons.map((summon) => cardSummonFigure(summon, klass)) };
+  const look = { Name: "Bag", Transform: transform(UNIT_SCALE), Nickname: SUMMONS_BAG_NAME, Tags: [UNPACK_ONLY_TAG] };
+  return [ttsObject({ GUID: `${klass.id}-summons`, ...look, extra: contents })];
 }
 
 function envelope(klass) {
@@ -339,6 +408,18 @@ const SAVED_OBJECT_HEADER = {
   XmlUI: "",
 };
 
+function contentBox(klass) {
+  return ttsObject({
+    GUID: `${klass.id}-content`,
+    Name: "Bag",
+    Transform: transform(UNIT_SCALE),
+    Nickname: `GH2 ${klass.name}`,
+    Tags: [CONTENT_BOX_TAG],
+    LuaScript: contentBoxScript(),
+    extra: { Bag: { Order: 0 }, ContainedObjects: [envelope(klass)] },
+  });
+}
+
 export function savedObject(klass) {
-  return { ...SAVED_OBJECT_HEADER, ObjectStates: [envelope(klass)] };
+  return { ...SAVED_OBJECT_HEADER, ObjectStates: [contentBox(klass)] };
 }

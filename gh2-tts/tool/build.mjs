@@ -1,22 +1,14 @@
 import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
+import sharp from "sharp";
 import { classIcon, savedObjectThumbnail, standeeTexture, trackerToken } from "./art.mjs";
 import { abilityCardBack, officialAbilityBack } from "./card-back.mjs";
+import { fetchCardSummons } from "./card-summons.mjs";
 import { classIconSourceUrl, fetchAbilityCards, fetchBuffer, fetchCharacterRecord, publishedMatUrl } from "./catalog.mjs";
 import { assetUrl, classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
-import { conditionFile, extrasArt, overlayFile, readExtras, resourceFile } from "./extras.mjs";
-import {
-  CLASSES_DIRECTORY,
-  DEFAULT_GENERATOR_ORIGIN,
-  GAMES,
-  GENERATOR_EDITION,
-  HP_PROGRESSION_STARTING_HEALTH,
-  MATS_DIRECTORY,
-  SAVED_OBJECTS_DIRECTORY,
-  SAVED_OBJECT_PREFIX,
-  STARTING_LEVELS,
-} from "./config.mjs";
+import { conditionFile, extrasArt, overlayFile, readExtras, resourceFile, resourceTokenFile, summonFile } from "./extras.mjs";
+import { CLASSES_DIRECTORY, DEFAULT_GENERATOR_ORIGIN, GAMES, GENERATOR_EDITION, HP_PROGRESSION_STARTING_HEALTH, LAYOUTS_DIRECTORY, MATS_DIRECTORY, MODELS_FILE, SAVED_OBJECTS_DIRECTORY, SAVED_OBJECT_PREFIX, STARTING_LEVELS } from "./config.mjs";
 import { matPalette } from "./mat-palette.mjs";
 import { gemColour } from "./gem-colour.mjs";
 import { reminderBackColours } from "./card-back-colours.mjs";
@@ -25,6 +17,8 @@ import { generatedMat } from "./generated-mat.mjs";
 import { cleanedMat } from "./scanned-mat.mjs";
 import { renderWithGenerator } from "./generator.mjs";
 import { savedObject } from "./saved-object.mjs";
+import { cardSummonArt, summonIconFile, summonStandeeFile } from "./summon-art.mjs";
+import { tileSnapPoints } from "./snap-points.mjs";
 
 const EMPTY_NOTES = "- custom: ";
 const SAVED_OBJECT_THUMBNAIL_EXTENSION = ".png";
@@ -96,18 +90,25 @@ function splitByStartingLevel(abilityCards) {
   };
 }
 
+async function imageAspect(buffer) {
+  const { width, height } = await sharp(buffer).metadata();
+  return width / height;
+}
+
 function classUrls(spec, useLocalFiles, matUrl) {
   const assetUrls = classAssetUrls(spec.id, useLocalFiles);
   return { ...assetUrls, mat: matUrl ?? assetUrls.mat };
 }
 
-function sideDeckLevels(extras) {
-  return new Set(extras.sideDecks.map((sideDeck) => sideDeck.abilityLevel).filter(Boolean));
+function isSideDeckCard(card, extras) {
+  return extras.sideDecks.some((sideDeck) => sideDeck.cardNamePrefix && card.name.startsWith(sideDeck.cardNamePrefix));
 }
 
 function sideDeckCards(sideDeck, abilityCards) {
-  if (!sideDeck.abilityLevel) return sideDeck;
-  return { ...sideDeck, abilityCards: abilityCards.filter((card) => card.level === sideDeck.abilityLevel) };
+  if (!sideDeck.cardNamePrefix) return sideDeck;
+  const cards = abilityCards.filter((card) => card.name.startsWith(sideDeck.cardNamePrefix));
+  if (!cards.length) throw new Error(`${sideDeck.name} matched no ability card named ${sideDeck.cardNamePrefix}`);
+  return { ...sideDeck, abilityCards: cards };
 }
 
 function resolvedExtras(extras, abilityCards, urlOf) {
@@ -115,27 +116,52 @@ function resolvedExtras(extras, abilityCards, urlOf) {
     ...extras,
     overlays: extras.overlays.map((overlay) => ({ ...overlay, imageUrl: urlOf(overlayFile(overlay)) })),
     conditions: extras.conditions.map((condition) => ({ ...condition, imageUrl: urlOf(conditionFile(condition)) })),
-    resources: extras.resources.map((resource) => ({ ...resource, iconUrl: urlOf(resourceFile(resource)) })),
+    resources: extras.resources.map((resource) => ({ ...resource, iconUrl: urlOf(resourceFile(resource)), tokenUrl: urlOf(resourceTokenFile(resource)) })),
     sideDecks: extras.sideDecks.map((sideDeck) => sideDeckCards(sideDeck, abilityCards)),
+    summon: extras.summon && { ...extras.summon, imageUrl: urlOf(summonFile(extras.summon)) },
   };
 }
 
-async function describeClass(spec, record, generated, useLocalFiles, matUrl) {
-  const allAbilityCards = await fetchAbilityCards(spec.game, spec.id);
+async function classCards(spec, extras, useLocalFiles) {
+  const allAbilityCards = withLayouts(await fetchAbilityCards(spec.game, spec.id), cardLayouts(spec.id));
+  const abilityCards = allAbilityCards.filter((card) => !isSideDeckCard(card, extras));
+  const extrasUrl = (fileName) => assetUrl(spec.id, fileName, useLocalFiles);
+  return { ...splitByStartingLevel(abilityCards), extras: resolvedExtras(extras, allAbilityCards, extrasUrl) };
+}
+
+async function classPlacement(spec, extras, useLocalFiles, mat) {
+  return {
+    urls: classUrls(spec, useLocalFiles, mat.url),
+    matSnapPoints: tileSnapPoints(extras.matSnapPoints, await imageAspect(mat.buffer)),
+    model: figureModels()[spec.id],
+  };
+}
+
+async function describeClass(spec, record, generated, useLocalFiles, mat) {
   const extras = readExtras(spec.id);
-  const sideLevels = sideDeckLevels(extras);
-  const abilityCards = allAbilityCards.filter((card) => !sideLevels.has(card.level));
   return {
     ...spec,
-    ...splitByStartingLevel(abilityCards),
-    extras: resolvedExtras(extras, allAbilityCards, (fileName) => assetUrl(spec.id, fileName, useLocalFiles)),
+    ...(await classCards(spec, extras, useLocalFiles)),
+    ...(await classPlacement(spec, extras, useLocalFiles, mat)),
     color: record.colour,
     startingHealth: HP_PROGRESSION_STARTING_HEALTH[spec.hp],
     perksTable: generated["perks.lua"].toString("utf8"),
     sheetScript: generated["sheet.lua"].toString("utf8"),
     sprites: await spriteSheets(generated),
-    urls: classUrls(spec, useLocalFiles, matUrl),
   };
+}
+
+function cardLayouts(classId) {
+  const layoutPath = path.join(LAYOUTS_DIRECTORY, `${classId}.json`);
+  return fs.existsSync(layoutPath) ? JSON.parse(fs.readFileSync(layoutPath, "utf8")) : {};
+}
+
+function withLayouts(abilityCards, layouts) {
+  return abilityCards.map((card) => ({ ...card, layout: layouts[card.name] }));
+}
+
+function figureModels() {
+  return JSON.parse(fs.readFileSync(MODELS_FILE, "utf8"));
 }
 
 function writeSavedObject(klass, thumbnail) {
@@ -167,15 +193,27 @@ function recoloured(record) {
   return { ...record, colour: CLASS_COLOUR_OVERRIDES[record.id] ?? record.colour };
 }
 
+async function classSummons(spec, icon, color) {
+  const cardSummons = await fetchCardSummons(spec, readExtras(spec.id), await fetchAbilityCards(spec.game, spec.id));
+  return { cardSummons, files: await cardSummonArt(cardSummons, icon, color) };
+}
+
+function withSummonUrls(cardSummons, classId, useLocalFiles) {
+  const urlOf = (fileName) => assetUrl(classId, fileName, useLocalFiles);
+  return cardSummons.map((summon) => ({ ...summon, iconUrl: urlOf(summonIconFile(summon)), standeeUrl: urlOf(summonStandeeFile(summon)) }));
+}
+
 async function buildClass(classId, options) {
   const spec = readSpec(classId);
   const record = recoloured(await fetchCharacterRecord(spec.game, spec.id));
   const icon = await classIcon(await fetchBuffer(classIconSourceUrl(spec.icon)));
   const { mat, color } = await classLook(spec, record, icon, options.generator);
   const generated = await renderedClass(spec, icon, mat, options.generator);
-  const extraFiles = await extrasArt(readExtras(spec.id), color);
+  const summons = await classSummons(spec, icon, color);
+  const extraFiles = { ...(await extrasArt(readExtras(spec.id), color)), ...summons.files };
   const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, color, mat), extraFiles);
-  const klass = await describeClass(spec, { ...record, colour: color }, generated, options.local, mat.url);
+  const described = await describeClass(spec, { ...record, colour: color }, generated, options.local, mat);
+  const klass = { ...described, cardSummons: withSummonUrls(summons.cardSummons, spec.id, options.local) };
   const savedObjectPath = writeSavedObject(klass, await savedObjectThumbnail(icon, color));
   console.log(`${spec.name}: assets in ${assetsDirectory}, saved object ${savedObjectPath}`);
 }

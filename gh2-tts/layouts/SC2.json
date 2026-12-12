@@ -1,0 +1,695 @@
+{
+ "Flanking Strike": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.2429
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Practiced Reflexes": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.2295
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.3686
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.659
+    ]
+   }
+  ]
+ },
+ "Quick Hands": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.3695
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Single Out": {
+  "slots": [
+   {
+    "position": [
+     0.4067,
+     0.7562
+    ]
+   },
+   {
+    "position": [
+     0.616,
+     0.7581
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3413,
+     0.88
+    ]
+   },
+   {
+    "position": [
+     0.5467,
+     0.88
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.2324
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Sinister Opportunity": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.2029
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Special Mixture": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4893,
+     0.2743
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.7038
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond",
+    "position": [
+     0.4827,
+     0.8276
+    ]
+   }
+  ]
+ },
+ "Swift Bow": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4987,
+     0.2714
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6838
+    ]
+   }
+  ]
+ },
+ "Throwing Knives": {
+  "slots": [],
+  "top": [
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4907,
+     0.2695
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.7387,
+     0.2695
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "pull",
+    "shape": "square",
+    "position": [
+     0.4507,
+     0.759
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.704,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Venom Shiv": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4507,
+     0.2686
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Backstab": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.1943
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Smoke Bomb": {
+  "slots": [
+   {
+    "position": [
+     0.4667,
+     0.3333
+    ],
+    "xp": 2
+   }
+  ],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4867,
+     0.1352
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Trickster's Reversal": {
+  "slots": [
+   {
+    "position": [
+     0.4667,
+     0.3733
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Open Wound": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.628,
+     0.2381
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Stick to the Shadows": {
+  "slots": [
+   {
+    "position": [
+     0.26,
+     0.3352
+    ]
+   },
+   {
+    "position": [
+     0.4693,
+     0.3371
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.6773,
+     0.3371
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.62,
+     0.6714
+    ]
+   }
+  ]
+ },
+ "Flintlock": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4573,
+     0.2133
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6543
+    ]
+   }
+  ]
+ },
+ "Hidden Daggers": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.492,
+     0.7057
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.7373,
+     0.7076
+    ]
+   }
+  ]
+ },
+ "Flurry of Blades": {
+  "slots": [],
+  "top": [
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.492,
+     0.2743
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.7373,
+     0.2743
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5907,
+     0.7476
+    ]
+   }
+  ]
+ },
+ "Gruesome Advantage": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.2248
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6267
+    ]
+   }
+  ]
+ },
+ "Duelist's Advantage": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.1733
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6267,
+     0.2895
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.4086
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6762
+    ]
+   },
+   {
+    "type": "pull",
+    "shape": "square",
+    "position": [
+     0.4427,
+     0.8181
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6947,
+     0.8171
+    ]
+   }
+  ]
+ },
+ "Serrated Arrow": {
+  "slots": [
+   {
+    "position": [
+     0.468,
+     0.8495
+    ],
+    "xp": 2
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4493,
+     0.2686
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Cull the Weak": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.616,
+     0.2286
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Dance of Daggers": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.6857
+    ]
+   }
+  ]
+ },
+ "Spring the Trap": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.488,
+     0.4095
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.508,
+     0.7114
+    ]
+   }
+  ]
+ },
+ "Stiletto Storm": {
+  "slots": [],
+  "top": [
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4907,
+     0.1733
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.7387,
+     0.1733
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.492,
+     0.3981
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.7373,
+     0.4
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6933
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6133,
+     0.8267
+    ]
+   }
+  ]
+ },
+ "Crippling Poison": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.6419
+    ]
+   }
+  ]
+ },
+ "Visage of the Inevitable": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6173,
+     0.2086
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.6933
+    ]
+   }
+  ]
+ },
+ "Hired Help": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7029
+    ]
+   }
+  ]
+ },
+ "Watch It Burn": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5067,
+     0.3448
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.8333
+    ]
+   }
+  ]
+ }
+}

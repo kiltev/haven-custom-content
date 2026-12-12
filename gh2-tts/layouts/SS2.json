@@ -1,0 +1,1019 @@
+{
+ "Bewildering Instrumental": {
+  "slots": [
+   {
+    "position": [
+     0.1693,
+     0.3676
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3787,
+     0.3695
+    ]
+   },
+   {
+    "position": [
+     0.5867,
+     0.3695
+    ]
+   },
+   {
+    "position": [
+     0.7947,
+     0.3695
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.681
+    ]
+   }
+  ]
+ },
+ "Call to Action": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7493,
+     0.1438
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.2152
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.2962
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Dissonant Rhythm": {
+  "slots": [
+   {
+    "position": [
+     0.288,
+     0.4095
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4987,
+     0.4076
+    ]
+   },
+   {
+    "position": [
+     0.7067,
+     0.4076
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Increase Cadence": {
+  "slots": [
+   {
+    "position": [
+     0.2387,
+     0.7676
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4453,
+     0.7695
+    ]
+   },
+   {
+    "position": [
+     0.6533,
+     0.7695
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.1867,
+     0.8914
+    ]
+   },
+   {
+    "position": [
+     0.3947,
+     0.8914
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.6,
+     0.8914
+    ]
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4533,
+     0.2362
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Intensifying Amplitude": {
+  "slots": [
+   {
+    "position": [
+     0.2747,
+     0.7667
+    ]
+   },
+   {
+    "position": [
+     0.4827,
+     0.7695
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.6907,
+     0.7676
+    ]
+   },
+   {
+    "position": [
+     0.36,
+     0.8914
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.568,
+     0.8914
+    ]
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4453,
+     0.2419
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Marching Beat": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.316,
+     0.2314
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7533,
+     0.6667
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6267,
+     0.7381
+    ]
+   }
+  ]
+ },
+ "Mobilizing Measure": {
+  "slots": [
+   {
+    "position": [
+     0.168,
+     0.3867
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3787,
+     0.3867
+    ]
+   },
+   {
+    "position": [
+     0.5893,
+     0.3867
+    ]
+   },
+   {
+    "position": [
+     0.7947,
+     0.3867
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5093,
+     0.6705
+    ]
+   },
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.6133,
+     0.8695
+    ]
+   }
+  ]
+ },
+ "Power Ballad": {
+  "slots": [
+   {
+    "position": [
+     0.2893,
+     0.3695
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4987,
+     0.3714
+    ]
+   },
+   {
+    "position": [
+     0.7067,
+     0.3714
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6253,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Singing Arrow": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.456,
+     0.2371
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.7507,
+     0.6581
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.4387,
+     0.7343
+    ]
+   }
+  ]
+ },
+ "Tuning the Outcome": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.3173,
+     0.2381
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.54,
+     0.2381
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Wearying Chant": {
+  "slots": [
+   {
+    "position": [
+     0.376,
+     0.4133
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5867,
+     0.4133
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.4267,
+     0.7238
+    ]
+   }
+  ]
+ },
+ "Defensive Ditty": {
+  "slots": [
+   {
+    "position": [
+     0.376,
+     0.3505
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5867,
+     0.3505
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6253,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Echoing Aria": {
+  "slots": [
+   {
+    "position": [
+     0.168,
+     0.3543
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3787,
+     0.3543
+    ]
+   },
+   {
+    "position": [
+     0.5867,
+     0.3543
+    ]
+   },
+   {
+    "position": [
+     0.7947,
+     0.3543
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4947,
+     0.6448
+    ]
+   }
+  ]
+ },
+ "Provoke Terror": {
+  "slots": [],
+  "top": [
+   {
+    "type": "push",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.46,
+     0.1552
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 4,
+    "position": [
+     0.3707,
+     0.2419
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 4,
+    "position": [
+     0.6253,
+     0.3038
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Onward to Battle": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7507,
+     0.1933
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6253,
+     0.2648
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Soothing Lullaby": {
+  "slots": [
+   {
+    "position": [
+     0.2867,
+     0.3962
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.496,
+     0.3962
+    ]
+   },
+   {
+    "position": [
+     0.704,
+     0.3962
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Ode to the Gambler": {
+  "slots": [
+   {
+    "position": [
+     0.1693,
+     0.3905
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3787,
+     0.3924
+    ]
+   },
+   {
+    "position": [
+     0.5867,
+     0.3924
+    ]
+   },
+   {
+    "position": [
+     0.7947,
+     0.3905
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Symphonic Medley": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.1648
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.3
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Alluring Serenade": {
+  "slots": [
+   {
+    "position": [
+     0.288,
+     0.3905
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4987,
+     0.3886
+    ]
+   },
+   {
+    "position": [
+     0.7067,
+     0.3886
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4267,
+     0.719
+    ]
+   }
+  ]
+ },
+ "Hymn of the Oak": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.3147,
+     0.2438
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.5333,
+     0.2438
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Change Tempo": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.604,
+     0.2381
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond",
+    "position": [
+     0.484,
+     0.6533
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4853,
+     0.7676
+    ]
+   }
+  ]
+ },
+ "Thrilling Solo": {
+  "slots": [
+   {
+    "position": [
+     0.168,
+     0.3886
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3787,
+     0.3886
+    ]
+   },
+   {
+    "position": [
+     0.5867,
+     0.3886
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.7947,
+     0.3886
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7286
+    ]
+   }
+  ]
+ },
+ "Disorienting Dirge": {
+  "slots": [
+   {
+    "position": [
+     0.288,
+     0.3495
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.496,
+     0.3505
+    ]
+   },
+   {
+    "position": [
+     0.704,
+     0.3505
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.6924
+    ]
+   }
+  ]
+ },
+ "Pull the Strings": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4973,
+     0.1429
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.3076
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Inspiring Anthem": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.5093,
+     0.2124
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.488,
+     0.3019
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.781
+    ]
+   }
+  ]
+ },
+ "Wistful Wounding": {
+  "slots": [
+   {
+    "position": [
+     0.3813,
+     0.3705
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.592,
+     0.3714
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7507,
+     0.6581
+    ]
+   },
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.4987,
+     0.7362
+    ]
+   }
+  ]
+ },
+ "Commanding Presence": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7507,
+     0.1733
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Toughening Trill": {
+  "slots": [
+   {
+    "position": [
+     0.168,
+     0.3448
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3787,
+     0.3467
+    ]
+   },
+   {
+    "position": [
+     0.5893,
+     0.3448
+    ]
+   },
+   {
+    "position": [
+     0.7947,
+     0.3448
+    ]
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.7067
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4987,
+     0.84
+    ]
+   }
+  ]
+ },
+ "Captivating Performance": {
+  "slots": [
+   {
+    "position": [
+     0.3893,
+     0.4267
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5973,
+     0.4286
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6253,
+     0.6848
+    ]
+   }
+  ]
+ },
+ "Grand Finale": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5053,
+     0.1657
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.3286
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6267
+    ]
+   }
+  ]
+ }
+}

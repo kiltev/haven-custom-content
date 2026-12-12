@@ -1,0 +1,24 @@
+{
+  "summonCards": {
+    "sewer-monstrosity": {
+      "card": "Black Claws",
+      "side": "bottom"
+    },
+    "duskrat-swarm": {
+      "card": "Endless Biting",
+      "side": "top"
+    },
+    "harrowers-grasp": {
+      "card": "Bug-Body's Bidding",
+      "side": "bottom"
+    },
+    "rosie": {
+      "card": "My Loyal Friend",
+      "side": "top"
+    },
+    "rat-queen": {
+      "card": "Her Highness",
+      "side": "top"
+    }
+  }
+}

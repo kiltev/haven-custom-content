@@ -1,0 +1,99 @@
+{
+ "Bizarre Antics": {
+  "slots": []
+ },
+ "Cant Be Bothered": {
+  "slots": []
+ },
+ "Fleeting Interest": {
+  "slots": []
+ },
+ "Gather Reagents": {
+  "slots": []
+ },
+ "Interesting Speciments": {
+  "slots": []
+ },
+ "Minor Inconvenience": {
+  "slots": []
+ },
+ "Not Amused": {
+  "slots": []
+ },
+ "Perpetual Annoyance": {
+  "slots": []
+ },
+ "Somewhere to Be": {
+  "slots": []
+ },
+ "Abundant Nuisance": {
+  "slots": []
+ },
+ "Leave Me Alone": {
+  "slots": []
+ },
+ "Trial and Success": {
+  "slots": []
+ },
+ "Experimental Insights": {
+  "slots": []
+ },
+ "Outsource": {
+  "slots": []
+ },
+ "Beneath Me": {
+  "slots": []
+ },
+ "Fading Presence": {
+  "slots": []
+ },
+ "Fools Errand": {
+  "slots": []
+ },
+ "Miniaturize": {
+  "slots": []
+ },
+ "Dont Be a Baby": {
+  "slots": []
+ },
+ "Trying to Remember": {
+  "slots": []
+ },
+ "Dismissive Comment": {
+  "slots": []
+ },
+ "Withering Stare": {
+  "slots": []
+ },
+ "Collect Essence": {
+  "slots": []
+ },
+ "Tear a New One": {
+  "slots": []
+ },
+ "Closed for Business": {
+  "slots": [
+   {
+    "position": [
+     0.3867,
+     0.901
+    ]
+   },
+   {
+    "position": [
+     0.5973,
+     0.901
+    ]
+   }
+  ]
+ },
+ "Kill That One First": {
+  "slots": []
+ },
+ "Fired Up": {
+  "slots": []
+ },
+ "The Power of Enhancement": {
+  "slots": []
+ }
+}

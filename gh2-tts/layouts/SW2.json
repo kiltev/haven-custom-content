@@ -1,0 +1,821 @@
+{
+ "Aid from the Ether": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4973,
+     0.2457
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.6638
+    ]
+   }
+  ]
+ },
+ "Arcane Bolt": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4493,
+     0.241
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6813,
+     0.2419
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.5,
+     0.6895
+    ]
+   }
+  ]
+ },
+ "Emberfrost": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.376,
+     0.2533
+    ]
+   },
+   {
+    "type": "pierce",
+    "shape": "square",
+    "position": [
+     0.744,
+     0.2514
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "square",
+    "position": [
+     0.7507,
+     0.6781
+    ]
+   }
+  ]
+ },
+ "Fire Orbs": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.392,
+     0.2514
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.6093,
+     0.2505
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Flame Strike": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.484,
+     0.2019
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4467,
+     0.7
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6747,
+     0.7019
+    ]
+   }
+  ]
+ },
+ "Frost Strike": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4493,
+     0.2324
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6813,
+     0.2324
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6173,
+     0.6638
+    ]
+   }
+  ]
+ },
+ "Icy Blast": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.328,
+     0.2133
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6173,
+     0.7571
+    ]
+   }
+  ]
+ },
+ "Reviving Ether": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.508,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Flameswell": {
+  "slots": [
+   {
+    "position": [
+     0.156,
+     0.2924
+    ]
+   },
+   {
+    "position": [
+     0.3653,
+     0.2933
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5733,
+     0.2933
+    ]
+   },
+   {
+    "position": [
+     0.7813,
+     0.2933
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.448,
+     0.701
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6827,
+     0.701
+    ]
+   }
+  ]
+ },
+ "Ice Armor": {
+  "slots": [
+   {
+    "position": [
+     0.2573,
+     0.3219
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4693,
+     0.3219
+    ]
+   },
+   {
+    "position": [
+     0.6773,
+     0.3219
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.26,
+     0.7752
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4693,
+     0.7771
+    ]
+   },
+   {
+    "position": [
+     0.6773,
+     0.7771
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Impaling Eruption": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.5093,
+     0.1495
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 6,
+    "position": [
+     0.552,
+     0.2257
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 6,
+    "position": [
+     0.8027,
+     0.2924
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 6,
+    "position": [
+     0.548,
+     0.3562
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.616,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Etheric Echo": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.616,
+     0.6629
+    ]
+   }
+  ]
+ },
+ "Freezing Nova": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.3,
+     0.2495
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.7581
+    ]
+   }
+  ]
+ },
+ "Arctic Shards": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.3467,
+     0.2486
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.5547,
+     0.2495
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.5107,
+     0.7305
+    ]
+   }
+  ]
+ },
+ "Heatwave": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.6227,
+     0.1429
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 5,
+    "position": [
+     0.6,
+     0.2229
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 5,
+    "position": [
+     0.6547,
+     0.2857
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.348,
+     0.6924
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.748,
+     0.6914
+    ]
+   }
+  ]
+ },
+ "Cold Fire": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.8053,
+     0.2219
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.679
+    ]
+   }
+  ]
+ },
+ "Dancing Gales": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4987,
+     0.2771
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4987,
+     0.6362
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6147,
+     0.7238
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4987,
+     0.8124
+    ]
+   }
+  ]
+ },
+ "Cool Down": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.3813,
+     0.2324
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.5973,
+     0.2333
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.372,
+     0.72
+    ]
+   },
+   {
+    "type": "pierce",
+    "shape": "square",
+    "position": [
+     0.7373,
+     0.7181
+    ]
+   }
+  ]
+ },
+ "Warm Up": {
+  "slots": [
+   {
+    "position": [
+     0.4667,
+     0.339
+    ]
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.444,
+     0.1314
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.68,
+     0.1324
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.659
+    ]
+   }
+  ]
+ },
+ "Elemental Rays": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4453,
+     0.24
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.4253,
+     0.7152
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.6427,
+     0.7143
+    ]
+   }
+  ]
+ },
+ "Searing Glacier": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.332,
+     0.2086
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.659
+    ]
+   }
+  ]
+ },
+ "Chromatic Explosion": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 4,
+    "position": [
+     0.7947,
+     0.2657
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Spell Mastery": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.444,
+     0.1714
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.68,
+     0.1705
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Frostflare Orbs": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.392,
+     0.1876
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.6067,
+     0.1886
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.788,
+     0.7143
+    ]
+   }
+  ]
+ },
+ "Twin Beams": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4573,
+     0.1362
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.4573,
+     0.3343
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.6333
+    ]
+   }
+  ]
+ },
+ "Freezing Vortex": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.3373,
+     0.1514
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Inferno": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ }
+}
