@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { classIcon, rectangleToken, trackerToken } from "./art.mjs";
+import { classIcon, trackerToken } from "./art.mjs";
 import { fetchBuffer } from "./catalog.mjs";
 import { EXTRAS_DIRECTORY } from "./config.mjs";
 
@@ -25,11 +25,9 @@ function fileSlug(name) {
   return name.toLowerCase().replaceAll(" ", "-");
 }
 
-const TOKEN_SHAPES = { round: trackerToken, rectangle: rectangleToken };
-
-async function tokenArt(iconUrl, classColor, shape = "round") {
+async function tokenArt(iconUrl, classColor) {
   const icon = await classIcon(await fetchBuffer(iconUrl));
-  return TOKEN_SHAPES[shape](icon, classColor);
+  return trackerToken(icon, classColor);
 }
 
 function circleSvg(radius, fill) {
@@ -92,25 +90,19 @@ export function summonFile(summon) {
   return `summon-${fileSlug(summon.name)}.png`;
 }
 
-export function resourceTokenFile(resource) {
-  return `resource-token-${fileSlug(resource.name)}.png`;
-}
-
 async function whiteIcon(iconUrl) {
   return classIcon(await fetchBuffer(iconUrl));
 }
 
-async function resourceArt(resource, classColor) {
-  const bar = [resourceFile(resource), await whiteIcon(resource.icon)];
-  if (!resource.token) return [bar];
-  return [bar, [resourceTokenFile(resource), await tokenArt(resource.icon, classColor, resource.shape)]];
+async function resourceArt(resource) {
+  return [resourceFile(resource), await whiteIcon(resource.icon)];
 }
 
 export async function extrasArt(extras, classColor) {
   const entries = [
     ...(await Promise.all(extras.overlays.map(async (overlay) => [overlayFile(overlay), await overlayArt(overlay, classColor)]))),
     ...(await Promise.all(extras.conditions.map(async (condition) => [conditionFile(condition), await conditionArt(condition.image)]))),
-    ...(await Promise.all(extras.resources.map((resource) => resourceArt(resource, classColor)))).flat(),
+    ...(await Promise.all(extras.resources.map(resourceArt))),
     ...(extras.summon?.icon ? [[summonFile(extras.summon), await tokenArt(extras.summon.icon, classColor)]] : []),
   ];
   return Object.fromEntries(entries);

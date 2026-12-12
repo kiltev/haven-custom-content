@@ -7,9 +7,11 @@ import { abilityCardBack, officialAbilityBack } from "./card-back.mjs";
 import { fetchCardSummons } from "./card-summons.mjs";
 import { classIconSourceUrl, fetchAbilityCards, fetchBuffer, fetchCharacterRecord, publishedMatUrl } from "./catalog.mjs";
 import { assetUrl, classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
-import { conditionFile, extrasArt, overlayFile, readExtras, resourceFile, resourceTokenFile, summonFile } from "./extras.mjs";
+import { conditionFile, extrasArt, overlayFile, readExtras, resourceFile, summonFile } from "./extras.mjs";
 import { CLASSES_DIRECTORY, DEFAULT_GENERATOR_ORIGIN, GAMES, GENERATOR_EDITION, HP_PROGRESSION_STARTING_HEALTH, LAYOUTS_DIRECTORY, MATS_DIRECTORY, MODELS_FILE, SAVED_OBJECTS_DIRECTORY, SAVED_OBJECT_PREFIX, STARTING_LEVELS } from "./config.mjs";
 import { matPalette } from "./mat-palette.mjs";
+import { paintedModelBase } from "./model-base.mjs";
+import { barColour } from "./bar-colour.mjs";
 import { gemColour } from "./gem-colour.mjs";
 import { reminderBackColours } from "./card-back-colours.mjs";
 import { editDerivedDeck } from "./deck-edits.mjs";
@@ -69,8 +71,24 @@ async function classMat(spec, icon, color, generatorOrigin) {
   return { url: null, buffer: await generatedMat(generatorOrigin, spec, icon, color) };
 }
 
+function hasPaintableBase(model) {
+  return Boolean(model?.mesh && model.diffuse);
+}
+
+async function modelArt(spec, color) {
+  const model = figureModels()[spec.id];
+  if (!hasPaintableBase(model)) return {};
+  const [diffuse, mesh] = await Promise.all([fetchBuffer(model.diffuse), fetchBuffer(model.mesh)]);
+  return { figureDiffuse: await paintedModelBase(diffuse, mesh.toString("utf8"), color) };
+}
+
+function paintedModel(model, urls) {
+  return hasPaintableBase(model) ? { ...model, diffuse: urls.figureDiffuse } : model;
+}
+
 async function classArt(spec, icon, color, mat) {
   return {
+    ...(await modelArt(spec, color)),
     icon,
     standee: await standeeTexture(mat.buffer, color),
     abilityBack: mat.abilityBack,
@@ -116,7 +134,7 @@ function resolvedExtras(extras, abilityCards, urlOf) {
     ...extras,
     overlays: extras.overlays.map((overlay) => ({ ...overlay, imageUrl: urlOf(overlayFile(overlay)) })),
     conditions: extras.conditions.map((condition) => ({ ...condition, imageUrl: urlOf(conditionFile(condition)) })),
-    resources: extras.resources.map((resource) => ({ ...resource, iconUrl: urlOf(resourceFile(resource)), tokenUrl: urlOf(resourceTokenFile(resource)) })),
+    resources: extras.resources.map((resource) => ({ ...resource, iconUrl: urlOf(resourceFile(resource)) })),
     sideDecks: extras.sideDecks.map((sideDeck) => sideDeckCards(sideDeck, abilityCards)),
     summon: extras.summon && { ...extras.summon, imageUrl: urlOf(summonFile(extras.summon)) },
   };
@@ -130,10 +148,11 @@ async function classCards(spec, extras, useLocalFiles) {
 }
 
 async function classPlacement(spec, extras, useLocalFiles, mat) {
+  const urls = classUrls(spec, useLocalFiles, mat.url);
   return {
-    urls: classUrls(spec, useLocalFiles, mat.url),
+    urls,
     matSnapPoints: tileSnapPoints(extras.matSnapPoints, await imageAspect(mat.buffer)),
-    model: figureModels()[spec.id],
+    model: paintedModel(figureModels()[spec.id], urls),
   };
 }
 
@@ -144,6 +163,7 @@ async function describeClass(spec, record, generated, useLocalFiles, mat) {
     ...(await classCards(spec, extras, useLocalFiles)),
     ...(await classPlacement(spec, extras, useLocalFiles, mat)),
     color: record.colour,
+    barColor: barColour(record.colour, mat.palette),
     startingHealth: HP_PROGRESSION_STARTING_HEALTH[spec.hp],
     perksTable: generated["perks.lua"].toString("utf8"),
     sheetScript: generated["sheet.lua"].toString("utf8"),

@@ -25,8 +25,7 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    centred and scaled by its opaque pixels so every class fills the same area, standee (mat portrait) and HP tracker token (the greyscale FH-style token in `tool/templates`, its disc
    colorized: lightness kept, hue and saturation from the class colour). Its icon multiplies the disc twice by a dark
    shade of the class colour at 70% (`tool/icon-shade.mjs`), so it darkens the token's colour instead of
-   greying it. Track icons use the same token, or a 4:3 rectangle with its top-left and bottom-right corners rounded when the track's `shape` is
-   `rectangle` (Quartermaster's Supplies);
+   greying it. Overlay tokens use the same token;
    an overlay with a `style` (Nightshroud's Tear) is instead a flat disc: the GHS icon's shapes in one colour,
    its gaps in another, inside a rim. An overlay with an `image` (Cassandra's Rift) uses that file from `extras/`,
    a redraw of the glyph on the class's cards, cut to its own outline.
@@ -47,12 +46,14 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
 5. `extras/<ID>.json` adds class-specific pieces, read by `tool/extras.mjs` (art) and `tool/extras-lua.mjs` (Lua):
    overlay tokens (a bag of Terrain-tagged tokens), conditions (`api_condition_registerCondition` with a stack
    limit), figure resource bars (the figure script's `info.resources`, with a per-track step and a white icon
-   beside the bar; `token` adds a separate tracker token for the mat), side decks, conditions the figure gains at
+   beside the bar, in the mat's decoration colour or, when that is too close to the class colour, a darker shade
+   of the class colour: `tool/bar-colour.mjs`), side decks, conditions the figure gains at
    every round start (`roundStartConditions`, Nightshroud's Invisible), mat snap points and a summon. Overlay bags,
-   side decks and tracker tokens are listed as `extra` in `registerClass`, so FHE places them in the mat's Extra
+   side decks are listed as `extra` in `registerClass`, so FHE places them in the mat's Extra
    slots. A side deck takes the ability cards whose names start with its `cardNamePrefix`; with
    `returnsOnDiscard` its cards carry the deck's name as a tag and an `onRoundEnd` extension moves any of them
-   found on a player mat's discard pile back onto the deck. The summon is placed beside the figure by
+   found on a player mat's discard pile back onto the deck. With `faceDown` the deck turns itself face down the
+   first time it loads (FHE spawns Extra items face up), and returned cards land face down. The summon is placed beside the figure by
    `onCharacterLoad`, with its stats for the character's level, and updated by `onCharacterChangeLevel`; it uses
    FHE's `Figures.Summon` bundle (`tool/templates/summon.*`). `matSnapPoints` are fractions of the mat image
    (across, down) that become snap points on the Character Mat tile (`tool/snap-points.mjs`).
@@ -75,7 +76,8 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
 7. `tool/saved-object.mjs` + `tool/lua.mjs` — content box (a "Content Box" bag FHE unpacks, registering the
    summon) → envelope → box → starting/advanced/AMD decks, figure, mat, sheet, using the FHE bundle halves in
    `tool/templates/`. A class listed in `models.json` gets that 3D model as its figure, with the standee as its
-   second state.
+   second state. For a mesh model, `tool/model-base.mjs` paints the texture area of the mesh's `BaseCylinder` part
+   in the class colour (saved as `assets/<ID>/figure-diffuse.png`); asset bundle models keep their own base.
 8. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
 
 ## Class specs

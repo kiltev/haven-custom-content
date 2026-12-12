@@ -1,8 +1,8 @@
 import { abilitySnapPoints } from "./ability-layout.mjs";
 import { FHE_MESHES } from "./config.mjs";
-import { overlayBagName, resourceIconName, resourceTokenName, UNPACK_ONLY_TAG } from "./extras-lua.mjs";
+import { overlayBagName, resourceIconName, UNPACK_ONLY_TAG } from "./extras-lua.mjs";
 import { cardSummonFigureScript, summonCardScript } from "./card-summon-lua.mjs";
-import { boxScript, boxXml, classIconName, contentBoxScript, envelopeScript, envelopeXml, figureScript, figureXml, summonScript, summonXml } from "./lua.mjs";
+import { boxScript, boxXml, classIconName, contentBoxScript, envelopeScript, envelopeXml, faceDownDeckScript, figureScript, figureXml, summonScript, summonXml } from "./lua.mjs";
 
 const ABILITY_DECK_FIRST_KEY = 1001;
 const MODIFIER_DECK_KEY = 3001;
@@ -273,7 +273,6 @@ function boxContents(klass) {
     sheet(klass),
     ...klass.extras.overlays.map(overlayBag),
     ...klass.extras.sideDecks.map((sideDeck, position) => sideDeckObject(sideDeck, SIDE_DECK_FIRST_KEY + position * SIDE_DECK_KEY_STRIDE, klass)),
-    ...klass.extras.resources.filter((resource) => resource.token).map(resourceToken),
     ...(klass.extras.summon ? [summonFigure(klass.extras.summon, klass)] : []),
     ...summonsBag(klass),
   ];
@@ -288,18 +287,6 @@ function overlayToken(overlay, position) {
     Transform: flatTransform(OVERLAY_TOKEN_SCALE),
     Nickname: overlay.name,
     Tags: [OVERLAY_TAG],
-    extra: { CustomImage: { ...image, CustomToken: token } },
-  });
-}
-
-function resourceToken(resource) {
-  const image = { ImageURL: resource.tokenUrl, ImageSecondaryURL: "", ImageScalar: 1, WidthScale: 0 };
-  const token = { Thickness: OVERLAY_TOKEN_THICKNESS, MergeDistancePixels: 0, StandUp: false, Stackable: false };
-  return ttsObject({
-    GUID: `${resource.name.toLowerCase().replaceAll(" ", "-")}-tracker`,
-    Name: "Custom_Token",
-    Transform: flatTransform(OVERLAY_TOKEN_SCALE),
-    Nickname: resourceTokenName(resource),
     extra: { CustomImage: { ...image, CustomToken: token } },
   });
 }
@@ -329,7 +316,8 @@ function sideDeckCardsOf(sideDeck, firstKey, klass) {
 
 function sideDeckObject(sideDeck, firstKey, klass) {
   const { cards, scale } = sideDeckCardsOf(sideDeck, firstKey, klass);
-  return deck(sideDeck.name, cards, { scale, description: klass.name, hands: true });
+  const sideDeckState = deck(sideDeck.name, cards, { scale, description: klass.name, hands: true });
+  return sideDeck.faceDown ? { ...sideDeckState, LuaScript: faceDownDeckScript() } : sideDeckState;
 }
 
 function summonFigure(summon, klass) {

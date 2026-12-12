@@ -110,7 +110,7 @@ function figureInfo(klass) {
     `  hpColour = ${luaString(klass.color)},`,
     `  hpTextColour = ${luaString(FIGURE_HEALTH_TEXT_COLOR)},`,
     `  startingHealth = ${klass.startingHealth},`,
-    ...figureResources(klass.name, klass.extras.resources, klass.color),
+    ...figureResources(klass.name, klass.extras.resources, klass.barColor),
     "}",
   ];
 }
@@ -150,6 +150,10 @@ export function contentBoxScript() {
 
 export function summonXml() {
   return template("summon.xml");
+}
+
+export function faceDownDeckScript() {
+  return template("face-down-deck.lua");
 }
 
 export function boxScript() {

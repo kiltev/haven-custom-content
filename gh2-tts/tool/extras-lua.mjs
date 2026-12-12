@@ -16,13 +16,8 @@ export function overlayBagName(overlay) {
   return overlay.bag;
 }
 
-export function resourceTokenName(resource) {
-  return `${resource.name} Tracker`;
-}
-
 function matExtraNames(extras) {
-  const tokens = extras.resources.filter((resource) => resource.token).map(resourceTokenName);
-  return [...extras.overlays.map(overlayBagName), ...extras.sideDecks.map((sideDeck) => sideDeck.name), ...tokens];
+  return [...extras.overlays.map(overlayBagName), ...extras.sideDecks.map((sideDeck) => sideDeck.name)];
 }
 
 export function registerClassExtras(extras) {
@@ -62,7 +57,8 @@ function summonSpec(summon) {
 function returningDecks(extras) {
   const names = matExtraNames(extras);
   const returning = extras.sideDecks.filter((sideDeck) => sideDeck.returnsOnDiscard);
-  return returning.map((sideDeck) => ({ tag: sideDeck.name, home: EXTRA_SLOTS[names.indexOf(sideDeck.name)] })).filter((deck) => deck.home);
+  const homed = returning.map((sideDeck) => ({ tag: sideDeck.name, home: EXTRA_SLOTS[names.indexOf(sideDeck.name)], faceDown: Boolean(sideDeck.faceDown) }));
+  return homed.filter((deck) => deck.home);
 }
 
 export function needsUnpackExtension(extras) {
@@ -162,6 +158,7 @@ local function sendHome(card, returning)
   local pile = pileAt(home)
   if pile and pile ~= card then return pile.putObject(card) end
   card.setPosition({ home.x, home.y + 0.5, home.z })
+  if returning.faceDown and not card.is_face_down then card.flip() end
 end
 
 local function taggedGuids(deck, tag)
@@ -253,14 +250,14 @@ export function resourceIconName(className, resource) {
   return `${className}-Resource-${resource.name.replaceAll(" ", "")}`;
 }
 
-function resourceBar(className, resource, classColor) {
+function resourceBar(className, resource, barColor) {
   const { name, starting, max } = resource;
-  return { name, starting, max, color: classColor, textColor: RESOURCE_TEXT_COLOR, icon: resourceIconName(className, resource) };
+  return { name, starting, max, color: barColor, textColor: RESOURCE_TEXT_COLOR, icon: resourceIconName(className, resource) };
 }
 
-export function figureResources(className, resources, classColor) {
+export function figureResources(className, resources, barColor) {
   if (!resources.length) return [];
-  return [`  resources = ${luaValue(resources.map((resource) => resourceBar(className, resource, classColor)))},`];
+  return [`  resources = ${luaValue(resources.map((resource) => resourceBar(className, resource, barColor)))},`];
 }
 
 const STEPPED_RESOURCE_BAR_HIT = `
