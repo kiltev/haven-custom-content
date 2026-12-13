@@ -1,4 +1,4 @@
-import { bundled } from "./lua.mjs";
+import { bundled, summonIconRegistration } from "./lua.mjs";
 import { luaString, luaValue } from "./lua-text.mjs";
 import { cardPosition } from "./snap-points.mjs";
 
@@ -18,11 +18,15 @@ function buttonPosition(side) {
 }
 
 function forSummonCall(summon) {
-  return `SummonCard.forSummon(${luaString(summon.name)}, ${luaValue(buttonPosition(summon.side))}, ${luaString(summon.iconUrl)})`;
+  return `SummonCard.forSummon(${luaString(summon.name)}, ${luaValue(buttonPosition(summon.side))})`;
+}
+
+function summonIcons(summons) {
+  return `local summonIcons = ${luaValue(Object.fromEntries(summons.map((summon) => [summon.name, summon.iconUrl])))}`;
 }
 
 export function summonCardScript(summons) {
-  const rootLines = ['local SummonCard = require("Component.SummonCard")', ...summons.map(forSummonCall)];
+  const rootLines = ['local SummonCard = require("Component.SummonCard")', ...summons.map(forSummonCall), summonIcons(summons), summonIconRegistration()];
   return bundled("summon-card", rootLines.join("\n"));
 }
 

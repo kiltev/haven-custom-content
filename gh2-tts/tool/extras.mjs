@@ -13,7 +13,7 @@ const ICON_OVERSCAN = 1.04;
 const OUTLINE_COLOR = "#000000";
 const SVG_DENSITY = 300;
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
-const NO_EXTRAS = { overlays: [], conditions: [], resources: [], sideDecks: [], summon: null, summonCards: {}, summonStatOverrides: {}, roundStartConditions: [], matSnapPoints: [] };
+const NO_EXTRAS = { overlays: [], conditions: [], resources: [], sideDecks: [], summon: null, summonCards: {}, summonStatOverrides: {}, summonPortraits: {}, roundStartConditions: [], matSnapPoints: [] };
 
 export function readExtras(classId) {
   const extrasPath = path.join(EXTRAS_DIRECTORY, `${classId}.json`);
