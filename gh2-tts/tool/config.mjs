@@ -12,8 +12,7 @@ export const MODELS_FILE = path.join(PROJECT_DIRECTORY, "models.json");
 export const LAYOUTS_DIRECTORY = path.join(PROJECT_DIRECTORY, "layouts");
 export const TEMPLATES_DIRECTORY = path.join(TOOL_DIRECTORY, "templates");
 export const SAVES_DIRECTORY = path.join(os.homedir(), "Documents", "My Games", "Tabletop Simulator", "Saves");
-export const SAVED_OBJECTS_DIRECTORY = path.join(SAVES_DIRECTORY, "Saved Objects");
-export const SAVED_OBJECT_PREFIX = "GH2 ";
+export const BUILT_CLASSES_DIRECTORY = path.join(PROJECT_DIRECTORY, "build");
 
 export const PUBLISHED_ASSETS_BASE = "https://raw.githubusercontent.com/kiltev/haven-custom-content/main/gh2-tts/assets";
 export const CARD_BROWSER_SITE = "https://gloomhavencards.com";
