@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { TEMPLATES_DIRECTORY, X_CARD_LEVEL } from "./config.mjs";
 import {
+  cardSummonRegistrations,
   contentRegistrations,
   extensionRegistration,
   figureResources,
@@ -74,6 +75,7 @@ function envelopeOnLoad(klass) {
     `  if self.getPosition().y > ${ENVELOPE_ON_TABLE_HEIGHT} then`,
     ...registerClassCall(klass),
     ...contentRegistrations(klass.extras),
+    ...cardSummonRegistrations(klass.cardSummons),
     ...extensionRegistration(klass.extras),
     "  end",
     "end",

@@ -44,6 +44,10 @@ export function contentRegistrations(extras) {
   return [...extras.overlays.map(overlayRegistration), ...extras.conditions.map(conditionRegistration), ...summons];
 }
 
+export function cardSummonRegistrations(cardSummons) {
+  return cardSummons.map((summon) => summonRegistration({ name: summon.name, imageUrl: summon.iconUrl }));
+}
+
 function healthByLevel(health) {
   return Array.from({ length: MAX_LEVEL }, (_, index) => health.base + health.perLevel * (index + 1));
 }
