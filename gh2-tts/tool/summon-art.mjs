@@ -6,6 +6,13 @@ import { TEMPLATES_DIRECTORY } from "./config.mjs";
 
 const ROUND_ART_MARGIN = 1.04;
 const COVER_DIAMETER = Math.ceil(Math.hypot(STANDEE_PORTRAIT_SIZE.width, STANDEE_PORTRAIT_SIZE.height) * ROUND_ART_MARGIN);
+const ART_DIAMETER = 660;
+const ART_CENTER_DOWN = 430;
+const BACKDROP_BLUR = 30;
+const BACKDROP_BRIGHTNESS = 0.45;
+const MOD_STANDEE_ART = { left: 222, top: 181, width: 740, height: 843 };
+const ICON_SIZE = 220;
+const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
 const NAME_FADE_HEIGHT = 300;
 const NAME_FADE_OPACITY = 0.8;
 const NAME_CENTER_DOWN = 900;
@@ -23,11 +30,19 @@ export function summonStandeeFile(summon) {
   return `summon-standee-${summon.slug}.png`;
 }
 
-async function coveringArt(art, classColor) {
-  const enlarged = await sharp(art).resize(COVER_DIAMETER, COVER_DIAMETER, { fit: "cover" }).sharpen().png().toBuffer();
+async function backdrop(art, classColor) {
+  const enlarged = await sharp(art).resize(COVER_DIAMETER, COVER_DIAMETER, { fit: "cover" }).flatten({ background: classColor }).png().toBuffer();
   const left = Math.round((COVER_DIAMETER - STANDEE_PORTRAIT_SIZE.width) / 2);
   const top = Math.round((COVER_DIAMETER - STANDEE_PORTRAIT_SIZE.height) / 2);
-  return sharp(enlarged).extract({ left, top, ...STANDEE_PORTRAIT_SIZE }).flatten({ background: classColor }).png().toBuffer();
+  const cropped = sharp(enlarged).extract({ left, top, ...STANDEE_PORTRAIT_SIZE });
+  return cropped.blur(BACKDROP_BLUR).modulate({ brightness: BACKDROP_BRIGHTNESS }).png().toBuffer();
+}
+
+async function framedArt(art, classColor) {
+  const whole = await sharp(art).resize(ART_DIAMETER, ART_DIAMETER, { fit: "contain", background: TRANSPARENT }).sharpen().png().toBuffer();
+  const left = Math.round((STANDEE_PORTRAIT_SIZE.width - ART_DIAMETER) / 2);
+  const top = Math.round(ART_CENTER_DOWN - ART_DIAMETER / 2);
+  return sharp(await backdrop(art, classColor)).composite([{ input: whole, left, top }]).png().toBuffer();
 }
 
 function nameFade() {
@@ -44,9 +59,8 @@ async function nameLayer(name) {
   return { input: data, left: Math.round((STANDEE_PORTRAIT_SIZE.width - info.width) / 2), top: Math.round(NAME_CENTER_DOWN - info.height / 2) };
 }
 
-async function summonPortrait(name, art, classColor) {
-  const background = await coveringArt(art, classColor);
-  return sharp(background).composite([nameFade(), await nameLayer(name)]).png().toBuffer();
+function namedPortrait(name, background) {
+  return nameLayer(name).then((layer) => sharp(background).composite([nameFade(), layer]).png().toBuffer());
 }
 
 async function summonArtSource(summon, classIcon, classColor) {
@@ -54,11 +68,33 @@ async function summonArtSource(summon, classIcon, classColor) {
   return trackerToken(classIcon, classColor);
 }
 
-async function summonFiles(summon, classIcon, classColor) {
+async function roundArt(summon, classIcon, classColor) {
   const art = await summonArtSource(summon, classIcon, classColor);
-  const standee = await standeeWithPortrait(await summonPortrait(summon.name, art, classColor), classColor);
+  return { icon: await sharp(art).png().toBuffer(), background: await framedArt(art, classColor) };
+}
+
+function circleMask(size) {
+  const radius = size / 2;
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${size}" height="${size}"><circle cx="${radius}" cy="${radius}" r="${radius}"/></svg>`);
+}
+
+async function roundIcon(art) {
+  const { width, height } = MOD_STANDEE_ART;
+  const square = await sharp(art).extract({ left: 0, top: Math.round((height - width) / 2), width, height: width }).resize(ICON_SIZE, ICON_SIZE).png().toBuffer();
+  return sharp(square).composite([{ input: circleMask(ICON_SIZE), blend: "dest-in" }]).png().toBuffer();
+}
+
+async function standeeArt(summon, classColor) {
+  const art = await sharp(await fetchBuffer(summon.portraitUrl)).extract(MOD_STANDEE_ART).png().toBuffer();
+  const background = await sharp(await backdrop(art, classColor)).composite([{ input: art, left: 0, top: 0 }]).png().toBuffer();
+  return { icon: await roundIcon(art), background };
+}
+
+async function summonFiles(summon, classIcon, classColor) {
+  const art = summon.portraitUrl ? await standeeArt(summon, classColor) : await roundArt(summon, classIcon, classColor);
+  const standee = await standeeWithPortrait(await namedPortrait(summon.name, art.background), classColor);
   return [
-    [summonIconFile(summon), await sharp(art).png().toBuffer()],
+    [summonIconFile(summon), art.icon],
     [summonStandeeFile(summon), standee],
   ];
 }

@@ -68,12 +68,13 @@ function cardSummon(summon, sources, context) {
     side: placement.side,
     stats: { ...summonStats(summon, (keys) => labelAt(sources.labels, keys)), ...context.statOverrides[summon.name] },
     thumbnailUrl: thumbnailUrl(summon, sources.edition),
+    portraitUrl: context.portraits[summon.name] ?? null,
   };
 }
 
 export async function fetchCardSummons(spec, extras, abilityCards) {
   const sources = await ghsSources(spec);
   const summons = (sources.character.availableSummons ?? []).filter((summon) => !summon.special);
-  const context = { summonCards: extras.summonCards, statOverrides: extras.summonStatOverrides, abilityCards };
+  const context = { summonCards: extras.summonCards, statOverrides: extras.summonStatOverrides, portraits: extras.summonPortraits, abilityCards };
   return summons.map((summon) => cardSummon(summon, sources, context));
 }
