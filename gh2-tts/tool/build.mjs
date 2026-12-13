@@ -2,13 +2,13 @@ import fs from "node:fs";
 import path from "node:path";
 import { parseArgs } from "node:util";
 import sharp from "sharp";
-import { classIcon, savedObjectThumbnail, standeeTexture, trackerToken } from "./art.mjs";
+import { classIcon, standeeTexture, trackerToken } from "./art.mjs";
 import { abilityCardBack, officialAbilityBack } from "./card-back.mjs";
 import { fetchCardSummons } from "./card-summons.mjs";
 import { classIconSourceUrl, fetchAbilityCards, fetchBuffer, fetchCharacterRecord, publishedMatUrl } from "./catalog.mjs";
 import { assetUrl, classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
 import { conditionFile, extrasArt, overlayFile, readExtras, resourceFile, summonFile } from "./extras.mjs";
-import { CLASSES_DIRECTORY, DEFAULT_GENERATOR_ORIGIN, GAMES, GENERATOR_EDITION, HP_PROGRESSION_STARTING_HEALTH, LAYOUTS_DIRECTORY, MATS_DIRECTORY, MODELS_FILE, SAVED_OBJECTS_DIRECTORY, SAVED_OBJECT_PREFIX, STARTING_LEVELS } from "./config.mjs";
+import { BUILT_CLASSES_DIRECTORY, CLASSES_DIRECTORY, DEFAULT_GENERATOR_ORIGIN, GAMES, GENERATOR_EDITION, HP_PROGRESSION_STARTING_HEALTH, LAYOUTS_DIRECTORY, MATS_DIRECTORY, MODELS_FILE, STARTING_LEVELS } from "./config.mjs";
 import { matPalette } from "./mat-palette.mjs";
 import { paintedModelBase } from "./model-base.mjs";
 import { barColour } from "./bar-colour.mjs";
@@ -23,7 +23,6 @@ import { cardSummonArt, summonIconFile, summonStandeeFile } from "./summon-art.m
 import { tileSnapPoints } from "./snap-points.mjs";
 
 const EMPTY_NOTES = "- custom: ";
-const SAVED_OBJECT_THUMBNAIL_EXTENSION = ".png";
 const MAT_FILE_EXTENSIONS = [".jpg", ".jpeg", ".png", ".webp"];
 const SHEET_MATDATA_VERSION = 1;
 const MAT_BANNER_REMINDER_GROUPS = ["title-background"];
@@ -184,10 +183,10 @@ function figureModels() {
   return JSON.parse(fs.readFileSync(MODELS_FILE, "utf8"));
 }
 
-function writeSavedObject(klass, thumbnail) {
-  const target = path.join(SAVED_OBJECTS_DIRECTORY, `${SAVED_OBJECT_PREFIX}${klass.name}.json`);
+function writeSavedObject(klass) {
+  fs.mkdirSync(BUILT_CLASSES_DIRECTORY, { recursive: true });
+  const target = path.join(BUILT_CLASSES_DIRECTORY, `${klass.id}.json`);
   fs.writeFileSync(target, JSON.stringify(savedObject(klass), null, 2));
-  fs.writeFileSync(target.replace(/\.json$/, SAVED_OBJECT_THUMBNAIL_EXTENSION), thumbnail);
   return target;
 }
 
@@ -234,7 +233,7 @@ async function buildClass(classId, options) {
   const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, color, mat), extraFiles);
   const described = await describeClass(spec, { ...record, colour: color }, generated, options.local, mat);
   const klass = { ...described, cardSummons: withSummonUrls(summons.cardSummons, spec.id, options.local) };
-  const savedObjectPath = writeSavedObject(klass, await savedObjectThumbnail(icon, color));
+  const savedObjectPath = writeSavedObject(klass);
   console.log(`${spec.name}: assets in ${assetsDirectory}, saved object ${savedObjectPath}`);
 }
 

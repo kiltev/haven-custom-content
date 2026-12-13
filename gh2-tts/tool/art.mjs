@@ -14,7 +14,6 @@ const MAT_REFERENCE_WIDTH = 1360;
 
 const TRACKER_ICON_SIZE = 200;
 const ICON_SHAPE_INK = "#000000";
-const THUMBNAIL_SIZE = 256;
 const TRACKER_BASE_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-base.png");
 const TRACKER_DISC_MASK_TEMPLATE = path.join(TEMPLATES_DIRECTORY, "tracker-disc-mask.png");
 const RGBA_CHANNELS = 4;
@@ -167,8 +166,4 @@ async function colorizedTracker(classColor) {
 export async function trackerToken(iconBuffer, classColor) {
   const iconShape = await inkedIcon(iconBuffer, TRACKER_ICON_SIZE, ICON_SHAPE_INK);
   return shadedIconOver(await colorizedTracker(classColor), iconShape, classColor);
-}
-
-export async function savedObjectThumbnail(iconBuffer, classColor) {
-  return sharp(await trackerToken(iconBuffer, classColor)).resize(THUMBNAIL_SIZE, THUMBNAIL_SIZE).png().toBuffer();
 }
