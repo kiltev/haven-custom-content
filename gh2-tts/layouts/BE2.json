@@ -1,0 +1,685 @@
+{
+ "Blood Pact": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6253,
+     0.4076
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Cauterize": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.8771
+    ]
+   }
+  ]
+ },
+ "Dazing Wound": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.2514
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4293,
+     0.7571
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6773,
+     0.7571
+    ]
+   }
+  ]
+ },
+ "Defiance of Death": {
+  "slots": [
+   {
+    "position": [
+     0.5,
+     0.8505
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.2467
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Numb the Pain": {
+  "slots": [],
+  "top": [
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.6147,
+     0.1781
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.7067
+    ]
+   },
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4907,
+     0.841
+    ]
+   }
+  ]
+ },
+ "Resolute Stand": {
+  "slots": [],
+  "top": [
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.3276
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Shiny Distraction": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.3562
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Strength in Agony": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.2333
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Unbridled Power": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.44,
+     0.2343
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.6827,
+     0.2352
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.6752
+    ]
+   }
+  ]
+ },
+ "From the Brink": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6253,
+     0.7076
+    ]
+   },
+   {
+    "type": "pull",
+    "shape": "square",
+    "position": [
+     0.4533,
+     0.8467
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6947,
+     0.8467
+    ]
+   }
+  ]
+ },
+ "Glass Hammer": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5107,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Growing Rage": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.6562
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.9019
+    ]
+   }
+  ]
+ },
+ "Into the Fight": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.6724
+    ]
+   }
+  ]
+ },
+ "Reckless Offensive": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.2448
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.6676
+    ]
+   }
+  ]
+ },
+ "Final Fight": {
+  "slots": [
+   {
+    "position": [
+     0.1587,
+     0.3981
+    ]
+   },
+   {
+    "position": [
+     0.368,
+     0.3981
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.576,
+     0.3981
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.784,
+     0.3981
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6267,
+     0.6952
+    ]
+   }
+  ]
+ },
+ "Tireless Retribution": {
+  "slots": [],
+  "top": [
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.1867
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Inner Fire": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4893,
+     0.1933
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.679
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.62,
+     0.78
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.8857
+    ]
+   }
+  ]
+ },
+ "Unstoppable Destruction": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.2171
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5107,
+     0.7133
+    ]
+   },
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.488,
+     0.8486
+    ]
+   }
+  ]
+ },
+ "Seeing Red": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.1571
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.4248
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6667
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.508,
+     0.7752
+    ]
+   }
+  ]
+ },
+ "Vengeful Barrage": {
+  "slots": [
+   {
+    "position": [
+     0.2307,
+     0.3076
+    ]
+   },
+   {
+    "position": [
+     0.44,
+     0.3086
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.6453,
+     0.3086
+    ]
+   },
+   {
+    "position": [
+     0.1813,
+     0.4305
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3893,
+     0.4305
+    ]
+   },
+   {
+    "position": [
+     0.5947,
+     0.4305
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.62,
+     0.6667
+    ]
+   }
+  ]
+ },
+ "Devil Horns": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.384,
+     0.2743
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.7629
+    ]
+   }
+  ]
+ },
+ "Flurry of Axes": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Careless Charge": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.14
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.221
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6253,
+     0.6638
+    ]
+   }
+  ]
+ },
+ "Fueled by Pain": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6253,
+     0.1743
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5093,
+     0.641
+    ]
+   }
+  ]
+ },
+ "Bone Breaker": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4587,
+     0.2105
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.5027,
+     0.7286
+    ]
+   }
+  ]
+ },
+ "Spiked Armor": {
+  "slots": [],
+  "top": [
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.616,
+     0.1486
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4893,
+     0.701
+    ]
+   }
+  ]
+ },
+ "Bathe in Blood": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5107,
+     0.66
+    ]
+   },
+   {
+    "type": "pull",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.388,
+     0.7762
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.752,
+     0.7752
+    ]
+   }
+  ]
+ },
+ "Burning Hatred": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ }
+}

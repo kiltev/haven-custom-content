@@ -1,0 +1,733 @@
+{
+ "Empathetic Assault": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.448,
+     0.261
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.6943
+    ]
+   },
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4867,
+     0.8267
+    ]
+   }
+  ]
+ },
+ "Frigid Apparition": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.616,
+     0.261
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.6743
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.508,
+     0.8152
+    ]
+   }
+  ]
+ },
+ "Hidden in the Shadows": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.448,
+     0.1838
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Perverse Edge": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6187,
+     0.2057
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.8448
+    ]
+   }
+  ]
+ },
+ "Pilfer": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6173,
+     0.1905
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Psychic Blade": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.5067,
+     0.3171
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.616,
+     0.6771
+    ]
+   }
+  ]
+ },
+ "Scurry": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.2305
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.616,
+     0.3695
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Submissive Affliction": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6147,
+     0.241
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6027,
+     0.7152
+    ]
+   }
+  ]
+ },
+ "The Mind's Weakness": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.616,
+     0.2838
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.616,
+     0.4219
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.5053,
+     0.7562
+    ]
+   }
+  ]
+ },
+ "Withering Claw": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.508,
+     0.3781
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6187,
+     0.7648
+    ]
+   }
+  ]
+ },
+ "Feedback Loops": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6147,
+     0.3314
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.508,
+     0.6943
+    ]
+   }
+  ]
+ },
+ "Gnawing Horde": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.2124
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.2886
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Possession": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.508,
+     0.3133
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.62,
+     0.6733
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.8524
+    ]
+   }
+  ]
+ },
+ "Fearsome Blade": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.388,
+     0.2286
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.2305
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Hostile Takeover": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.448,
+     0.261
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Brain Leech": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6173,
+     0.2267
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6173,
+     0.3057
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6107,
+     0.6571
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.476,
+     0.8657
+    ]
+   }
+  ]
+ },
+ "Cranium Overload": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.5067,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Frozen Shiv": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4333,
+     0.2533
+    ]
+   },
+   {
+    "type": "pierce",
+    "shape": "square",
+    "position": [
+     0.6933,
+     0.2524
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6173,
+     0.6276
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.719
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6173,
+     0.8152
+    ]
+   }
+  ]
+ },
+ "Silent Scream": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.508,
+     0.3981
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Gangling Abomination": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.444,
+     0.2067
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.444,
+     0.2838
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6147,
+     0.6981
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6147,
+     0.8352
+    ]
+   }
+  ]
+ },
+ "Mass Hysteria": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.5093,
+     0.7057
+    ]
+   }
+  ]
+ },
+ "Dark Frenzy": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6147,
+     0.2067
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.6286
+    ]
+   }
+  ]
+ },
+ "Telepathic Command": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4827,
+     0.3581
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.6762
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.8524
+    ]
+   }
+  ]
+ },
+ "Domination": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6147,
+     0.3295
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Psychic Projection": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6067,
+     0.4286
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6133,
+     0.7343
+    ]
+   }
+  ]
+ },
+ "Corrupting Embrace": {
+  "slots": [
+   {
+    "position": [
+     0.1547,
+     0.8152
+    ]
+   },
+   {
+    "position": [
+     0.3653,
+     0.8133
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5733,
+     0.8133
+    ]
+   },
+   {
+    "position": [
+     0.7813,
+     0.8133
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.508,
+     0.2295
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.508,
+     0.3686
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Shared Nightmare": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.336,
+     0.221
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.548,
+     0.2229
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.6524
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4387,
+     0.7781
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.672,
+     0.78
+    ]
+   }
+  ]
+ },
+ "Many as One": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.4507,
+     0.2143
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Phantasmal Killer": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.616,
+     0.6343
+    ]
+   }
+  ]
+ }
+}

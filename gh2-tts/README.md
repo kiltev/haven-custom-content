@@ -25,10 +25,10 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    centred and scaled by its opaque pixels so every class fills the same area, standee (mat portrait) and HP tracker token (the greyscale FH-style token in `tool/templates`, its disc
    colorized: lightness kept, hue and saturation from the class colour). Its icon multiplies the disc twice by a dark
    shade of the class colour at 70% (`tool/icon-shade.mjs`), so it darkens the token's colour instead of
-   greying it. Track icons use the same token, or a 4:3 rectangle with its top-left and bottom-right corners rounded when the track's `shape` is
-   `rectangle` (Quartermaster's Supplies);
+   greying it. Overlay tokens use the same token;
    an overlay with a `style` (Nightshroud's Tear) is instead a flat disc: the GHS icon's shapes in one colour,
-   its gaps in another, inside a rim.
+   its gaps in another, inside a rim. An overlay with an `image` (Cassandra's Rift) uses that file from `extras/`,
+   a redraw of the glyph on the class's cards, cut to its own outline.
    `tool/card-back.mjs` builds the ability card back from the Custom Class Creator's GH2 greyscale layers
    (background, decoration, frame, banner, sides, icon texture). `tool/mat-palette.mjs` samples the
    banner, background and knotwork decoration colours from the class's mat, and each side banner in bands
@@ -44,15 +44,41 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    FHE's own meshes and textures and draw the icon through FHE's XmlUI layout; the envelope also adds
    `<Name>_Icon` to Global's UI assets so the class unlocker can show it.
 5. `extras/<ID>.json` adds class-specific pieces, read by `tool/extras.mjs` (art) and `tool/extras-lua.mjs` (Lua):
-   overlay tokens (a bag of Terrain-tagged tokens FHE places in a player-mat Extra slot, plus `registerOverlay`),
-   conditions (`api_condition_registerCondition` with a stack limit), figure resource tracks (the figure script's
-   `info.resources`, with a per-track step), side decks and a summon. Side decks and the summon are tagged
-   "Remove After Unpack" and placed by the envelope's `onCharacterLoad` extension: decks face down and shuffled
-   in the mat's Extra2 slot, the summon beside the figure with its stats for the character's level, updated again
-   by `onCharacterChangeLevel`. The summon uses FHE's `Figures.Summon` bundle (`tool/templates/summon.*`).
-6. `tool/saved-object.mjs` + `tool/lua.mjs` — envelope → box → starting/advanced/AMD decks, figure, mat, sheet,
-   using the FHE bundle halves in `tool/templates/`.
-7. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
+   overlay tokens (a bag of Terrain-tagged tokens), conditions (`api_condition_registerCondition` with a stack
+   limit), figure resource bars (the figure script's `info.resources`, with a per-track step and a white icon
+   beside the bar, in the mat's decoration colour or, when that is too close to the class colour, a darker shade
+   of the class colour: `tool/bar-colour.mjs`), side decks, conditions the figure gains at
+   every round start (`roundStartConditions`, Nightshroud's Invisible), mat snap points and a summon. Overlay bags,
+   side decks are listed as `extra` in `registerClass`, so FHE places them in the mat's Extra
+   slots. A side deck takes the ability cards whose names start with its `cardNamePrefix`; with
+   `returnsOnDiscard` its cards carry the deck's name as a tag and an `onRoundEnd` extension moves any of them
+   found on a player mat's discard pile back onto the deck. With `faceDown` the deck turns itself face down the
+   first time it loads (FHE spawns Extra items face up), and returned cards land face down. The summon is placed beside the figure by
+   `onCharacterLoad`, with its stats for the character's level, and updated by `onCharacterChangeLevel`; it uses
+   FHE's `Figures.Summon` bundle (`tool/templates/summon.*`). `matSnapPoints` are fractions of the mat image
+   (across, down) that become snap points on the Character Mat tile (`tool/snap-points.mjs`).
+   Card summons come from GHS: `tool/card-summons.mjs` reads the character's `availableSummons` and finds each
+   one's ability card and side from the GHS deck data, or from the extras' `summonCards` for classes without
+   deck data; `summonStatOverrides` corrects stats GHS gets wrong. `tool/summon-stats.mjs` turns GHS stats and
+   actions into FHE summon stats, `tool/summon-art.mjs` draws the summon's standee (GHS thumbnail, or the
+   class token when GHS has none) and its spawn icon. Each summon is a standee in a "Summons" bag in the box,
+   which FHE's content unpacking registers, and its card carries FHE's `Component.SummonCard` script
+   (`tool/templates/summon-card.*`, `tool/card-summon-lua.mjs`): right-clicking the summon on the card, or
+   picking it from the figure's menu while the card is played, spawns it.
+6. `tool/card-layouts.mjs` writes `layouts/<ID>.json`: per ability card, its use slots and enhancement marks as
+   fractions of the card image. `tool/slot-rings.mjs` finds the slot rings; `tool/enhancement-dots.mjs` finds
+   small isolated dots by colour contrast and scores each against the mark shapes. GHS deck data
+   (`data/<edition>/character/deck`, read by `tool/ghs-marks.mjs`) gives each card's slot count, slot XP and
+   expected marks; `tool/mark-assignment.mjs` picks the dots that best fit them, assigning hex marks by shape and
+   the rest in reading order, and leaves out a mark it cannot place. Classes without GHS deck data get slots only,
+   with XP read from the badge beside each ring. The build turns slots into card snap points and both into the
+   ability's `top`/`bottom` data (`tool/ability-layout.mjs`).
+7. `tool/saved-object.mjs` + `tool/lua.mjs` — content box (a "Content Box" bag FHE unpacks, registering the
+   summon) → envelope → box → starting/advanced/AMD decks, figure, mat, sheet, using the FHE bundle halves in
+   `tool/templates/`. A class listed in `models.json` gets that 3D model as its figure, with the standee as its
+   second state. For a mesh model, `tool/model-base.mjs` paints the texture area of the mesh's `BaseCylinder` part
+   in the class colour (saved as `assets/<ID>/figure-diffuse.png`); asset bundle models keep their own base.
+8. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
 
 ## Class specs
 
@@ -64,6 +90,7 @@ Specs are generated; edit the importer rather than a spec.
 cd ../haven-mat-generator/packages/client && npx vite preview --port 4173   # built generator
 cd gh2-tts/tool && npm install
 node import-classes.mjs      # refresh classes/*.json from GHS
+node card-layouts.mjs        # refresh layouts/*.json (slots and enhancement marks)
 node build.mjs --local       # every class, file:/// image URLs, for testing before pushing
 node build.mjs BR2 --local   # one class
 node build.mjs BR2           # raw.githubusercontent.com URLs, after assets/BR2 is pushed

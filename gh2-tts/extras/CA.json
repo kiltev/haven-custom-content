@@ -1,0 +1,25 @@
+{
+  "overlays": [
+    {
+      "name": "Rift",
+      "bag": "Rifts",
+      "count": 6,
+      "image": "art/rift.png"
+    }
+  ],
+  "summonCards": {
+    "ghost-falcons": {
+      "card": "Careful Attunement",
+      "side": "bottom"
+    },
+    "twilight-archon": {
+      "card": "Convergence",
+      "side": "top"
+    }
+  },
+  "summonStatOverrides": {
+    "twilight-archon": {
+      "range": 3
+    }
+  }
+}

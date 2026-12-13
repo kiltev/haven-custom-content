@@ -11,5 +11,8 @@
         "rim": "#ffffff"
       }
     }
+  ],
+  "roundStartConditions": [
+    "Invisible"
   ]
 }

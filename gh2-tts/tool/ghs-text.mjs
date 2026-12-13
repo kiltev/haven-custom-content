@@ -55,7 +55,7 @@ function damageToken(value) {
 
 function cardToken(path, value) {
   const [card] = path;
-  if (card === "experience") return valued("xp", value);
+  if (card === "experience") return value === undefined ? glyph("xp") : glyph(`xp${value}`);
   return glyph(card);
 }
 

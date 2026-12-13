@@ -1,0 +1,123 @@
+{
+  "SW2": {
+    "assetbundle": "https://steamusercontent-a.akamaihd.net/ugc/1684898053516134812/FD925C6FE813AC40C7F20C78E58DB40875E25E65/",
+    "material": 1,
+    "scale": 1
+  },
+  "MT2": {
+    "assetbundle": "https://steamusercontent-a.akamaihd.net/ugc/1684898053516134351/BC1A09D4024A18A80F35A89DAA87FF468567013B/",
+    "material": 1,
+    "scale": 1
+  },
+  "CH2": {
+    "assetbundle": "https://steamusercontent-a.akamaihd.net/ugc/1684898053516134120/655DA3762C522691D90A71927925918C9E2C1872/",
+    "material": 1,
+    "scale": 1
+  },
+  "SC2": {
+    "assetbundle": "https://steamusercontent-a.akamaihd.net/ugc/1684898053516134567/BF65566627FA39C25D100DF605EBB7F841DB9B25/",
+    "material": 1,
+    "scale": 1
+  },
+  "TI2": {
+    "assetbundle": "https://steamusercontent-a.akamaihd.net/ugc/1684898053516135030/560017AAAE8CF36518F8FCD159B4F125662840EA/",
+    "material": 1,
+    "scale": 1
+  },
+  "BR2": {
+    "assetbundle": "https://steamusercontent-a.akamaihd.net/ugc/1684898053516133853/DAFF9095836528C174EB9E25458085717020DB63/",
+    "material": 1,
+    "scale": 1
+  },
+  "SK2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207263546/5399B420406990A9E8B435530DF3C7BD80221D29/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207263644/A9EE08857B8F819790DEC36AC3D6D514E037A16C/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/957460683451971014/E805BE4ED40B6961B2B944B3E72A48BF4E9BCC17/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "QM2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207208504/2AEB279BC3278AEB66027BC4A09B2946EE9901FE/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207208700/A0ECDA02E43886E213AA2B5E04D541D853C0D655/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/957460683451971014/E805BE4ED40B6961B2B944B3E72A48BF4E9BCC17/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "ST2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207290048/7F14B968E3DC10A98AA16C98405FBD6D25960D79/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207290237/17C2FC606DE53C46DDACFA4EC831F2E54439DE9A/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623624600/947D988579F2740E163C63EEABA64A6F20D2ADD5/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "PH2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207222382/DC2B74727C725E96208FE73E074B4B1E6C7993F7/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207222539/6122F6BCFC720207043D88E00440B8839CD52A77/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623624600/947D988579F2740E163C63EEABA64A6F20D2ADD5/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "BE2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207098818/E6E22298B594A8D8C7F9330D5253772EF82FA0B2/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207098954/401C1EF11B96E13F4275DB9D94E1EAEE15F3BDA4/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/957460683451971014/E805BE4ED40B6961B2B944B3E72A48BF4E9BCC17/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "DS2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207167344/5484E365A8A843EC97EDDC6C20AB7FDC0F499871/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207167574/9EF4CCE9C5E56153080CBC8223EC672A4FE2397E/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623624600/947D988579F2740E163C63EEABA64A6F20D2ADD5/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "EL2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207182413/30B5849B2AD9B628342F8985B978024337A8A402/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207182606/65B7B4DE867E2B0E1DBB4A03E74B865954D808BE/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/957460683451971014/E805BE4ED40B6961B2B944B3E72A48BF4E9BCC17/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "WF2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207093748/000F28477AE8B4AD49F47F346183473990570059/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207109445/C8B0C5092DB0DDEF5C6D1BADD3938CE5683D4585/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207531262/E89A0A4D52C632E645F4DF9780D742DEDFA05F13/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "SB2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207252133/A14A6E5DB60629B2224571DF8483A4C674BE5864/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207252350/4824353162E849A18577B9EA5DA9AD3480391D42/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623624600/947D988579F2740E163C63EEABA64A6F20D2ADD5/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "SS2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207272713/9165A9A9B13AB4706EC220A8107D1F3C4C5EA6F8/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207279177/F6DC22B311322B6E22C24240BDF940CAEC8B1E03/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623471504/9C32D6D0D59F6B1A7D3C0398D844382BB5E28B34/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "NS2": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207194284/9A3CC9FD22A38CF079076F61A92C52B1FF6B1C0A/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207194417/B2111C79923EC76C27F73615118BB1241416CEB7/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623624600/947D988579F2740E163C63EEABA64A6F20D2ADD5/",
+    "material": 1,
+    "scale": 1.075
+  },
+  "CA": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207241192/A7D5469F681D33197214FB3E8AACADF261EB7F37/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207241074/830296FDA726990B6BA87FA2C1028CCCC15D140A/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623611414/3AA30D8AAAD291F9E9EB8C1C21559439B2E19AD5/",
+    "material": 1,
+    "scale": 0.95
+  },
+  "HA": {
+    "mesh": "https://steamusercontent-a.akamaihd.net/ugc/54699898987683371/6B9DE1BC97BF397BFD1D924D28A75F1F5741B8D3/",
+    "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/10557052142952757009/FBEAF58AAD0AD3ABDFDA9D0F0F72DFB868D325A2/",
+    "collider": "https://steamusercontent-a.akamaihd.net/ugc/54699898987682616/E805BE4ED40B6961B2B944B3E72A48BF4E9BCC17/",
+    "material": 3,
+    "scale": 0.8
+  }
+}

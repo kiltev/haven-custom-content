@@ -2,34 +2,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { fetchCharacterRecords, fetchJson, titleCase } from "./catalog.mjs";
 import { CLASSES_DIRECTORY, GAMES, GHS_DATA, HEALTH_PROGRESSIONS } from "./config.mjs";
+import { fetchLabels, labelAt, labelText } from "./ghs-labels.mjs";
 import { masteryLines, perkLines } from "./ghs-perks.mjs";
 
 const ICON_PREFIX = /^(gh|mp)-/;
-const DEFAULT_LABEL_KEY = "";
 const SPEC_INDENT = 2;
-
-function mergedLabels(target, source) {
-  for (const [key, value] of Object.entries(source)) {
-    const nested = typeof value === "object" && typeof target[key] === "object";
-    target[key] = nested ? mergedLabels(target[key], value) : value;
-  }
-  return target;
-}
-
-async function fetchLabels(ghs) {
-  const sets = await Promise.all(ghs.labels.map((file) => fetchJson(`${GHS_DATA}/${ghs.edition}/${file}`)));
-  return sets.reduce(mergedLabels, {});
-}
-
-function labelText(entry) {
-  return typeof entry === "string" ? entry : entry?.[DEFAULT_LABEL_KEY];
-}
-
-function labelAt(labels, keys) {
-  const entry = keys.reduce((node, key) => node?.[key], labels.custom);
-  if (labelText(entry) === undefined) throw new Error(`No label data.custom.${keys.join(".")}`);
-  return labelText(entry);
-}
 
 function iconName(character) {
   return character.icon ?? `${character.edition}-${character.name}`;

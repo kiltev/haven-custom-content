@@ -16,6 +16,7 @@ export const ASSET_FILES = {
   tracker: "tracker.png",
   icon: "icon.png",
   mat: "mat.jpg",
+  figureDiffuse: "figure-diffuse.png",
 };
 
 function asJpeg(buffer) {

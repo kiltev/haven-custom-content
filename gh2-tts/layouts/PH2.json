@@ -1,0 +1,191 @@
+{
+ "Accelerated End": {
+  "slots": []
+ },
+ "Biting Gnats": {
+  "slots": []
+ },
+ "Blistering Buboes": {
+  "slots": []
+ },
+ "Comorbid Sting": {
+  "slots": []
+ },
+ "Contagious Corpse": {
+  "slots": []
+ },
+ "Festering Sores": {
+  "slots": []
+ },
+ "Path of the Pox": {
+  "slots": []
+ },
+ "Vile Pestilence": {
+  "slots": []
+ },
+ "Virulent Strain": {
+  "slots": [
+   {
+    "position": [
+     0.2733,
+     0.3705
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4853,
+     0.3714
+    ]
+   },
+   {
+    "position": [
+     0.6907,
+     0.3714
+    ]
+   }
+  ]
+ },
+ "Wretched Yield": {
+  "slots": []
+ },
+ "Deliriums Danse": {
+  "slots": []
+ },
+ "Gift of Rot": {
+  "slots": []
+ },
+ "Spread the Plague": {
+  "slots": []
+ },
+ "Rot Maggots": {
+  "slots": [
+   {
+    "position": [
+     0.1707,
+     0.7971
+    ]
+   },
+   {
+    "position": [
+     0.3707,
+     0.7981
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5733,
+     0.7981
+    ]
+   },
+   {
+    "position": [
+     0.776,
+     0.7981
+    ],
+    "xp": 1
+   }
+  ]
+ },
+ "Sickening Strength": {
+  "slots": []
+ },
+ "Cloying Miasma": {
+  "slots": []
+ },
+ "Nightmarish Affliction": {
+  "slots": [
+   {
+    "position": [
+     0.2587,
+     0.7724
+    ]
+   },
+   {
+    "position": [
+     0.4693,
+     0.7733
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.6747,
+     0.7733
+    ]
+   },
+   {
+    "position": [
+     0.208,
+     0.8971
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4133,
+     0.8971
+    ]
+   },
+   {
+    "position": [
+     0.6213,
+     0.8971
+    ],
+    "xp": 1
+   }
+  ]
+ },
+ "Rabid Bite": {
+  "slots": []
+ },
+ "Unwilling Sacrifice": {
+  "slots": []
+ },
+ "Compounding Infection": {
+  "slots": []
+ },
+ "Wilt and Wither": {
+  "slots": [
+   {
+    "position": [
+     0.376,
+     0.8229
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5867,
+     0.8229
+    ],
+    "xp": 1
+   }
+  ]
+ },
+ "Crippling Malady": {
+  "slots": []
+ },
+ "Succumb to the Gift": {
+  "slots": []
+ },
+ "Mass Extinction": {
+  "slots": []
+ },
+ "Tainted Offering": {
+  "slots": []
+ },
+ "Convert the Flock": {
+  "slots": []
+ },
+ "Creeping Lethargy": {
+  "slots": []
+ },
+ "Disease Vector": {
+  "slots": []
+ },
+ "Xorns Embrace": {
+  "slots": []
+ }
+}

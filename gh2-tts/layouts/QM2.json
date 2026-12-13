@@ -1,0 +1,693 @@
+{
+ "Bladed Boomerang": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.721
+    ]
+   }
+  ]
+ },
+ "Booster Pack": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.841
+    ]
+   }
+  ]
+ },
+ "Cleave and Thrust": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.46,
+     0.2057
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.7181
+    ]
+   }
+  ]
+ },
+ "Crushing Hammer": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.34,
+     0.2895
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.744,
+     0.1962
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.8493,
+     0.3229
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.7086
+    ]
+   }
+  ]
+ },
+ "Hastened Step": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.1933
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.616,
+     0.2962
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Impaling Spear": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.6213,
+     0.2238
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Iron Bulwark": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.612,
+     0.3695
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Light Javelin": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4413,
+     0.2876
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.684,
+     0.2876
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Proficiency": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Provisions": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Readied Blade": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.381
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Caustic Bolt": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.3693,
+     0.2229
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.612,
+     0.2238
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.6943
+    ]
+   }
+  ]
+ },
+ "Scroll of Recall": {
+  "slots": [],
+  "top": [
+   {
+    "type": "pull",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.3627,
+     0.2076
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.7733,
+     0.2067
+    ]
+   },
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.44,
+     0.3238
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.684,
+     0.3238
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Sharpening Kit": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.3893,
+     0.2343
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Lethal Arsenal": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.2257
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.7114
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6147,
+     0.8486
+    ]
+   }
+  ]
+ },
+ "Scroll Case": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7095
+    ]
+   }
+  ]
+ },
+ "Concussive Snare": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.62,
+     0.2971
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.44,
+     0.4076
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.6933,
+     0.4086
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.72
+    ]
+   }
+  ]
+ },
+ "Quiver of Arrows": {
+  "slots": [
+   {
+    "position": [
+     0.1573,
+     0.7924
+    ]
+   },
+   {
+    "position": [
+     0.368,
+     0.7943
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.576,
+     0.7943
+    ]
+   },
+   {
+    "position": [
+     0.7813,
+     0.7943
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.3893,
+     0.3829
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.6067,
+     0.3829
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Giant Club": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.508,
+     0.2905
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6371
+    ]
+   }
+  ]
+ },
+ "Hammer and Anvil": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6133,
+     0.4029
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.616,
+     0.7552
+    ]
+   }
+  ]
+ },
+ "Scroll of Judgement": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.62,
+     0.6362
+    ]
+   },
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.616,
+     0.7381
+    ]
+   }
+  ]
+ },
+ "Set Up Shop": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.6381
+    ]
+   }
+  ]
+ },
+ "Continual Supply": {
+  "slots": [
+   {
+    "position": [
+     0.2867,
+     0.7933
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4987,
+     0.7943
+    ]
+   },
+   {
+    "position": [
+     0.704,
+     0.7943
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Scroll of Lightning": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.448,
+     0.2048
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.684,
+     0.2057
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.392,
+     0.8276
+    ]
+   }
+  ]
+ },
+ "Tools of War": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.616,
+     0.2857
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6213,
+     0.6533
+    ]
+   }
+  ]
+ },
+ "Twin Lances": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 4,
+    "position": [
+     0.6773,
+     0.3924
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.3747,
+     0.6743
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 2,
+    "position": [
+     0.812,
+     0.6771
+    ]
+   }
+  ]
+ },
+ "Armed to the Teeth": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6187,
+     0.401
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.7819
+    ]
+   }
+  ]
+ },
+ "Scroll of Blizzards": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 6,
+    "position": [
+     0.7173,
+     0.1533
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 6,
+    "position": [
+     0.816,
+     0.1543
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.6429
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.9124
+    ]
+   }
+  ]
+ },
+ "Bag of Holding": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.7181
+    ]
+   }
+  ]
+ },
+ "Reinforced Steel": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ }
+}

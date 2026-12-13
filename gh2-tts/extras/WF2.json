@@ -1,7 +1,10 @@
 {
   "summon": {
     "name": "Bear",
-    "health": { "base": 8, "perLevel": 2 },
+    "health": {
+      "base": 8,
+      "perLevel": 2
+    },
     "attack": 2,
     "movement": 3,
     "scale": 1.075,
@@ -9,6 +12,7 @@
       "mesh": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207132555/9F5608E6E7A05D52E2B374081DF2AB1668E861C8/",
       "diffuse": "https://steamusercontent-a.akamaihd.net/ugc/1684897951207132673/8C609559BB782B2A351F731CA80F489C8E3CFCD4/",
       "collider": "https://steamusercontent-a.akamaihd.net/ugc/1720912422623611414/3AA30D8AAAD291F9E9EB8C1C21559439B2E19AD5/"
-    }
+    },
+    "icon": "https://raw.githubusercontent.com/Lurkars/gloomhavensecretariat/main/src/assets/images/action/custom/gh2e-bear-summon.svg"
   }
 }

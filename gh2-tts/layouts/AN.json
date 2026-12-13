@@ -1,0 +1,125 @@
+{
+ "Black Claws": {
+  "slots": []
+ },
+ "Bug-bodys Bidding": {
+  "slots": []
+ },
+ "Endless Biting": {
+  "slots": []
+ },
+ "Howling Apparition": {
+  "slots": []
+ },
+ "Nocturnal Feeding": {
+  "slots": []
+ },
+ "Phantasmal Flurry": {
+  "slots": []
+ },
+ "Sharp Teeth": {
+  "slots": []
+ },
+ "Sickening Betrayal": {
+  "slots": []
+ },
+ "Surrounding Shadows": {
+  "slots": []
+ },
+ "Touch of Atrophy": {
+  "slots": []
+ },
+ "Vermincall": {
+  "slots": []
+ },
+ "Anguish": {
+  "slots": []
+ },
+ "Consume with Regret": {
+  "slots": []
+ },
+ "Rat Surprise": {
+  "slots": []
+ },
+ "Hidden Assault": {
+  "slots": []
+ },
+ "Tibers Tenacity": {
+  "slots": []
+ },
+ "Musophobia": {
+  "slots": []
+ },
+ "Seeking Strikes": {
+  "slots": []
+ },
+ "Compulsive Hoarding": {
+  "slots": []
+ },
+ "Doks Ferocity": {
+  "slots": []
+ },
+ "My Loyal Friend": {
+  "slots": []
+ },
+ "Nibbled to Death": {
+  "slots": []
+ },
+ "Diamartia's Dominance": {
+  "slots": []
+ },
+ "Revel in Misery": {
+  "slots": []
+ },
+ "Rat Tide": {
+  "slots": []
+ },
+ "Twin Frenzy": {
+  "slots": []
+ },
+ "Pay the Piper": {
+  "slots": []
+ },
+ "Powders Ingenuity": {
+  "slots": [
+   {
+    "position": [
+     0.3947,
+     0.879
+    ]
+   },
+   {
+    "position": [
+     0.608,
+     0.8762
+    ]
+   }
+  ]
+ },
+ "Her Highness": {
+  "slots": []
+ },
+ "Treacherous Tactics": {
+  "slots": [
+   {
+    "position": [
+     0.288,
+     0.421
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.5013,
+     0.4229
+    ]
+   },
+   {
+    "position": [
+     0.712,
+     0.4229
+    ]
+   }
+  ]
+ }
+}

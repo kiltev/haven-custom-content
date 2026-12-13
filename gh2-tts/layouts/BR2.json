@@ -1,0 +1,760 @@
+{
+ "Balanced Measure": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Eye for an Eye": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4987,
+     0.7162
+    ]
+   }
+  ]
+ },
+ "Grab and Go": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "square",
+    "position": [
+     0.4987,
+     0.3552
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6307,
+     0.7533
+    ]
+   }
+  ]
+ },
+ "Leaping Cleave": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4467,
+     0.2981
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.5,
+     0.6867
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.5,
+     0.8257
+    ]
+   }
+  ]
+ },
+ "Overwhelming Assault": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.628,
+     0.2724
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.5067,
+     0.7362
+    ]
+   }
+  ]
+ },
+ "Shield Bash": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.5013,
+     0.2714
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6267,
+     0.6838
+    ]
+   }
+  ]
+ },
+ "Skewer": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4733,
+     0.2238
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.628,
+     0.7457
+    ]
+   }
+  ]
+ },
+ "Spare Dagger": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4373,
+     0.7571
+    ]
+   },
+   {
+    "type": "pierce",
+    "shape": "square",
+    "position": [
+     0.6973,
+     0.759
+    ]
+   }
+  ]
+ },
+ "Trample": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.488,
+     0.2733
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.504,
+     0.6476
+    ]
+   }
+  ]
+ },
+ "Warding Strength": {
+  "slots": [
+   {
+    "position": [
+     0.28,
+     0.7381
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4907,
+     0.739
+    ]
+   },
+   {
+    "position": [
+     0.696,
+     0.739
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.2293,
+     0.8629
+    ]
+   },
+   {
+    "position": [
+     0.4347,
+     0.8629
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.6427,
+     0.8629
+    ]
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4987,
+     0.2724
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Fearsome Taunt": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4387,
+     0.2743
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.6947,
+     0.2752
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Provoking Roar": {
+  "slots": []
+ },
+ "Sweeping Blow": {
+  "slots": [],
+  "top": [
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.6547,
+     0.201
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Intimidating Growl": {
+  "slots": [
+   {
+    "position": [
+     0.376,
+     0.8705
+    ]
+   },
+   {
+    "position": [
+     0.5867,
+     0.8705
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.3187,
+     0.279
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.732,
+     0.1895
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.639
+    ]
+   }
+  ]
+ },
+ "Juggernaut": {
+  "slots": [
+   {
+    "position": [
+     0.4067,
+     0.7562
+    ]
+   },
+   {
+    "position": [
+     0.616,
+     0.7581
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.3413,
+     0.88
+    ]
+   },
+   {
+    "position": [
+     0.5467,
+     0.88
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.2305
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.3695
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Hook and Chain": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Unstoppable Charge": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6347,
+     0.2514
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.4307,
+     0.8248
+    ]
+   }
+  ]
+ },
+ "Push Through": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond",
+    "position": [
+     0.4907,
+     0.2724
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.8362
+    ]
+   }
+  ]
+ },
+ "Whirlwind": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.3133,
+     0.2381
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6267,
+     0.6943
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4467,
+     0.819
+    ]
+   }
+  ]
+ },
+ "Defensive Tactics": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6933
+    ]
+   },
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.5573,
+     0.821
+    ]
+   }
+  ]
+ },
+ "Skirmishing Maneuver": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6253,
+     0.1733
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.2905
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.4095
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.5093,
+     0.7371
+    ]
+   }
+  ]
+ },
+ "Immovable Phalanx": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6227,
+     0.2343
+    ]
+   },
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6107,
+     0.3695
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Run Through": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.332,
+     0.2238
+    ]
+   },
+   {
+    "type": "hex",
+    "shape": "hex",
+    "hexes": 3,
+    "position": [
+     0.868,
+     0.141
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.6933
+    ]
+   },
+   {
+    "type": "push",
+    "shape": "square",
+    "position": [
+     0.4587,
+     0.8219
+    ]
+   }
+  ]
+ },
+ "Leg Fly": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4053,
+     0.2457
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4907,
+     0.7
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.604,
+     0.8333
+    ]
+   }
+  ]
+ },
+ "Selfish Retribution": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.616,
+     0.2286
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6173,
+     0.6657
+    ]
+   },
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.612,
+     0.7952
+    ]
+   }
+  ]
+ },
+ "Crippling Offensive": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.4053,
+     0.2724
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6448
+    ]
+   },
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.612,
+     0.8857
+    ]
+   }
+  ]
+ },
+ "Frenzied Onslaught": {
+  "slots": [],
+  "top": [
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.1505
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.2457
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "circle",
+    "position": [
+     0.6227,
+     0.34
+    ]
+   },
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.6213,
+     0.441
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Brute Force": {
+  "slots": [],
+  "top": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.616,
+     0.1533
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Face Your End": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "multi": true,
+    "position": [
+     0.456,
+     0.3571
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.624,
+     0.7019
+    ]
+   }
+  ]
+ }
+}

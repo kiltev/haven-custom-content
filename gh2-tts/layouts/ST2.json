@@ -1,0 +1,806 @@
+{
+ "Bonded Might": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Burning Passion": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.4333,
+     0.2524
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Burning Tether": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4547,
+     0.2457
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "square",
+    "position": [
+     0.6253,
+     0.7571
+    ]
+   }
+  ]
+ },
+ "Ethereal Gust": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6173,
+     0.7257
+    ]
+   }
+  ]
+ },
+ "Forged Ferocity": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4773,
+     0.2486
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.7,
+     0.2486
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4787,
+     0.3238
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.328,
+     0.7295
+    ]
+   }
+  ]
+ },
+ "Living Night": {
+  "slots": [
+   {
+    "position": [
+     0.3867,
+     0.7962
+    ]
+   },
+   {
+    "position": [
+     0.5973,
+     0.7943
+    ]
+   }
+  ],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.1924
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.7,
+     0.1924
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.2686
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Mighty Bond": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.7305
+    ]
+   }
+  ]
+ },
+ "Planar Protection": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4507,
+     0.6838
+    ]
+   }
+  ]
+ },
+ "Primal Assault": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "heal",
+    "shape": "circle",
+    "position": [
+     0.4413,
+     0.7552
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6867,
+     0.7543
+    ]
+   }
+  ]
+ },
+ "Shadow Dart": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4547,
+     0.2524
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Unending Dominance": {
+  "slots": [
+   {
+    "position": [
+     0.4947,
+     0.4171
+    ]
+   }
+  ],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4853,
+     0.2114
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6227,
+     0.6848
+    ]
+   },
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.624,
+     0.879
+    ]
+   }
+  ]
+ },
+ "Wild Animation": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4893,
+     0.2771
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4853,
+     0.7143
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.8,
+     0.7143
+    ]
+   },
+   {
+    "type": "summon-range",
+    "shape": "square",
+    "position": [
+     0.8,
+     0.7895
+    ]
+   }
+  ]
+ },
+ "Biting Wind": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.3787,
+     0.2429
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Drifting Stingers": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4653,
+     0.2305
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "square",
+    "position": [
+     0.6213,
+     0.7543
+    ]
+   }
+  ]
+ },
+ "Unwavering Hand": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "move",
+    "shape": "square",
+    "position": [
+     0.6173,
+     0.7657
+    ]
+   }
+  ]
+ },
+ "Intervening Apparitions": {
+  "slots": [
+   {
+    "position": [
+     0.2867,
+     0.7848
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4987,
+     0.7867
+    ]
+   },
+   {
+    "position": [
+     0.704,
+     0.7867
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Void Imbuement": {
+  "slots": [
+   {
+    "position": [
+     0.2867,
+     0.359
+    ]
+   },
+   {
+    "position": [
+     0.4987,
+     0.36
+    ]
+   },
+   {
+    "position": [
+     0.7067,
+     0.36
+    ],
+    "xp": 1
+   }
+  ],
+  "top": [],
+  "bottom": []
+ },
+ "Deadly Mischief": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4853,
+     0.1895
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.8,
+     0.1895
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4853,
+     0.2648
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "attack",
+    "shape": "square",
+    "position": [
+     0.4413,
+     0.7276
+    ]
+   },
+   {
+    "type": "range",
+    "shape": "square",
+    "position": [
+     0.6853,
+     0.7276
+    ]
+   }
+  ]
+ },
+ "Shaping the Void": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.496,
+     0.1895
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.484,
+     0.3238
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "circle",
+    "position": [
+     0.616,
+     0.6943
+    ]
+   }
+  ]
+ },
+ "Strength in Numbers": {
+  "slots": [],
+  "top": [
+   {
+    "type": "target",
+    "shape": "square",
+    "multi": true,
+    "position": [
+     0.3853,
+     0.2362
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Volatile Flame": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond",
+    "position": [
+     0.4853,
+     0.2381
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.46,
+     0.6981
+    ]
+   }
+  ]
+ },
+ "Living Mountain": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.488,
+     0.1829
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.708,
+     0.1829
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.712,
+     0.261
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "circle",
+    "position": [
+     0.6147,
+     0.6829
+    ]
+   },
+   {
+    "type": "teleport",
+    "shape": "square",
+    "position": [
+     0.6133,
+     0.88
+    ]
+   }
+  ]
+ },
+ "Primal Infusion": {
+  "slots": [],
+  "top": [],
+  "bottom": []
+ },
+ "Oozing Manifestation": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.1781
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.7093,
+     0.1781
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4747,
+     0.2533
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "circle",
+    "position": [
+     0.624,
+     0.6895
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond",
+    "position": [
+     0.424,
+     0.8238
+    ]
+   }
+  ]
+ },
+ "Tear the Fabric": {
+  "slots": [],
+  "top": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4493,
+     0.179
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.616,
+     0.7695
+    ]
+   },
+   {
+    "type": "retaliate",
+    "shape": "square",
+    "position": [
+     0.6147,
+     0.8486
+    ]
+   }
+  ]
+ },
+ "Divided Mind": {
+  "slots": [],
+  "top": [
+   {
+    "type": "heal",
+    "shape": "diamond-plus",
+    "position": [
+     0.4853,
+     0.181
+    ]
+   }
+  ],
+  "bottom": []
+ },
+ "Negative Energy": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4853,
+     0.1895
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.8,
+     0.1895
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4853,
+     0.2648
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "circle",
+    "position": [
+     0.628,
+     0.6952
+    ]
+   },
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "multi": true,
+    "position": [
+     0.3973,
+     0.8267
+    ]
+   }
+  ]
+ },
+ "Interplanar Mastery": {
+  "slots": [],
+  "top": [
+   {
+    "type": "attack",
+    "shape": "diamond",
+    "position": [
+     0.4973,
+     0.1695
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "square",
+    "position": [
+     0.6093,
+     0.6714
+    ]
+   },
+   {
+    "type": "shield",
+    "shape": "square",
+    "position": [
+     0.6067,
+     0.7495
+    ]
+   }
+  ]
+ },
+ "Otherworldly Rage": {
+  "slots": [],
+  "top": [],
+  "bottom": [
+   {
+    "type": "other",
+    "shape": "diamond-plus",
+    "position": [
+     0.4827,
+     0.9057
+    ]
+   }
+  ]
+ },
+ "Horned Nightmare": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.4547,
+     0.239
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4547,
+     0.3295
+    ]
+   }
+  ],
+  "bottom": [
+   {
+    "type": "teleport",
+    "shape": "circle",
+    "position": [
+     0.6187,
+     0.7571
+    ]
+   }
+  ]
+ },
+ "Imposed Will": {
+  "slots": [],
+  "top": [
+   {
+    "type": "summon-health",
+    "shape": "square",
+    "position": [
+     0.4627,
+     0.18
+    ]
+   },
+   {
+    "type": "summon-move",
+    "shape": "square",
+    "position": [
+     0.6907,
+     0.18
+    ]
+   },
+   {
+    "type": "summon-attack",
+    "shape": "square",
+    "position": [
+     0.4627,
+     0.2552
+    ]
+   },
+   {
+    "type": "summon-range",
+    "shape": "square",
+    "position": [
+     0.6907,
+     0.2552
+    ]
+   }
+  ],
+  "bottom": []
+ }
+}

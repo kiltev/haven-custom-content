@@ -1,0 +1,177 @@
+{
+ "Blade of the North": {
+  "slots": []
+ },
+ "Bring Them Down": {
+  "slots": []
+ },
+ "Combined Might": {
+  "slots": []
+ },
+ "Dazing Sweep": {
+  "slots": []
+ },
+ "Get Behind Me": {
+  "slots": []
+ },
+ "Implacable Advance": {
+  "slots": []
+ },
+ "Lead the Charge": {
+  "slots": []
+ },
+ "Shared Glory": {
+  "slots": []
+ },
+ "Spur Their Spirits": {
+  "slots": []
+ },
+ "Victory Rush": {
+  "slots": []
+ },
+ "Emboldening Call": {
+  "slots": []
+ },
+ "Take Command": {
+  "slots": []
+ },
+ "Wolf Pack Tactics": {
+  "slots": []
+ },
+ "Outmaneuver": {
+  "slots": []
+ },
+ "Stand Firm": {
+  "slots": []
+ },
+ "A Little Help Here": {
+  "slots": []
+ },
+ "Raze": {
+  "slots": []
+ },
+ "Northern Valor": {
+  "slots": []
+ },
+ "Strike Now": {
+  "slots": []
+ },
+ "Armory": {
+  "slots": [
+   {
+    "position": [
+     0.2373,
+     0.3048
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4533,
+     0.3048
+    ]
+   },
+   {
+    "position": [
+     0.6613,
+     0.3048
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.1867,
+     0.4267
+    ]
+   },
+   {
+    "position": [
+     0.3973,
+     0.4267
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.608,
+     0.4286
+    ]
+   }
+  ]
+ },
+ "Unleash the Archers": {
+  "slots": []
+ },
+ "Crashing Steel": {
+  "slots": []
+ },
+ "Defiance": {
+  "slots": []
+ },
+ "For Frosthaven": {
+  "slots": []
+ },
+ "Send Them Reeling": {
+  "slots": [
+   {
+    "position": [
+     0.3933,
+     0.8048
+    ]
+   },
+   {
+    "position": [
+     0.6053,
+     0.8057
+    ],
+    "xp": 1
+   }
+  ]
+ },
+ "Bonded Through Battle": {
+  "slots": [
+   {
+    "position": [
+     0.2853,
+     0.2981
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.4907,
+     0.299
+    ]
+   },
+   {
+    "position": [
+     0.7013,
+     0.299
+    ],
+    "xp": 1
+   },
+   {
+    "position": [
+     0.384,
+     0.4248
+    ]
+   },
+   {
+    "position": [
+     0.5893,
+     0.4248
+    ],
+    "xp": 1
+   }
+  ]
+ },
+ "Lead from the Front": {
+  "slots": []
+ },
+ "Fight as One": {
+  "slots": []
+ },
+ "Stand Against Many": {
+  "slots": []
+ }
+}
