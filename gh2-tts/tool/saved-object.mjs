@@ -45,6 +45,8 @@ const UI_ASSET_IMAGE = 0;
 const BOX_FRONT_MASK = "character-box-mask-front";
 const BOX_SIDE_MASK = "character-box-mask-side";
 const BOX_DESCRIPTION = "Place this box on a player mat. ";
+const COLLECTION_DESCRIPTION = "Load into Frosthaven Enhanced to register every class inside.";
+const COLLECTION_DROP_HEIGHT = 3;
 
 function transform(scale, rotationY = FACE_UP_ROTATION, positionY = 0) {
   return { posX: 0, posY: positionY, posZ: 0, rotX: 0, rotY: rotationY, rotZ: 0, scaleX: scale, scaleY: scale, scaleZ: scale };
@@ -410,4 +412,20 @@ function contentBox(klass) {
 
 export function savedObject(klass) {
   return { ...SAVED_OBJECT_HEADER, ObjectStates: [contentBox(klass)] };
+}
+
+function collectionBag(name, envelopes) {
+  return ttsObject({
+    Name: "Bag",
+    Transform: transform(UNIT_SCALE, FACE_UP_ROTATION, COLLECTION_DROP_HEIGHT),
+    Nickname: name,
+    Description: COLLECTION_DESCRIPTION,
+    Tags: [CONTENT_BOX_TAG],
+    LuaScript: contentBoxScript(),
+    extra: { Bag: { Order: 0 }, CustomUIAssets: envelopes.flatMap((envelope) => envelope.CustomUIAssets ?? []), ContainedObjects: envelopes },
+  });
+}
+
+export function collectionSave(name, envelopes) {
+  return { ...SAVED_OBJECT_HEADER, SaveName: name, ObjectStates: [collectionBag(name, envelopes)] };
 }
