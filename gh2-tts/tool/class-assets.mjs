@@ -17,6 +17,7 @@ export const ASSET_FILES = {
   icon: "icon.png",
   mat: "mat.jpg",
   figureDiffuse: "figure-diffuse.png",
+  abilities: "abilities.jpg",
 };
 
 function asJpeg(buffer) {
