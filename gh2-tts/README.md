@@ -79,6 +79,10 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    second state. For a mesh model, `tool/model-base.mjs` paints the texture area of the mesh's `BaseCylinder` part
    in the class colour (saved as `assets/<ID>/figure-diffuse.png`); asset bundle models keep their own base.
 8. Generated images go to `assets/<ID>/`; the saved object goes to TTS `Saved Objects/GH2 <Name>.json`.
+9. `tool/collection.mjs` gathers every built class's envelope into one "GH2 Classes" Content Box bag, written as
+   both `Saved Objects/GH2 Classes.json` and the save `Saves/GH2 Classes.json` for publishing to the Workshop.
+   FHE's content unpacking walks nested bags, so loading the bag into FHE (spawning the saved object, or an
+   additive load of the Workshop item) registers every class.
 
 ## Class specs
 
@@ -94,6 +98,7 @@ node card-layouts.mjs        # refresh layouts/*.json (slots and enhancement mar
 node build.mjs --local       # every class, file:/// image URLs, for testing before pushing
 node build.mjs BR2 --local   # one class
 node build.mjs BR2           # raw.githubusercontent.com URLs, after assets/BR2 is pushed
+node collection.mjs          # one bag of every built class, after a non-local build of all classes
 ```
 
 `--generator <origin>` points at another generator instance.
