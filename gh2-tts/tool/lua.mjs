@@ -156,6 +156,10 @@ export function faceDownDeckScript() {
   return template("face-down-deck.lua");
 }
 
+export function summonIconRegistration() {
+  return template("summon-card-icons.lua");
+}
+
 export function boxScript() {
   return template("box.lua");
 }
