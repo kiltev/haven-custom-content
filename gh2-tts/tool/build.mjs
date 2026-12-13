@@ -6,11 +6,12 @@ import { classIcon, standeeTexture, trackerToken } from "./art.mjs";
 import { abilityCardBack, officialAbilityBack } from "./card-back.mjs";
 import { fetchCardSummons } from "./card-summons.mjs";
 import { classIconSourceUrl, fetchAbilityCards, fetchBuffer, fetchCharacterRecord, publishedMatUrl } from "./catalog.mjs";
-import { assetUrl, classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
+import { ASSET_FILES, assetUrl, classAssetUrls, spriteSheets, writeClassAssets } from "./class-assets.mjs";
 import { conditionFile, extrasArt, overlayFile, readExtras, resourceFile, summonFile } from "./extras.mjs";
 import { BUILT_CLASSES_DIRECTORY, CLASSES_DIRECTORY, DEFAULT_GENERATOR_ORIGIN, GAMES, GENERATOR_EDITION, HP_PROGRESSION_STARTING_HEALTH, LAYOUTS_DIRECTORY, MATS_DIRECTORY, MODELS_FILE, STARTING_LEVELS } from "./config.mjs";
 import { matPalette } from "./mat-palette.mjs";
 import { paintedModelBase } from "./model-base.mjs";
+import { abilitySheetGrid, abilitySheetImage, withSheetIndexes } from "./ability-sheet.mjs";
 import { barColour } from "./bar-colour.mjs";
 import { gemColour } from "./gem-colour.mjs";
 import { reminderBackColours } from "./card-back-colours.mjs";
@@ -140,10 +141,11 @@ function resolvedExtras(extras, abilityCards, urlOf) {
 }
 
 async function classCards(spec, extras, useLocalFiles) {
-  const allAbilityCards = withLayouts(await fetchAbilityCards(spec.game, spec.id), cardLayouts(spec.id));
+  const allAbilityCards = withSheetIndexes(withLayouts(await fetchAbilityCards(spec.game, spec.id), cardLayouts(spec.id)));
   const abilityCards = allAbilityCards.filter((card) => !isSideDeckCard(card, extras));
   const extrasUrl = (fileName) => assetUrl(spec.id, fileName, useLocalFiles);
-  return { ...splitByStartingLevel(abilityCards), extras: resolvedExtras(extras, allAbilityCards, extrasUrl) };
+  const abilitySheet = abilitySheetGrid(allAbilityCards.length);
+  return { ...splitByStartingLevel(abilityCards), abilitySheet, extras: resolvedExtras(extras, allAbilityCards, extrasUrl) };
 }
 
 async function classPlacement(spec, extras, useLocalFiles, mat) {
@@ -217,6 +219,10 @@ async function classSummons(spec, icon, color) {
   return { cardSummons, files: await cardSummonArt(cardSummons, icon, color) };
 }
 
+async function abilitySheetFiles(spec) {
+  return { [ASSET_FILES.abilities]: await abilitySheetImage(await fetchAbilityCards(spec.game, spec.id)) };
+}
+
 function withSummonUrls(cardSummons, classId, useLocalFiles) {
   const urlOf = (fileName) => assetUrl(classId, fileName, useLocalFiles);
   return cardSummons.map((summon) => ({ ...summon, iconUrl: urlOf(summonIconFile(summon)), standeeUrl: urlOf(summonStandeeFile(summon)) }));
@@ -229,7 +235,7 @@ async function buildClass(classId, options) {
   const { mat, color } = await classLook(spec, record, icon, options.generator);
   const generated = await renderedClass(spec, icon, mat, options.generator);
   const summons = await classSummons(spec, icon, color);
-  const extraFiles = { ...(await extrasArt(readExtras(spec.id), color)), ...summons.files };
+  const extraFiles = { ...(await extrasArt(readExtras(spec.id), color)), ...summons.files, ...(await abilitySheetFiles(spec)) };
   const assetsDirectory = await writeClassAssets(spec.id, generated, await classArt(spec, icon, color, mat), extraFiles);
   const described = await describeClass(spec, { ...record, colour: color }, generated, options.local, mat);
   const klass = { ...described, cardSummons: withSummonUrls(summons.cardSummons, spec.id, options.local) };

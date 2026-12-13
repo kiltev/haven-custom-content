@@ -4,7 +4,7 @@ import { overlayBagName, resourceIconName, UNPACK_ONLY_TAG } from "./extras-lua.
 import { cardSummonFigureScript, summonCardScript } from "./card-summon-lua.mjs";
 import { boxScript, boxXml, classIconName, contentBoxScript, envelopeScript, envelopeXml, faceDownDeckScript, figureScript, figureXml, summonScript, summonXml } from "./lua.mjs";
 
-const ABILITY_DECK_FIRST_KEY = 1001;
+const ABILITY_SHEET_KEY = 1001;
 const MODIFIER_DECK_KEY = 3001;
 const REMINDER_DECK_KEY = 3002;
 const SIDE_DECK_FIRST_KEY = 4001;
@@ -16,7 +16,6 @@ const OVERLAY_TAG = "Terrain";
 const SUMMON_TAG = "Summon";
 const SUMMONS_BAG_NAME = "Summons";
 const CARD_ID_MULTIPLIER = 100;
-const SINGLE_CARD_GRID = 1;
 const TTS_DEFAULT_GRAVITY = 0.5;
 const TTS_DEFAULT_PLAY_AREA = 0.5;
 const CARD_TINT = 0.71;
@@ -120,10 +119,11 @@ function deck(nickname, cards, look) {
   });
 }
 
-function abilityCardObject(abilityCard, deckKey, klass, extraTags = []) {
-  const entry = customDeckEntry(abilityCard.imageUrl, klass.urls.abilityBack, SINGLE_CARD_GRID, SINGLE_CARD_GRID);
+function abilityCardObject(abilityCard, klass, extraTags = []) {
+  const entry = customDeckEntry(klass.urls.abilities, klass.urls.abilityBack, klass.abilitySheet.columns, klass.abilitySheet.rows);
   const look = { scale: ABILITY_CARD_SCALE, description: klass.name, tags: [ABILITY_CARD_TAG, ...extraTags], hands: true };
-  const abilityCardState = card(deckKey * CARD_ID_MULTIPLIER, deckKey, entry, `${abilityCard.name} (${abilityCard.initiative})`, look);
+  const cardId = ABILITY_SHEET_KEY * CARD_ID_MULTIPLIER + abilityCard.sheetIndex;
+  const abilityCardState = card(cardId, ABILITY_SHEET_KEY, entry, `${abilityCard.name} (${abilityCard.initiative})`, look);
   return { ...abilityCardState, ...snapPointFields(abilitySnapPoints(abilityCard.layout)), ...summonCardFields(abilityCard, klass) };
 }
 
@@ -132,8 +132,8 @@ function summonCardFields(abilityCard, klass) {
   return summons.length ? { LuaScript: summonCardScript(summons) } : {};
 }
 
-function abilityDeck(nickname, abilityCards, firstKey, klass) {
-  const cards = abilityCards.map((abilityCard, position) => abilityCardObject(abilityCard, firstKey + position, klass));
+function abilityDeck(nickname, abilityCards, klass) {
+  const cards = abilityCards.map((abilityCard) => abilityCardObject(abilityCard, klass));
   return deck(nickname, cards, { scale: ABILITY_CARD_SCALE, description: klass.name, hands: true });
 }
 
@@ -265,10 +265,9 @@ function box(klass) {
 }
 
 function boxContents(klass) {
-  const advancedFirstKey = ABILITY_DECK_FIRST_KEY + klass.startingCards.length;
   return [
-    abilityDeck("Starting Abilities", klass.startingCards, ABILITY_DECK_FIRST_KEY, klass),
-    abilityDeck("Advanced Abilities", klass.advancedCards, advancedFirstKey, klass),
+    abilityDeck("Starting Abilities", klass.startingCards, klass),
+    abilityDeck("Advanced Abilities", klass.advancedCards, klass),
     modifierDeck(klass),
     figure(klass),
     tile(`${klass.id}-mat`, "Character Mat", klass.name, MAT_SCALE, { front: klass.urls.mat, back: klass.urls.mat }, klass.matSnapPoints),
@@ -312,7 +311,7 @@ function sheetCards(sheet, deckKey, sideDeckName) {
 function sideDeckCardsOf(sideDeck, firstKey, klass) {
   if (sideDeck.sheet) return { cards: sheetCards(sideDeck.sheet, firstKey, sideDeck.name), scale: ITEM_CARD_SCALE };
   const tags = sideDeck.returnsOnDiscard ? [sideDeck.name] : [];
-  const cards = sideDeck.abilityCards.map((abilityCard, position) => abilityCardObject(abilityCard, firstKey + position, klass, tags));
+  const cards = sideDeck.abilityCards.map((abilityCard) => abilityCardObject(abilityCard, klass, tags));
   return { cards, scale: ABILITY_CARD_SCALE };
 }
 
