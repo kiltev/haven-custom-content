@@ -3,10 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "test": "node --test"
   },
   "dependencies": {
     "playwright": "1.60.0",
     "sharp": "^0.34.0"
+  },
+  "devDependencies": {
+    "wasmoon": "1.16.0"
   }
 }
