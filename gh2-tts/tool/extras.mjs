@@ -3,7 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 import { classIcon, trackerToken } from "./art.mjs";
 import { fetchBuffer } from "./catalog.mjs";
-import { EXTRAS_DIRECTORY } from "./config.mjs";
+import { EXTRAS_DIRECTORY, SOLO_ITEMS_FILE } from "./config.mjs";
 
 const CONDITION_IMAGE_SIZE = 256;
 const RIMMED_TOKEN_SIZE = 512;
@@ -15,10 +15,14 @@ const SVG_DENSITY = 300;
 const TRANSPARENT = { r: 0, g: 0, b: 0, alpha: 0 };
 const NO_EXTRAS = { overlays: [], conditions: [], resources: [], sideDecks: [], summon: null, summonCards: {}, summonStatOverrides: {}, summonPortraits: {}, roundStartConditions: [], matSnapPoints: [] };
 
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(file, "utf8"));
+}
+
 export function readExtras(classId) {
   const extrasPath = path.join(EXTRAS_DIRECTORY, `${classId}.json`);
-  if (!fs.existsSync(extrasPath)) return NO_EXTRAS;
-  return { ...NO_EXTRAS, ...JSON.parse(fs.readFileSync(extrasPath, "utf8")) };
+  const extras = fs.existsSync(extrasPath) ? readJson(extrasPath) : {};
+  return { ...NO_EXTRAS, ...extras, soloItem: readJson(SOLO_ITEMS_FILE)[classId] };
 }
 
 function fileSlug(name) {

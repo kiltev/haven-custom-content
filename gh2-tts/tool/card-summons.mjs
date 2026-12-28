@@ -56,7 +56,7 @@ function displayName(summon, labels) {
 }
 
 function thumbnailUrl(summon, edition) {
-  return summon.thumbnail ? `${GHS_SUMMON_THUMBNAIL_SOURCE}/${edition}-${summon.name}.png` : null;
+  return summon.thumbnail ? `${GHS_SUMMON_THUMBNAIL_SOURCE}/${edition}-${summon.name}.webp` : null;
 }
 
 function cardSummon(summon, sources, context) {
