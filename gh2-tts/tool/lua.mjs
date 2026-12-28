@@ -12,6 +12,7 @@ import {
 } from "./extras-lua.mjs";
 import { luaString, luaValue } from "./lua-text.mjs";
 import { abilityLayoutFields } from "./ability-layout.mjs";
+import { withFheModifierNames } from "./modifier-names.mjs";
 
 const X_LEVEL_NAME = "X";
 const FIGURE_HEALTH_TEXT_COLOR = "#FFFFFFFF";
@@ -43,7 +44,7 @@ function registerClassCall(klass) {
     `    hp = ClassApi.HpProgression.${klass.hp},`,
     `    tracker = { image = ${luaString(klass.urls.tracker)} },`,
     ...registerClassExtras(klass.extras),
-    klass.perksTable.trimEnd(),
+    withFheModifierNames(klass.perksTable).trimEnd(),
     "    abilities = {",
     ...klass.abilityCards.map(abilityEntry),
     "    },",

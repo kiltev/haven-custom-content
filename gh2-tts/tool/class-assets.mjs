@@ -2,9 +2,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
 import sharp from "sharp";
+import { withFheModifierNames } from "./modifier-names.mjs";
 import { ASSETS_DIRECTORY, DECK_COLUMNS, GENERATED_CARD_HEIGHT, PUBLISHED_ASSETS_BASE } from "./config.mjs";
 
 const JPEG_QUALITY = 90;
+const REDRAWN_ASSET_VERSIONS = {
+  BE2: { "sheet.jpg": 2, "attack-modifiers.jpg": 2 },
+  NS2: { "sheet.jpg": 2, "attack-modifiers.jpg": 2 },
+};
 
 export const ASSET_FILES = {
   sheet: "sheet.jpg",
@@ -46,9 +51,14 @@ export async function writeClassAssets(classId, generated, art, extraFiles) {
   return directory;
 }
 
+function versionQuery(classId, fileName) {
+  const version = REDRAWN_ASSET_VERSIONS[classId]?.[fileName];
+  return version ? `?v=${version}` : "";
+}
+
 export function assetUrl(classId, fileName, useLocalFiles) {
   if (useLocalFiles) return pathToFileURL(path.join(ASSETS_DIRECTORY, classId, fileName)).href;
-  return `${PUBLISHED_ASSETS_BASE}/${classId}/${fileName}`;
+  return `${PUBLISHED_ASSETS_BASE}/${classId}/${fileName}${versionQuery(classId, fileName)}`;
 }
 
 export function classAssetUrls(classId, useLocalFiles) {
@@ -56,8 +66,7 @@ export function classAssetUrls(classId, useLocalFiles) {
 }
 
 function namesOf(listing) {
-  return listing
-    .toString("utf8")
+  return withFheModifierNames(listing.toString("utf8"))
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);

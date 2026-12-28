@@ -14,7 +14,7 @@
   ],
   "perks": [
     "- perk: Remove one %amd-minus-2% card",
-    "- perk: Replace one %amd-minus-1% card with one \"%heal% 1, self\" %rolling% card",
+    "- perk: Replace one %amd-minus-1% card with one %amd-plus-0% \"%heal% 1, self\" card",
     "  checks: 3",
     "- perk: Replace two %amd-plus-0% cards with one %amd-plus-1% \"You may suffer 2 damage to add +2 %attack%\" card",
     "  checks: 2",

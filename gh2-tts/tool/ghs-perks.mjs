@@ -4,7 +4,9 @@ const COUNT_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seve
 const INLINE_EFFECTS = new Set(["condition", "element", "elementHalf", "push", "pull", "pierce"]);
 const TARGET_WORDS = { self: "self", allyShort: "ally" };
 const ROLLING = "%rolling%";
+const SHUFFLE = "%shuffle%";
 const NEUTRAL_MODIFIER = "plus0";
+const NULL_MODIFIER = "null";
 const CLAUSE_SEPARATOR = ", ";
 const FINAL_SEPARATOR = " and ";
 
@@ -49,6 +51,10 @@ function showsValue(modifier) {
   return !(modifier.type === NEUTRAL_MODIFIER && modifier.rolling && modifier.effects?.length);
 }
 
+function showsShuffle(modifier) {
+  return modifier.shuffle && modifier.type !== NULL_MODIFIER;
+}
+
 function cardText(modifier, context) {
   const effects = modifier.effects ?? [];
   const prose = effects.filter((effect) => !isInline(effect)).map((effect) => proseText(effect, context));
@@ -57,6 +63,7 @@ function cardText(modifier, context) {
     ...effects.filter(isInline).map((effect) => effectText(effect, context)),
     prose.length ? `"${prose.join(CLAUSE_SEPARATOR)}"` : "",
     modifier.rolling ? ROLLING : "",
+    showsShuffle(modifier) ? SHUFFLE : "",
   ].filter(Boolean).join(" ");
 }
 

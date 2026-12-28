@@ -4,6 +4,7 @@ import { fetchCharacterRecords, fetchJson, titleCase } from "./catalog.mjs";
 import { CLASSES_DIRECTORY, GAMES, GHS_DATA, HEALTH_PROGRESSIONS } from "./config.mjs";
 import { fetchLabels, labelAt, labelText } from "./ghs-labels.mjs";
 import { masteryLines, perkLines } from "./ghs-perks.mjs";
+import { correctedPerkLines } from "./perk-corrections.mjs";
 
 const ICON_PREFIX = /^(gh|mp)-/;
 const SPEC_INDENT = 2;
@@ -49,7 +50,7 @@ function classSpec(game, character, record, context) {
     ...classIdentity(game, character, record, context),
     handSize: character.handSize,
     traits: character.traits.map(titleCase),
-    perks: perkLines(character.perks, context),
+    perks: correctedPerkLines(record.id, perkLines(character.perks, context)),
     masteries: masteryLines(character.masteries, context),
   };
 }
