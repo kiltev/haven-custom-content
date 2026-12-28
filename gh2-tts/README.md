@@ -9,7 +9,7 @@ Builds Frosthaven Enhanced (TTS) class envelopes for Gloomhaven 2nd Edition and 
    in the haven-mat-generator sheet DSL. `tool/ghs-perks.mjs` turns GHS perk objects into card sentences the
    generator's deriver reads; `tool/ghs-text.mjs` turns GHS label markup into DSL glyphs. Each class is matched
    to its card browser record by name. `tool/perk-corrections.mjs` fixes perks where GHS differs from the
-   official character sheet.
+   official character sheet. `tool/modifier-names.mjs` gives null and shuffling cards the names FHE looks for.
 2. `tool/catalog.mjs` — reads the ability card list (name, initiative, level; 1.5 = X) from gloomhavencards.com
    and the class record from the card browser's character data. The class colour is the official mat's class gem,
    sampled by `tool/gem-colour.mjs`. Card, mat and icon images stay on

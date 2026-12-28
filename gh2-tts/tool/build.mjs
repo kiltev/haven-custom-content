@@ -19,6 +19,7 @@ import { editDerivedDeck } from "./deck-edits.mjs";
 import { generatedMat } from "./generated-mat.mjs";
 import { cleanedMat } from "./scanned-mat.mjs";
 import { renderWithGenerator } from "./generator.mjs";
+import { withFheModifierNames } from "./modifier-names.mjs";
 import { savedObject } from "./saved-object.mjs";
 import { cardSummonArt, summonIconFile, summonStandeeFile } from "./summon-art.mjs";
 import { tileSnapPoints } from "./snap-points.mjs";
@@ -166,7 +167,7 @@ async function describeClass(spec, record, generated, useLocalFiles, mat) {
     color: record.colour,
     barColor: barColour(record.colour, mat.palette),
     startingHealth: HP_PROGRESSION_STARTING_HEALTH[spec.hp],
-    perksTable: generated["perks.lua"].toString("utf8"),
+    perksTable: withFheModifierNames(generated["perks.lua"].toString("utf8")),
     sheetScript: generated["sheet.lua"].toString("utf8"),
     sprites: await spriteSheets(generated),
   };

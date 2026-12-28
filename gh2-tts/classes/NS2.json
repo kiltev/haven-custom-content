@@ -17,7 +17,7 @@
     "- perk: Remove two %amd-minus-1% cards",
     "  checks: 2",
     "- perk: Replace one %amd-minus-1% card with two \"After the attack ability, grant one adjacent ally or self: %teleport% 2\" %rolling% cards",
-    "- perk: Replace one %amd-null% card with one %amd-minus-2% card",
+    "- perk: Replace one %amd-null% card with one %amd-minus-2% %shuffle% card",
     "- perk: Replace two %amd-plus-0% cards with two %amd-plus-1% \"If this attack kills the target, shuffle one %curse% card into the monster attack modifier deck\" cards",
     "  checks: 2",
     "- perk: Replace one %amd-plus-0% card with one %amd-plus-2% %dark% card",
