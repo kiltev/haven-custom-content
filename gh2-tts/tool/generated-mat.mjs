@@ -31,7 +31,7 @@ function placed(buffer) {
 }
 
 async function portraitLayer(thumbnail) {
-  const art = await sharp(await fetchBuffer(`${GHS_THUMBNAIL_SOURCE}/${thumbnail}.png`))
+  const art = await sharp(await fetchBuffer(`${GHS_THUMBNAIL_SOURCE}/${thumbnail}.webp`))
     .resize(PORTRAIT_WINDOW.width, PORTRAIT_WINDOW.height, { fit: "cover", kernel: "lanczos3" })
     .png()
     .toBuffer();
