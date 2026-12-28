@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { ASSETS_DIRECTORY, DECK_COLUMNS, GENERATED_CARD_HEIGHT, PUBLISHED_ASSETS_BASE } from "./config.mjs";
 
 const JPEG_QUALITY = 90;
+const REDRAWN_ASSET_VERSIONS = { BE2: { "sheet.jpg": 2, "attack-modifiers.jpg": 2 } };
 
 export const ASSET_FILES = {
   sheet: "sheet.jpg",
@@ -46,9 +47,14 @@ export async function writeClassAssets(classId, generated, art, extraFiles) {
   return directory;
 }
 
+function versionQuery(classId, fileName) {
+  const version = REDRAWN_ASSET_VERSIONS[classId]?.[fileName];
+  return version ? `?v=${version}` : "";
+}
+
 export function assetUrl(classId, fileName, useLocalFiles) {
   if (useLocalFiles) return pathToFileURL(path.join(ASSETS_DIRECTORY, classId, fileName)).href;
-  return `${PUBLISHED_ASSETS_BASE}/${classId}/${fileName}`;
+  return `${PUBLISHED_ASSETS_BASE}/${classId}/${fileName}${versionQuery(classId, fileName)}`;
 }
 
 export function classAssetUrls(classId, useLocalFiles) {
