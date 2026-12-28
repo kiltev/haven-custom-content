@@ -98,7 +98,7 @@ Specs are generated; edit the importer rather than a spec.
 ```sh
 cd ../haven-mat-generator/packages/client && npx vite preview --port 4173   # built generator
 cd gh2-tts/tool && npm install
-npm test                     # run the generated Lua against stubbed TTS globals
+npm test                     # check the generated Lua and the saved objects
 node import-classes.mjs      # refresh classes/*.json from GHS
 node card-layouts.mjs        # refresh layouts/*.json (slots and enhancement marks)
 node build.mjs --local       # every class, file:/// image URLs, for testing before pushing
