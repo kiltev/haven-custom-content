@@ -8,6 +8,7 @@ export const CLASSES_DIRECTORY = path.join(PROJECT_DIRECTORY, "classes");
 export const ASSETS_DIRECTORY = path.join(PROJECT_DIRECTORY, "assets");
 export const MATS_DIRECTORY = path.join(PROJECT_DIRECTORY, "mats");
 export const EXTRAS_DIRECTORY = path.join(PROJECT_DIRECTORY, "extras");
+export const SOLO_ITEMS_FILE = path.join(PROJECT_DIRECTORY, "solo-items.json");
 export const MODELS_FILE = path.join(PROJECT_DIRECTORY, "models.json");
 export const LAYOUTS_DIRECTORY = path.join(PROJECT_DIRECTORY, "layouts");
 export const TEMPLATES_DIRECTORY = path.join(TOOL_DIRECTORY, "templates");
@@ -75,6 +76,7 @@ export const FHE_MESHES = {
   standee: "http://cloud-3.steamusercontent.com/ugc/955229293031421743/FB47B95997D805008A149A7264A81D9632E19184/",
   standeeCollider: "http://cloud-3.steamusercontent.com/ugc/957460683451971014/E805BE4ED40B6961B2B944B3E72A48BF4E9BCC17/",
   attackModifierBack: "https://steamusercontent-a.akamaihd.net/ugc/54701802010896866/AB8DD9E90F1F31A1B80E004A35B46F72FCFE25E1/",
+  itemBack: "https://steamusercontent-a.akamaihd.net/ugc/54700533762255588/FCDB35E7292E1C0491E7B923F61BDC950CE5FB0F/",
   sheetBack: "http://cloud-3.steamusercontent.com/ugc/1300927114477890393/430E5C516492E0E969473D87F561303763E7356E/",
 };
 

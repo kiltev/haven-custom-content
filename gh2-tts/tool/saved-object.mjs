@@ -10,6 +10,16 @@ const REMINDER_DECK_KEY = 3002;
 const SIDE_DECK_FIRST_KEY = 4001;
 const SIDE_DECK_KEY_STRIDE = 100;
 const ITEM_CARD_SCALE = 0.93;
+const SOLO_ITEM_KEY = 5001;
+const ITEM_TAG = "Item";
+const ITEM_SLOT_TAGS = {
+  head: "ItemHead",
+  body: "ItemChest",
+  legs: "ItemBoots",
+  "one-hand": "ItemOneHanded",
+  "two-hands": "ItemTwoHanded",
+  small: "ItemConsumable",
+};
 const OVERLAY_TOKEN_SCALE = 0.3;
 const OVERLAY_TOKEN_THICKNESS = 0.1;
 const OVERLAY_TAG = "Terrain";
@@ -276,6 +286,7 @@ function boxContents(klass) {
     ...klass.extras.sideDecks.map((sideDeck, position) => sideDeckObject(sideDeck, SIDE_DECK_FIRST_KEY + position * SIDE_DECK_KEY_STRIDE, klass)),
     ...(klass.extras.summon ? [summonFigure(klass.extras.summon, klass)] : []),
     ...summonsBag(klass),
+    ...(klass.extras.soloItem ? [soloItemCard(klass.extras.soloItem, klass)] : []),
   ];
 }
 
@@ -319,6 +330,15 @@ function sideDeckObject(sideDeck, firstKey, klass) {
   const { cards, scale } = sideDeckCardsOf(sideDeck, firstKey, klass);
   const sideDeckState = deck(sideDeck.name, cards, { scale, description: klass.name, hands: true });
   return sideDeck.faceDown ? { ...sideDeckState, LuaScript: faceDownDeckScript() } : sideDeckState;
+}
+
+function soloItemCard(soloItem, klass) {
+  const back = soloItem.twoSided ? klass.urls.soloItemBack : FHE_MESHES.itemBack;
+  const entry = { ...customDeckEntry(klass.urls.soloItem, back, 1, 1), UniqueBack: soloItem.twoSided };
+  const tags = [ITEM_TAG, ITEM_SLOT_TAGS[soloItem.slot], UNPACK_ONLY_TAG];
+  const look = { scale: ITEM_CARD_SCALE, description: klass.name, tags, hands: true };
+  const itemCard = card(SOLO_ITEM_KEY * CARD_ID_MULTIPLIER, SOLO_ITEM_KEY, entry, soloItem.name, look);
+  return { ...itemCard, GUID: `${klass.id}-solo-item`, HideWhenFaceDown: false };
 }
 
 function summonFigure(summon, klass) {

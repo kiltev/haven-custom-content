@@ -4,6 +4,7 @@ const EXTRA_SLOTS = [
   [-0.192, 0.1, 0.912],
   [-0.385, 0.1, 0.912],
 ];
+const [, BOTTOM_RIGHT_SLOT] = EXTRA_SLOTS;
 const DISCARD_SLOT = [0.318, 0.1, -0.126];
 const RETURN_DELAY_SECONDS = 1;
 const SUMMON_SLOT = [0.29, 0.1, -0.93];
@@ -66,7 +67,11 @@ function returningDecks(extras) {
 }
 
 export function needsUnpackExtension(extras) {
-  return Boolean(extras.summon) || extras.roundStartConditions.length > 0 || returningDecks(extras).length > 0;
+  return Boolean(extras.soloItem) || Boolean(extras.summon) || extras.roundStartConditions.length > 0 || returningDecks(extras).length > 0;
+}
+
+function soloItemSpec(soloItem) {
+  return soloItem ? { name: soloItem.name, position: BOTTOM_RIGHT_SLOT } : null;
 }
 
 function extensionSettings(className, extras) {
@@ -74,6 +79,7 @@ function extensionSettings(className, extras) {
     `local EXTENSION_CLASS = ${luaString(className)}`,
     `local UNPACK_ONLY_TAG = ${luaString(UNPACK_ONLY_TAG)}`,
     `local SUMMON = ${luaValue(summonSpec(extras.summon))}`,
+    `local SOLO_ITEM = ${luaValue(soloItemSpec(extras.soloItem))}`,
     `local ROUND_START_CONDITIONS = ${luaValue(extras.roundStartConditions)}`,
     `local RETURNING_DECKS = ${luaValue(returningDecks(extras))}`,
     `local DISCARD_SLOT = ${luaValue(DISCARD_SLOT)}`,
@@ -213,12 +219,29 @@ local function placeSummon(mat, boxContent, level)
   if data then spawnOnMat(mat, data, SUMMON.position, FACE_UP, function(summon) applySummonStats(summon, level) end) end
 end`;
 
+const SOLO_ITEM_PLACEMENT = `
+local function hasItem(character, name)
+  for _, items in pairs(character.items or {}) do
+    for _, item in ipairs(items) do
+      if item.name == name then return true end
+    end
+  end
+  return false
+end
+
+local function placeSoloItem(mat, character, boxContent)
+  if not SOLO_ITEM or hasItem(character, SOLO_ITEM.name) then return end
+  local data = contentNamed(boxContent, SOLO_ITEM.name)
+  if data then spawnOnMat(mat, data, SOLO_ITEM.position, FACE_UP, function() end) end
+end`;
+
 const EXTENSION_HANDLERS = `
 function onCharacterLoad(character, playerNumber, boxContent)
   if character.class ~= EXTENSION_CLASS then return end
   local mat = playerMat(playerNumber)
   if not mat then return end
   placeSummon(mat, boxContent, character.level)
+  placeSoloItem(mat, character, boxContent)
 end
 
 function onCharacterChangeLevel(character, level)
@@ -238,7 +261,7 @@ end`;
 
 export function unpackExtension(className, extras) {
   if (!needsUnpackExtension(extras)) return [];
-  return [...extensionSettings(className, extras), PLACEMENT_HELPERS, SUMMON_PLACEMENT, ROUND_START, DISCARD_RETURN, EXTENSION_HANDLERS, ""];
+  return [...extensionSettings(className, extras), PLACEMENT_HELPERS, SUMMON_PLACEMENT, SOLO_ITEM_PLACEMENT, ROUND_START, DISCARD_RETURN, EXTENSION_HANDLERS, ""];
 }
 
 export function extensionRegistration(extras) {
