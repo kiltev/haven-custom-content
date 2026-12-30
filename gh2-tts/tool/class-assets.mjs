@@ -8,7 +8,9 @@ import { ASSETS_DIRECTORY, DECK_COLUMNS, GENERATED_CARD_HEIGHT, PUBLISHED_ASSETS
 const JPEG_QUALITY = 90;
 const REDRAWN_ASSET_VERSIONS = {
   BE2: { "sheet.jpg": 2, "attack-modifiers.jpg": 2 },
-  NS2: { "sheet.jpg": 2, "attack-modifiers.jpg": 2 },
+  NS2: { "sheet.jpg": 2, "attack-modifiers.jpg": 2, "solo-item-back.jpg": 2 },
+  HA: { "solo-item-back.jpg": 2 },
+  SA: { "solo-item-back.jpg": 2 },
 };
 
 export const ASSET_FILES = {

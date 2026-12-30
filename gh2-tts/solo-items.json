@@ -3,7 +3,7 @@
   "BE2": {"name": "Mask of Death", "slot": "head", "twoSided": false},
   "BR2": {"name": "Hooked Shield", "slot": "one-hand", "twoSided": false},
   "BS2": {"name": "Crawling Carapace", "slot": "body", "twoSided": false},
-  "CA": {"name": "Basin of Prophecy", "slot": "one-hand", "twoSided": false},
+  "CA": {"name": "Basin of Prophecy", "slot": "one-hand", "twoSided": true},
   "CH2": {"name": "Stone Charm", "slot": "one-hand", "twoSided": false},
   "DS2": {"name": "Cloak of the Hunter", "slot": "body", "twoSided": false},
   "EL2": {"name": "Elemental Vest", "slot": "body", "twoSided": false},
